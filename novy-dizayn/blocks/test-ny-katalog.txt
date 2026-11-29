@@ -1,12 +1,17 @@
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
 
+<div style="position:sticky;top:0;z-index:50;background:#FFF4CC;border-bottom:1px solid #E5C76B;font:600 13px/18px Inter,sans-serif;color:#5A4500;padding:6px 16px;text-align:center">ТЕСТ новогоднего значка · тестовые данные, не коммерческое подтверждение · дата сценария: <span id="ny-test-date">…</span></div>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  .thk-card:has(.th-ny-ugolok) {position:relative}
+  .th-ny-ugolok {position:absolute;top:0;left:0;width:120px;height:auto;pointer-events:none;z-index:3}
+  .thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(90px)}
+  @media(max-width:545px){.th-ny-ugolok {width:112px}.thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(86px)}}
   body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
   h1, h2, h3 { font-family: "Inter", sans-serif; }
   a { color: #0066FF; text-decoration: none; }
@@ -88,6 +93,7 @@
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@72f09472bec6cbcc6606eb771a07dc895f37c33a/novy-dizayn/ny-icicle-test.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
@@ -311,6 +317,9 @@
         <div ref="{{ gridRef }}" style="display:grid; grid-template-columns:{{ gridCols }}; gap:16px; margin-top:14px;">
           <sc-for list="{{ cards }}" as="c" hint-placeholder-count="9">
             <div class="thk-card" style="background:#fff; border:1px solid #DCE5F0; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <sc-if value="{{ c.hasNewYearIcicle }}" hint-placeholder-val="{{ false }}">
+                <img class="th-ny-ugolok" src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@ee9e705d3b1dfd243e5f744c8060fb420c125c6f/novy-dizayn/assets/ny/discount-ugolok-240.png" alt="Новогодняя скидка −10 000 ₸" width="120" height="105" />
+              </sc-if>
             <a href="{{ c.href }}" style="display:flex; flex-direction:{{ cardDir }}; gap:14px; color:#1A1A1A; text-decoration:none; flex:1;">
               <div style="position:relative; width:{{ photoW }}; flex:none;">
                 <div style="height:{{ photoH }}; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; padding:6px; overflow:hidden;">
@@ -2313,6 +2322,10 @@ class Component extends DCLogic {
     ]);
 
     // «Наш выбор» отмечаем только у трёх лучших на странице: метка на каждой карточке ничего не значит
+    const newYear = window.newYearCatalogCampaign;
+    const approvedSkus = new Set((newYear?.items || []).map(item => item.sku));
+    const ownerApproved = newYear?.ownerApproved === true && !!newYear.approvalRef?.trim();
+    const now = new Date();
     const cards0 = visible.map(o => {
       const it = o.x;
       const inStock = /налич/i.test(it.st);
@@ -2390,6 +2403,11 @@ class Component extends DCLogic {
         // Акция. Текст в подсказке — тот, что владелец написал в АКЦИИ.csv:
         // объяснение, ПОЧЕМУ цена такая. Ни «было», ни процента скидки в нём быть
         // не может — это проверяет акции.py перед тем, как позиция сюда попадёт.
+        hasNewYearIcicle: window.newYearIcicleEligible?.({
+          brand: it.b,
+          category: s.group,
+          skuApproved: approvedSkus.has(it.s)
+        }, ownerApproved, now) === true,
         isSale: !!this.saleOf(it),
         saleTitle: (function (sale) {
           if (!sale) return "";
