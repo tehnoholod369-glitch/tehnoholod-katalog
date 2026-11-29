@@ -9,9 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   .thk-card:has(.th-ny-ugolok) {position:relative}
-  .th-ny-ugolok {position:absolute;top:0;left:0;width:120px;height:auto;pointer-events:none;z-index:3}
-  .thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(90px)}
-  @media(max-width:545px){.th-ny-ugolok {width:112px}.thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(86px)}}
+  .th-ny-ugolok {position:absolute;top:0;left:0;width:92px;height:auto;pointer-events:none;z-index:3}
+  .thk-card:has(.th-ny-ugolok) img[data-url] {padding-top:30px;box-sizing:border-box}
+  .thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(36px)}
+  @media(max-width:545px){.th-ny-ugolok {width:88px}.thk-card:has(.th-ny-ugolok) img[data-url] {padding-top:27px}.thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(34px)}}
   body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
   h1, h2, h3 { font-family: "Inter", sans-serif; }
   a { color: #0066FF; text-decoration: none; }
@@ -318,7 +319,7 @@
           <sc-for list="{{ cards }}" as="c" hint-placeholder-count="9">
             <div class="thk-card" style="background:#fff; border:1px solid #DCE5F0; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
               <sc-if value="{{ c.hasNewYearIcicle }}" hint-placeholder-val="{{ false }}">
-                <img class="th-ny-ugolok" src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@ee9e705d3b1dfd243e5f744c8060fb420c125c6f/novy-dizayn/assets/ny/discount-ugolok-240.png" alt="Новогодняя скидка −10 000 ₸" width="120" height="105" />
+                <img class="th-ny-ugolok" src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@ee9e705d3b1dfd243e5f744c8060fb420c125c6f/novy-dizayn/assets/ny/discount-ugolok-240.png" alt="Новогодняя скидка −10 000 ₸" width="92" height="81" />
               </sc-if>
             <a href="{{ c.href }}" style="display:flex; flex-direction:{{ cardDir }}; gap:14px; color:#1A1A1A; text-decoration:none; flex:1;">
               <div style="position:relative; width:{{ photoW }}; flex:none;">
