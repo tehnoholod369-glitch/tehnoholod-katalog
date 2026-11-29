@@ -10,7 +10,8 @@
 <style>
   .th-ny-icicle {position:absolute;top:0;left:0;width:96px;height:96px;object-fit:contain;pointer-events:none;z-index:2}
   .thk-card:has(.th-ny-icicle) div[title][style*="absolute"] {transform:translateY(90px)}
-  @media(max-width:545px){.th-ny-icicle {width:92px;height:92px}.thk-card:has(.th-ny-icicle) div[title][style*="absolute"] {transform:translateY(86px)}}
+  .thk-card:has(.th-ny-icicle) img[data-url] {padding-left:94px;box-sizing:border-box}
+  @media(max-width:545px){.th-ny-icicle {width:92px;height:92px}.thk-card:has(.th-ny-icicle) div[title][style*="absolute"] {transform:translateY(86px)}.thk-card:has(.th-ny-icicle) img[data-url] {padding-left:90px}}
   body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
   h1, h2, h3 { font-family: "Inter", sans-serif; }
   a { color: #0066FF; text-decoration: none; }
