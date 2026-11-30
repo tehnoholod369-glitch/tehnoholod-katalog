@@ -85,14 +85,14 @@
   .th-hub-p { flex:none; font:500 13px/20px Inter,sans-serif; color:#606F85; white-space:nowrap; }
   .th-hub-l a { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; min-height:20px; border-top:1px solid #E9EFF7; font:600 14px/20px Inter,sans-serif; color:#0066FF; text-decoration:none; }
 </style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=15c0976b" async></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=be2fdc8d"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-share.js?v=7ae04008"></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261010b"></script>
 </helmet>
 
 <div class="{{ hubClass }}" style="min-height:100vh; background:#F1F5F9;">
@@ -383,6 +383,18 @@
           </div>
         </sc-if>
 
+        
+        <sc-if value="{{ hasAllModels }}" hint-placeholder-val="{{ false }}">
+          <details class="thk-all" style="background:#fff; border:1px solid #DCE5F0; border-radius:12px; padding:0; margin-top:16px;">
+            <summary style="cursor:pointer; padding:14px 18px; font:600 15px/22px Inter,sans-serif; color:#0033A0;">{{ allModelsTitle }}</summary>
+            <ul style="list-style:none; margin:0; padding:4px 18px 16px; columns:3 240px; column-gap:24px;">
+              <sc-for list="{{ allModels }}" as="m" hint-placeholder-count="0">
+                <li style="break-inside:avoid; padding:3px 0; font:400 14px/20px Inter,sans-serif;"><a href="{{ m.href }}" style="color:#0066FF; text-decoration:none;">{{ m.name }}</a></li>
+              </sc-for>
+            </ul>
+          </details>
+        </sc-if>
+
         <div style="background:#E9F4FF; border-radius:12px; padding:16px 20px; margin-top:16px; font-size:14px; color:#0033A0; line-height:1.55;">Не нашли модель? Напишите в WhatsApp, что нужно, — подберём и посчитаем с доставкой: <b>+77 000 369 369</b></div>
         <div style="font-size:13px; color:#606F85; margin-top:14px; line-height:1.6;">{{ footNote }}</div>
       </div>
@@ -417,7 +429,7 @@ class Component extends DCLogic {
   // Один список ключей фасетов на три места: старт, смена группы и «Сбросить».
   // Раньше он был переписан трижды — новый фасет забывали сбросить, и он тянулся
   // за пользователем в другую группу (25.08.2026)
-  facetKeys = ["brand", "ser", "price", "comp", "ref", "eff", "btu", "coolkw", "area", "seg", "power", "motor", "duct", "cold", "ip", "noise", "press", "air", "vol", "heat", "diag", "fireline", "mount", "warm", "glass", "burn", "color", "dry", "fuel", "mezh", "conn", "mat", "colorRad", "colorAc", "korp", "watt", "pkw", "sect", "height", "tank", "ctrl", "orient", "wave", "install", "pit", "thermo", "heatlow", "maxin", "wconn", "wcase", "wbar", "wmic", "ohkw", "ohtype", "ohctrl", "stages", "cyl", "hht", "humcap", "hkw", "hair", "capwh", "outw", "noiseIn", "trace", "spa", "panel", "stock"];
+  facetKeys = ["brand", "ser", "price", "comp", "ref", "eff", "btu", "coolkw", "area", "seg", "power", "motor", "duct", "cold", "ip", "noise", "press", "air", "vol", "heat", "diag", "fireline", "mount", "warm", "glass", "burn", "color", "dry", "fuel", "mezh", "conn", "mat", "colorRad", "colorAc", "korp", "watt", "pkw", "sect", "height", "tank", "ctrl", "orient", "wave", "install", "pit", "hel", "zavht", "gunkw", "doorw", "zavkw", "bar", "clean", "recup", "form", "thermo", "heatlow", "maxin", "wconn", "wcase", "wbar", "wmic", "ohkw", "ohtype", "ohctrl", "stages", "cyl", "hht", "humcap", "hkw", "hair", "capwh", "outw", "noiseIn", "trace", "spa", "panel", "stock"];
   facetsOff() {
     const o = { feat: "", q: "", qF: {} };
     (this.facetKeys || []).forEach(k => { o[k] = "all"; });
@@ -1027,28 +1039,55 @@ class Component extends DCLogic {
     //    вместо 409. Поэтому «Электропитание» спрашиваем отдельно и первым;
     //  · значение записано как «230,1,50» и «380,3,50» — это вольты, фазы, герцы.
     //    Ловить «380» подстрокой ненадёжно, берём первое число как напряжение.
-    const powerOf = x => {
-      let v = specOf(x, /^электропитани/i) || specOf(x, /энергопотреблени/i);
-      if (!v) return "";
+    // Напряжение питания (30.11.2026, SEO-PRODUCT-INDEX-001). Прежний разбор читал только
+    // «Электропитание» — у завес и пушек напряжение записано строкой «Напряжение», и фильтра
+    // там не было вовсе (138 и 98 позиций). Теперь читаем «Электропитание», «Напряжение»,
+    // «Напряжение, В», «Фазность»; «Энергопотребление» — только запасной. 220/230/240 В
+    // сводятся к одной фазе, 380/400/415 В — к трём; исходная строка ТТХ не меняется.
+    // Модель, у которой производитель записал обе сети («220 - 240 / 380 - 400 В»), попадает
+    // в ОБА значения: of возвращает массив. Спорное (две модели в одной строке, строки ТТХ
+    // противоречат друг другу) — пусто: модель не угадываем ни по названию, ни по мощности.
+    // Копия кода с прогоном по всем файлам данных групп — отчёт SEO-PRODUCT-INDEX-001 (Evidence Pack).
+    const V1 = "220–240 В · одна фаза", V3 = "380–415 В · три фазы";
+    const voltSet = raw => {
+      let v = String(raw || "");
+      if (!v) return [];
+      if (/[A-Z]{2}\d{2}\w*\s*(?:U\d+)?\s*:/.test(v)) return null;
       // «внутр. 220-240 В / 1 ф; наруж. 380-415 В / 3 ф»: к щитку подключают наружный блок,
       // поэтому фазность определяет он, а не первое число в строке (23.10.2026, полупром)
-      const out = String(v).match(/(?:наруж\w*|внешн\w*)\.?\s*([^;]*)/i);
+      const out = v.match(/(?:наруж\w*|внешн\w*)\.?\s*([^;]*)/i);
       if (out && /\d/.test(out[1])) v = out[1];
-      const fv = String(v).match(/\b([13])\s*\/\s*(\d{3})(?:\s*-\s*\d{3})?\s*\/\s*\d{2}\b/);
-      const n = fv ? +fv[2] : numIn(v);
-      if (n >= 340) return "380 В (три фазы)";
-      if (n >= 180 && n <= 260) return "220 В (одна фаза)";
-      // Запасной разбор, только когда первое число не вольты: «1Ф, 220–240 В», «1/220-240/50»,
-      // «3/380~415/50 Ф/В/Гц», «1 фаза / 220–240 В» — первым там стоит число фаз, и 62 из 311
-      // полупромов выпадали из фильтра. Берём все трёхзначные числа в диапазоне вольт; если в
-      // строке сразу и 220, и 380 («UU48W: 1 фаза…; UU49W: 3 фазы…») — модель не угадываем.
-      if (n < 180) {
-        const volts = (String(v).match(/\b(2[0-6]\d|3[4-9]\d|4[0-2]\d)\b/g) || []).map(Number);
-        if (volts.length && volts.every(u => u >= 340)) return "380 В (три фазы)";
-        if (volts.length && volts.every(u => u >= 180 && u <= 260)) return "220 В (одна фаза)";
-      }
-      return "";
+      const fv = v.match(/\b([13])\s*\/\s*(\d{3})(?:\s*[-~–]\s*\d{3})?\s*\/\s*\d{2}\b/);
+      // «230,1,50» — вольты, фазы, герцы: запятая после числа не делает его дробью
+      const volts = (v.match(/(?<![\d,.])(1[89]\d|2[0-6]\d|3[4-9]\d|4[0-2]\d)(?!\d|[.,]\d{2})/g) || []).map(Number);
+      const lo = volts.some(u => u >= 180 && u <= 269), hi = volts.some(u => u >= 340);
+      if (lo && hi && /(?:2[0-6]\d)(?:\s*[-–~]\s*2[0-6]\d)?\s*В?\s*\/\s*(?:3[4-9]\d|4[0-2]\d)/.test(v)) return [V1, V3];
+      if (lo && hi) return null;
+      if (hi) return [V3];
+      if (lo) return [V1];
+      if (fv) return fv[1] === "3" ? [V3] : [V1];
+      const fl = v.match(/\b\d{3}(?:\s*[-~–]\s*\d{3})?\s*\/\s*\d{2}\s*\/\s*([13])\b/);
+      if (fl) return fl[1] === "3" ? [V3] : [V1];
+      if (/\b3\s*(?:ф|фаз|ph)/i.test(v)) return [V3];
+      if (/\b1\s*(?:ф|фаз|ph)/i.test(v)) return [V1];
+      return [];
     };
+    const powerOf = x => {
+      const rows = [specOf(x, /^электропитани/i), specOf(x, /^напряжение(?:\s+питания)?(?:,\s*в)?$/i), specOf(x, /^фазност/i)].filter(Boolean);
+      if (!rows.length) { const e = specOf(x, /энергопотреблени/i); if (e) rows.push(e); }
+      let acc = null;
+      for (const r of rows) {
+        const st = voltSet(r);
+        if (st === null) return "";
+        if (!st.length) continue;
+        if (!acc) { acc = st; continue; }
+        if (acc.join() !== st.join()) return "";
+      }
+      if (!acc) return "";
+      return acc.length === 1 ? acc[0] : acc.slice();
+    };
+    // значение фасета бывает массивом (модель для обеих сетей) — сравниваем через это
+    const facetHas = (v, k) => Array.isArray(v) ? v.indexOf(k) >= 0 : v === k;
     // «АС» в данных встречается кириллицей — приводим, иначе теряем часть позиций
     const motorOf = x => {
       const v = specOf(x, /тип двигател/i).toUpperCase().replace(/А/g, "A").replace(/С/g, "C");
@@ -1085,7 +1124,7 @@ class Component extends DCLogic {
     // и честно пишем об этом в подсказке фильтра.
     const segOf = x => {
       if (/вытяжной бытовой/i.test(String(x.t || ""))) return "Для дома";
-      if (powerOf(x) === "380 В (три фазы)") return "Для производства";
+      if (powerOf(x) === V3) return "Для производства";
       const q = airOf(x);
       if (!q) return "";
       if (q <= 500) return "Для дома";
@@ -1193,6 +1232,15 @@ class Component extends DCLogic {
       return nums ? Math.max.apply(null, nums.map(n => parseFloat(n.replace(",", ".")))) : 0;
     };
     const barOf = x => specOf(x, /^макс\.? рабочее давление/i).trim();
+    // Завесы и пушки (30.11.2026): высота подвеса и тип нагревателя — из паспорта, без вывода
+    const zavHtOf = x => numIn(specOf(x, /^макс\.? высота установки/i));
+    const helOf = x => {
+      const v = specOf(x, /^тип нагревательного элемента/i).toLowerCase();
+      if (/стич/.test(v)) return "СТИЧ";
+      if (/металлокерам/.test(v)) return "Металлокерамический";
+      if (/тэн/.test(v)) return "ТЭН";
+      return "";
+    };
     // ─── Фасеты водоочистки, увлажнителей, водяных тепловентиляторов и автономного питания (07.10.2026) ───
     // Только поля, которые есть в характеристиках у большинства моделей подгруппы; нет данных — в фильтр не попадает.
     // электрообогреватели: мощность, тип нагревателя и управление есть у всех моделей подгрупп
@@ -1496,9 +1544,14 @@ class Component extends DCLogic {
       { key: "seg", title: "Куда ставится", of: segOf,
         order: ["Для дома", "Для офиса и заведения", "Для производства"],
         note: "Наша оценка по расходу воздуха и питанию — у производителя такого поля нет" },
-      { key: "power", title: "Электропитание", of: powerOf,
-        order: ["220 В (одна фаза)", "380 В (три фазы)"],
-        note: "Трёхфазное питание есть не везде — проверьте щиток до заказа" },
+      { key: "power", title: "Напряжение питания", of: powerOf,
+        order: [V1, V3],
+        note: "По характеристикам производителя. Трёхфазное питание есть не везде — проверьте щиток до заказа. Модель, рассчитанная на обе сети, показывается в обоих значениях" },
+      // Завесы и пушки (30.11.2026, SEO-PRODUCT-INDEX-001): тип нагревательного элемента —
+      // паспортное поле, заполнено у 80 из 138 завес и 48 из 98 пушек; без поля в фильтр не попадают
+      { key: "hel", title: "Нагревательный элемент", of: helOf, only: ["teplovye-zavesy", "teplovye-pushki"],
+        order: ["ТЭН", "СТИЧ", "Металлокерамический"],
+        note: "Тип нагревателя по характеристикам производителя. Указан не у всех моделей — без него модель в фильтр не попадает" },
       { key: "motor", title: "Тип двигателя", of: motorOf, order: ["EC", "DC", "AC"],
         note: "EC тише и экономичнее, держит плавную регулировку оборотов" },
       { key: "duct", title: "Типоразмер воздуховода", of: ductOf, order: [],
@@ -1599,6 +1652,16 @@ class Component extends DCLogic {
         bands: [["до 5 кВт", 0.1, 5], ["5–10 кВт", 5.01, 10], ["10–20 кВт", 10.01, 20],
                 ["20–35 кВт", 20.01, 35], ["35 кВт и больше", 35.01, 9999]],
         note: "Мощность нагрева на максимальной ступени. У завесы без нагрева её нет — такие позиции в фильтр не попадают" },
+      // пороговый, как «Рабочая температура»: «от 4,5 м» показывает и завесы на 6 м —
+      // покупателю нужно перекрыть свою высоту проёма, запас сверху не мешает
+      { key: "zavht", title: "Высота установки", of: zavHtOf, only: ["teplovye-zavesy"],
+        has: x => zavHtOf(x) > 0,
+        bands: [["от 3 м", 3, 99],["от 3,5 м", 3.5, 99], ["от 4,5 м", 4.5, 99], ["от 6 м", 6, 99]],
+        note: "Максимальная высота подвеса по паспорту: выбирайте не ниже верхнего края проёма. Указана не у всех моделей — без неё завеса в фильтр не попадает" },
+      { key: "gunkw", title: "Тепловая мощность", of: zavKwOf, only: ["teplovye-pushki"],
+        bands: [["до 5 кВт", 0.1, 5], ["5–15 кВт", 5.01, 15], ["15–30 кВт", 15.01, 30],
+                ["30–60 кВт", 30.01, 60], ["60 кВт и больше", 60.01, 9999]],
+        note: "Паспортная тепловая мощность на максимальном режиме" },
       // пороговый, как «Рабочая температура»: «−20 °С и ниже» показывает и модели на −25
       { key: "heatlow", title: "Обогрев в мороз", of: heatLowOf,
         only: ["bytovye", "multisplit", "poluprom"],
@@ -1683,7 +1746,7 @@ class Component extends DCLogic {
     VALUE_FACETS.forEach(f => {
       if (facetOff(f)) return;
       const tally = {};
-      subList.forEach(x => { const v = f.of(x); if (v) tally[v] = (tally[v] || 0) + 1; });
+      subList.forEach(x => { const v = f.of(x); [].concat(v || []).forEach(k => { tally[k] = (tally[k] || 0) + 1; }); });
       const keys = Object.keys(tally);
       if (keys.length < 2 || subList.filter(x => f.of(x)).length < MIN_FACET) return;
       keys.sort((a, b) => {
@@ -1712,9 +1775,9 @@ class Component extends DCLogic {
     });
     // порядок в панели задаём явно, а не тем, в каком массиве объявлен фасет:
     // размер — первый вопрос покупателя, цвет — последний
-    const FACET_ORDER = ["btu", "wconn", "wcase", "wbar", "wmic", "ohkw", "ohtype", "ohctrl", "coolkw", "maxin", "heatlow", "humcap", "hkw", "hair", "capwh", "outw", "stages", "cyl", "hht", "doorw", "zavkw", "diag", "fireline", "dry", "mezh", "watt", "pkw", "conn", "sect", "height", "mat",
+    const FACET_ORDER = ["btu", "wconn", "wcase", "wbar", "wmic", "ohkw", "ohtype", "ohctrl", "coolkw", "maxin", "heatlow", "humcap", "hkw", "hair", "capwh", "outw", "stages", "cyl", "hht", "doorw", "zavkw", "zavht", "gunkw", "power", "hel", "diag", "fireline", "dry", "mezh", "watt", "pkw", "conn", "sect", "height", "mat",
       "tank", "ctrl", "orient", "wave", "mount", "warm", "glass", "burn", "clean", "recup", "seg",
-      "install", "thermo", "fuel", "power", "motor", "duct",
+      "install", "thermo", "fuel", "motor", "duct",
       "spa", "trace", "panel", "noiseIn", "noise", "cold", "press", "bar", "ip", "color", "colorRad"];
     const facetRank = k => { const i = FACET_ORDER.indexOf(k); return i < 0 ? 99 : i; };
     EXTRA.sort((a, b) => facetRank(a.key) - facetRank(b.key));
@@ -1735,7 +1798,7 @@ class Component extends DCLogic {
       const cur = s[f.key] || "all";
       if (cur === "all") return true;
       const v = f.of(it);
-      if (f.kind === "value") return cur === "__any" ? !!v : v === cur;
+      if (f.kind === "value") return cur === "__any" ? !!v : facetHas(v, cur);
       const b = f.bands.find(x => x.k === cur);
       return !!(b && !isNaN(v) && v !== 0 && v >= b.lo && v <= b.hi);
     });
@@ -2217,7 +2280,7 @@ class Component extends DCLogic {
         const cur = s[f.key] || "all";
         const pool = subList.filter(x => matches(x, f.key));
         const opts = f.kind === "value"
-          ? f.keys.map(k => ({ k, n: pool.filter(x => f.of(x) === k).length }))
+          ? f.keys.map(k => ({ k, n: pool.filter(x => facetHas(f.of(x), k)).length }))
           : f.bands.map(b => ({ k: b.k, n: pool.filter(x => { const v = f.of(x); return v >= b.lo && v <= b.hi; }).length }));
         return {
           key: f.key, title: f.title,
@@ -2564,6 +2627,16 @@ class Component extends DCLogic {
       emptyTitle: "По этим условиям ничего нет",
       emptyText: "Сбросьте фильтры или напишите в WhatsApp, что нужно, — подберём вручную.",
       hasMore: list.length > visible.length,
+      // все модели раздела ссылками (см. разметку «Все модели раздела»): без фильтров и поиска,
+      // по названию; адрес — по тому же правилу, что у карточки (поле tp, иначе витринная карточка)
+      hasAllModels: !s.loading && items.length > 12,
+      allModelsTitle: "Все модели раздела «" + (txt.h1 || meta.title || "") + "» — " + items.length + " шт.",
+      allModels: (!s.loading && items.length > 12) ? items
+        .map((it, i) => ({
+          name: String(it.n || it.sl || ""),
+          href: it.tp ? ("/tproduct/" + it.tp) : ("/tovar?g=" + s.group + "&sl=" + encodeURIComponent(it.sl || "") + "&i=" + i)
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name, "ru")) : [],
       // в счётчике группы сопутствующие показаны отдельной строкой, а не подмешаны к оборудованию
       counterText: s.loading ? "Загружаем…"
         : accMode
