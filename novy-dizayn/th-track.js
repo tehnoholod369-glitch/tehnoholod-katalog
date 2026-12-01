@@ -31,6 +31,51 @@
     var v = window.mainMetrikaId;
     return (v !== undefined && v !== null && /^\d+$/.test(String(v))) ? Number(v) : YM_ID_DEFAULT;
   }
+  // Карточки магазина /tproduct/… (T-018, шаг 5, 01.12.2026). Tilda не выводит на них секцию
+  // счётчиков из «Настроек сайта → Аналитика», поэтому window.ym там нет: просмотры карточек не
+  // считаются, а цели phone_click/whatsapp_click отсюда никуда не уходят. Запускаем счётчик сами,
+  // но только на /tproduct/ и только если на странице нет никакого счётчика Метрики. Решение
+  // принимаем после разбора всего HTML (DOMContentLoaded): код Tilda стоит в конце страницы и
+  // запускает счётчик с задержкой, его надо успеть увидеть, чтобы не запустить второй.
+  // Вебвизор не включаем: в счётчике 114662925 он выключен.
+  function hasMetrika() {
+    if (typeof window.ym === "function") return true;
+    var ss = document.getElementsByTagName("script");
+    for (var i = 0; i < ss.length; i++) {
+      var src = ss[i].getAttribute("src") || "";
+      if (/mc\.yandex\.ru\/metrika\//.test(src)) return true;
+      if (!src) {
+        var t = ss[i].text || ss[i].textContent || "";
+        if (t.indexOf("mc.yandex.ru/metrika") !== -1 || t.indexOf("mainMetrikaId") !== -1) return true;
+      }
+    }
+    return false;
+  }
+  function bootMetrikaOnProductCard() {
+    try {
+      if (window.__thYmBoot) return;
+      if (String(location.pathname || "").indexOf("/tproduct/") !== 0) return;
+      if (hasMetrika()) return;
+      window.__thYmBoot = YM_ID_DEFAULT;
+      window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = 1 * new Date();
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://mc.yandex.ru/metrika/tag.js";
+      (document.head || document.documentElement).appendChild(s);
+      // Цели этого файла (ymId) пойдут в запущенный здесь счётчик, даже если в поле был мусор.
+      window.mainMetrikaId = String(YM_ID_DEFAULT);
+      window.ym(YM_ID_DEFAULT, "init", {
+        clickmap: true, trackLinks: true, accurateTrackBounce: true, ecommerce: "dataLayer"
+      });
+    } catch (e) { /* счётчик не должен мешать странице */ }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootMetrikaOnProductCard);
+  } else {
+    bootMetrikaOnProductCard();
+  }
+
   var GA4_ID = "G-Q8G1ECPC0W";    // потоковый идентификатор GA4
   // Tilda подключает GA старой библиотекой analytics.js (ga('create','G-…')): для GA4 она не годится.
   // Поэтому загружаем штатный gtag.js. Просмотры страниц здесь НЕ шлём (send_page_view: false),
