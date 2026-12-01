@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  .thk-card:has(.th-ny-ugolok) {position:relative}
+  .th-ny-ugolok {position:absolute;top:0;left:0;width:96px;height:auto;pointer-events:none;z-index:3}
+  .thk-card:has(.th-ny-ugolok) img[data-url] {padding-top:30px;box-sizing:border-box}
+  .thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(36px)}
+  @media(max-width:545px){.th-ny-ugolok {width:88px}.thk-card:has(.th-ny-ugolok) img[data-url] {padding-top:27px}.thk-card:has(.th-ny-ugolok) div[title][style*="absolute"] {transform:translateY(34px)}}
   body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
   h1, h2, h3 { font-family: "Inter", sans-serif; }
   a { color: #0066FF; text-decoration: none; }
@@ -87,7 +92,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=15c0976b" async></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=be2fdc8d"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@8f848ecc0c109fd68ea62d46fccc3544ded8a403/novy-dizayn/cart-new-year-2027.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
@@ -311,6 +316,9 @@
         <div ref="{{ gridRef }}" style="display:grid; grid-template-columns:{{ gridCols }}; gap:16px; margin-top:14px;">
           <sc-for list="{{ cards }}" as="c" hint-placeholder-count="9">
             <div class="thk-card" style="background:#fff; border:1px solid #DCE5F0; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <sc-if value="{{ c.hasNewYearIcicle }}" hint-placeholder-val="{{ false }}">
+                <img class="th-ny-ugolok" src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@7efad2e66369338af1912b67f81fe066568849a7/novy-dizayn/assets/ny/new-year-gift-corner-240.png" alt="Новогодняя скидка −10 000 ₸" width="96" height="95" />
+              </sc-if>
             <a href="{{ c.href }}" style="display:flex; flex-direction:{{ cardDir }}; gap:14px; color:#1A1A1A; text-decoration:none; flex:1;">
               <div style="position:relative; width:{{ photoW }}; flex:none;">
                 <div style="height:{{ photoH }}; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; padding:6px; overflow:hidden;">
@@ -2453,6 +2461,7 @@ class Component extends DCLogic {
         // Акция. Текст в подсказке — тот, что владелец написал в АКЦИИ.csv:
         // объяснение, ПОЧЕМУ цена такая. Ни «было», ни процента скидки в нём быть
         // не может — это проверяет акции.py перед тем, как позиция сюда попадёт.
+        hasNewYearIcicle: !!window.CART?.newYearDiscount?.({ b: it.b, g: s.group, p: pNow }, Date.now()),
         isSale: !!this.saleOf(it),
         saleTitle: (function (sale) {
           if (!sale) return "";

@@ -22,7 +22,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@8f848ecc0c109fd68ea62d46fccc3544ded8a403/novy-dizayn/cart-new-year-2027.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
@@ -347,7 +347,7 @@ class Component extends DCLogic {
         img: this.ph(x.i), boxRef: this.boxRefs[x.sl], qty,
         href: "/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || ""),
         sum: x.p ? this.fmt(x.p * qty) + " ₸" : "цена по запросу",
-        each: !x.p ? "посчитаем при подтверждении" : qty > 1 ? "по " + this.fmt(x.p) + " ₸" : "с НДС",
+        each: x.newYearDiscount ? "Новогодняя скидка −" + this.fmt(x.newYearDiscount * qty) + " ₸" : !x.p ? "посчитаем при подтверждении" : qty > 1 ? "по " + this.fmt(x.p) + " ₸" : "с НДС",
         inc: () => cart && cart.setQty(x.sl, qty + 1),
         // «−» на последней штуке убирает позицию: до 02.09.2026 он упирался в 1 и
         // молча ничего не делал — со стороны это «кнопка сломана».
