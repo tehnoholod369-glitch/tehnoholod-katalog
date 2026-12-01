@@ -1,0 +1,568 @@
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
+
+<x-dc>
+<helmet>
+<title>Ваш заказ — ИП «ТехноХолод»</title>
+<meta name="description" content="Оборудование, соединительный комплект и монтаж отдельными строками. Заказ уходит в WhatsApp составом: артикулы, количество, суммы и контакты." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
+  h1, h2, h3 { font-family: "Inter", "Segoe UI", sans-serif; }
+  a { color: #0066FF; text-decoration: none; }
+  a:hover { color: #0052D6; }
+  input, textarea, select, button { font-family: inherit; }
+  /* Две колонки — только пока помещаются. Инлайн-грид без медиазапроса на 375 px
+     не схлопывался: правая колонка держала 280 px, левой доставалось 47 px, и
+     карточки товара вместе с кнопкой «Убрать из заказа» превращались в полоску. */
+  .th-cart-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(min(280px,100%),1fr); gap:20px; align-items:start; }
+  @media (max-width: 900px) { .th-cart-grid { grid-template-columns:minmax(0,1fr); } }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@10db557d58d99f68298b9c2b96bf46555e99de0e/novy-dizayn/cart-new-year-staging.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=2defb6c8"></script>
+</helmet>
+
+<div style="min-height:100vh; background:#F1F5F9;">
+
+  <div class="th-t1"><div class="th-w"><b>Доставка по Казахстану</b><span><a href="tel:+77000369369">+77 000 369 369</a> · пн–пт 9:00–18:00 · <a href="https://wa.me/77000369369?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C.">Заказать звонок</a></span></div></div>
+<header class="th-hd"><div class="th-w"><button type="button" class="th-bg" data-th-burger aria-label="Меню">☰<span>Меню</span></button><a class="th-lg" href="/"><img src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/assets/logo-369-horizontal-compact.png" alt="ТЕХНОХОЛОД 369" /></a><button type="button" class="th-sr" data-th-search aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>Поиск по каталогу</span></button><nav class="th-ic"><a href="/izbrannoe"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg><span>Избранное</span><i class="th-bd" data-th-fav-count style="display:none"></i></a><a href="/sravnenie"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 20V10M12 20V4M18 20v-7" /></svg><span>Сравнение</span><i class="th-bd" data-th-cmp-count style="display:none"></i></a><a href="/korzina"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg><span>Корзина</span><i class="th-bd" data-th-cart-count></i></a></nav></div></header>
+<nav class="th-mn"><div class="th-w"><a class="th-home" href="/" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg><span>Главная</span></a><a class="th-cat" href="/katalog" data-th-cat aria-expanded="false" aria-controls="th-panel"><span class="th-ci">☰</span><span class="th-ct">Каталог товаров</span></a><div class="th-dd"><a href="/kondicionery-almaty">Кондиционирование</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Кондиционирование" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div></div><div class="th-dd"><a href="/otoplenie">Отопление</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Отопление" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div></div><div class="th-dd"><a href="/ventilyaciya">Вентиляция</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Вентиляция" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div></div><div class="th-dd"><a href="/vodonagrevateli">Водонагреватели</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Водонагреватели" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div></div><a href="/katalog?g=avtonomnoe-pitanie">Автономное питание</a><a href="/brendy">Бренды</a><a href="/baza-znaniy">База знаний</a><a href="/kontakty">Контакты</a></div><div class="th-pn" id="th-panel"><div class="th-w th-pg"><div class="th-pc"><b>Кондиционирование</b><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div><div class="th-pc"><b>Отопление</b><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div><div class="th-pc"><b>Вентиляция</b><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div><div class="th-pc"><b>Водонагреватели и водоочистка</b><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div><div class="th-pc"><b>Автономное питание</b><a href="/katalog?g=avtonomnoe-pitanie">Зарядные станции и солнечные панели</a></div><div class="th-pc"><b>VRF, фанкойлы, чиллеры</b><a href="/katalog?g=mini-vrf">Мини-VRF и мультизональные</a><a href="/katalog?g=fankoyly">Фанкойлы</a><a href="/katalog?g=chillery">Чиллеры</a><a href="/katalog?g=precizionnye">Прецизионные кондиционеры</a><a href="/proekt">Расчёт под объект</a></div></div><div class="th-w th-pf"><a href="/katalog">Весь каталог →</a></div></div></nav>
+  <div style="max-width:1248px; box-sizing:border-box; margin:0 auto; padding:18px 24px 72px 24px;">
+    <div style="font-size:13px; color:#64748B;"><a href="/">Главная</a> → <span style="color:#1A1A1A;">Корзина</span></div>
+    <h1 style="margin:10px 0 0 0; font:800 clamp(26px,5vw,36px)/1.15 Inter,sans-serif; letter-spacing:-0.02em; color:#0033A0;">Ваш заказ</h1>
+    <div style="font-size:15px; color:#64748B; margin-top:8px; line-height:1.6; max-width:820px;">Оборудование, соединительный комплект и монтаж — отдельными строками. Комплект и работы считаются после замера: длина трассы у каждого объекта своя.</div>
+
+    <sc-if value="{{ hasChanges }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#FFF1E3; border:1px solid #F3D2AC; border-radius:12px; padding:16px 18px; margin-top:16px;">
+        <div style="font-size:14px; font-weight:700; color:#B25200;">Пока заказ ждал, данные изменились</div>
+        <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
+          <sc-for list="{{ changes }}" as="c" hint-placeholder-count="2">
+            <div style="font-size:13px; color:#1A1A1A; line-height:1.5;">{{ c }}</div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px; color:#64748B; margin-top:8px; line-height:1.5;">Цены и наличие обновляются при каждом открытии корзины — в заказ уйдут актуальные.</div>
+      </div>
+    </sc-if>
+
+    <div class="th-cart-grid" style="margin-top:20px;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">ОБОРУДОВАНИЕ</div>
+            <sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+              <div onClick="{{ clear }}" style="font-size:13px; color:#64748B; cursor:pointer;">Очистить корзину</div>
+            </sc-if>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px; margin-top:14px;">
+            <sc-for list="{{ items }}" as="i" hint-placeholder-count="2">
+              <div style="display:flex; gap:16px; flex-wrap:wrap; border-bottom:1px solid #E9EFF7; padding-bottom:16px;">
+                <div ref="{{ i.boxRef }}" style="width:118px; height:96px; flex:none; background:#F9FBFE; border:1px solid #E9EFF7; border-radius:8px; display:flex; align-items:center; justify-content:center; padding:8px;">
+                  <img data-url="{{ i.img }}" alt="{{ i.name }}" style="max-width:100%; max-height:100%; object-fit:contain; display:block;" />
+                </div>
+                <div style="flex:1; min-width:200px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; color:#0066FF;">{{ i.brand }}</div>
+                    <div style="font-size:12px; color:#64748B; font-family:ui-monospace,monospace;">{{ i.sku }}</div>
+                    <div style="font-size:12px; font-weight:700; color:{{ i.stockFg }}; background:{{ i.stockBg }}; border-radius:5px; padding:3px 7px;">{{ i.stock }}</div>
+                  </div>
+                  <a href="{{ i.href }}" style="display:block; font-family:Inter,sans-serif; font-size:15px; font-weight:600; line-height:1.35; margin-top:6px; color:#1A1A1A;">{{ i.name }}</a>
+                  <div style="font-size:13px; color:#64748B; margin-top:4px;">{{ i.spec }}</div>
+                  <div onClick="{{ i.remove }}" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#64748B; border:1px solid #DCE5F0; border-radius:8px; padding:7px 11px; margin-top:10px; cursor:pointer;">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:block;"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    Убрать из заказа
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:150px;">
+                  <div style="display:flex; align-items:center; gap:0; border:1px solid #DCE5F0; border-radius:8px; overflow:hidden;">
+                    <div onClick="{{ i.dec }}" style="padding:8px 13px; font-size:16px; font-weight:700; color:#64748B; cursor:pointer;">−</div>
+                    <div style="padding:8px 6px; font-size:15px; font-weight:700; min-width:28px; text-align:center; font-variant-numeric:tabular-nums;">{{ i.qty }}</div>
+                    <div onClick="{{ i.inc }}" style="padding:8px 13px; font-size:16px; font-weight:700; color:#64748B; cursor:pointer;">+</div>
+                  </div>
+                  <div style="font-size:18px; font-weight:700; font-variant-numeric:tabular-nums;">{{ i.sum }}</div>
+                  <div style="font-size:12px; color:#64748B; font-variant-numeric:tabular-nums;">{{ i.each }}</div>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:26px 0; text-align:center;">
+                <div style="font-size:16px; font-weight:600;">В заказе пока ничего нет</div>
+                <div style="font-size:14px; color:#64748B; margin-top:6px; line-height:1.6;">Откройте каталог и нажмите «В корзину» в карточке модели — или напишите площадь помещения в WhatsApp, подберём.</div>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+                  <a href="/katalog" style="background:#0066FF; color:#fff; border-radius:8px; padding:12px 20px; font-size:15px; font-weight:700;">В каталог</a>
+                  <a href="https://wa.me/77000369369" style="border:2px solid #0066FF; color:#0033A0; border-radius:8px; padding:10px 20px; font-size:15px; font-weight:700;">Написать в WhatsApp</a>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">ГОРОД</div>
+          <div style="font-size:13px; color:#64748B; line-height:1.6; margin-top:8px;">С города начинается расчёт: от него зависит, кто поедет на монтаж и как поедет оборудование.</div>
+          <select value="{{ region }}" onChange="{{ onRegion }}" style="width:100%; box-sizing:border-box; margin-top:12px; border:1px solid #DCE5F0; border-radius:8px; padding:13px 12px; font-size:15px; background:#fff; color:#1A1A1A;">
+            <sc-for list="{{ regionOptions }}" as="o" hint-placeholder-count="4">
+              <option value="{{ o.v }}">{{ o.t }}</option>
+            </sc-for>
+          </select>
+          <div style="font-size:13px; color:#64748B; margin-top:10px; line-height:1.6;">{{ regionNote }}</div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">МОНТАЖ И КОМПЛЕКТ</div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <sc-for list="{{ services }}" as="s" hint-placeholder-count="2">
+              <div onClick="{{ s.toggle }}" style="display:flex; gap:14px; align-items:flex-start; border:1px solid {{ s.border }}; background:{{ s.bg }}; border-radius:10px; padding:14px 16px; cursor:{{ s.cursor }};">
+                <div style="width:22px; height:22px; border-radius:6px; border:2px solid {{ s.boxBorder }}; background:{{ s.boxBg }}; flex:none; display:flex; align-items:center; justify-content:center; margin-top:1px;">
+                  <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M4.5 12.5l5 5 10-11" /></svg>
+                  </sc-if>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:15px; font-weight:600; color:{{ s.fg }};">{{ s.title }}</div>
+                  <div style="font-size:13px; color:#64748B; line-height:1.55; margin-top:4px;">{{ s.text }}</div>
+                </div>
+                <div style="font-size:14px; font-weight:700; color:{{ s.priceFg }}; white-space:nowrap;">{{ s.price }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:12px; line-height:1.6;">{{ mountNote }}</div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">ДОСТАВКА</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <sc-for list="{{ deliveryOptions }}" as="d" hint-placeholder-count="3">
+              <div onClick="{{ d.pick }}" style="border:1px solid {{ d.border }}; background:{{ d.bg }}; color:{{ d.fg }}; border-radius:8px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer;">{{ d.label }}</div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:10px; line-height:1.6;">{{ deliveryNote }}</div>
+
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B; margin-top:20px;">ОПЛАТА</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <sc-for list="{{ paymentOptions }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.pick }}" style="border:1px solid {{ p.border }}; background:{{ p.bg }}; color:{{ p.fg }}; border-radius:8px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer;">{{ p.label }}</div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:10px; line-height:1.6;">{{ paymentNote }}</div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">КОНТАКТЫ ДЛЯ ЗАКАЗА</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:10px; margin-top:14px;">
+            <input type="text" placeholder="Имя" value="{{ fName }}" onInput="{{ onName }}" style="border:1px solid {{ nameBorder }}; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+            <input type="tel" placeholder="Телефон или WhatsApp" value="{{ fPhone }}" onInput="{{ onPhone }}" style="border:1px solid {{ phoneBorder }}; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+            <input type="text" placeholder="{{ townPlaceholder }}" value="{{ fTown }}" onInput="{{ onTown }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+            <input type="text" placeholder="Адрес и площадь помещения" value="{{ fAddress }}" onInput="{{ onAddress }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+          </div>
+          <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:10px; margin-top:10px;">
+              <input type="text" placeholder="Организация" value="{{ fCompany }}" onInput="{{ onCompany }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+              <input type="text" placeholder="ИИН/БИН для счёта" value="{{ fBin }}" onInput="{{ onBin }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A;" />
+            </div>
+          </sc-if>
+          <textarea placeholder="Комментарий: удобное время, особенности объекта" value="{{ fComment }}" onInput="{{ onComment }}" style="width:100%; box-sizing:border-box; border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-size:15px; outline:none; color:#1A1A1A; min-height:80px; resize:vertical; margin-top:10px;"></textarea>
+          <div style="font-size:12px; color:#64748B; margin-top:8px; line-height:1.5;">{{ formNote }}</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:24px; position:sticky; top:16px;">
+        <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">Итого</div>
+        <div style="display:flex; flex-direction:column; gap:11px; margin-top:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Оборудование, {{ totalQty }} шт.</span><b style="font-variant-numeric:tabular-nums;">{{ equipTotal }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">в том числе НДС</span><span style="color:#64748B; font-variant-numeric:tabular-nums;">{{ vat }}</span></div>
+          <sc-if value="{{ hasByRequest }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Позиции без цены</span><b style="color:#B25200;">{{ byRequestLine }}</b></div>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Соединительный комплект</span><b style="color:#B25200;">{{ kitLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Монтаж под ключ</span><b style="color:#B25200;">{{ mountLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Доставка</span><b>{{ deliveryLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Город</span><b style="color:{{ cityFg }};">{{ cityLine }}</b></div>
+          <sc-if value="{{ showInstallment }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">В рассрочку, 12 мес</span><b style="font-variant-numeric:tabular-nums;">{{ instTotalLine }}</b></div>
+          </sc-if>
+        </div>
+        <div style="border-top:2px solid #E9EFF7; margin-top:14px; padding-top:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; align-items:baseline;">
+            <span style="font-size:15px; font-weight:600;">К оплате за оборудование</span>
+            <b style="font-size:24px; font-variant-numeric:tabular-nums; color:#E81C1C;">{{ equipTotal }}</b>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:6px; line-height:1.55;">Комплект и работы добавим в счёт после замера — сумма заказа вырастет только на согласованную с вами величину.</div>
+        </div>
+        <sc-if value="{{ showInstallment }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#F1F5F9; border-radius:10px; padding:14px 16px; margin-top:14px;">
+            <div style="font-size:13px; color:#64748B;">Рассрочка 12 месяцев</div>
+            <div style="font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px;">{{ monthly }}</div>
+            <div style="font-size:12px; color:#64748B; margin-top:4px; font-variant-numeric:tabular-nums;">{{ instHint }}</div>
+            <div style="font-size:12px; color:#64748B; margin-top:4px; line-height:1.45;">Оформляет банк. Монтаж в рассрочку не входит.</div>
+          </div>
+        </sc-if>
+        <a href="{{ orderHref }}" onClick="{{ orderClick }}" target="{{ orderTarget }}" rel="noreferrer" style="display:block; background:{{ orderBg }}; color:#fff; border-radius:8px; padding:15px; text-align:center; font-size:16px; font-weight:700; margin-top:16px; cursor:{{ orderCursor }};">{{ submitLabel }}</a>
+        <div style="font-size:12px; color:#64748B; margin-top:12px; line-height:1.5;">Заказ — это не оплата: сначала подтверждаем наличие и срок, потом выставляем счёт или ссылку на оплату.</div>
+        <sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+          <div style="border-top:1px solid #E9EFF7; margin-top:14px; padding-top:12px;">
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; color:#64748B;">ЧТО УЙДЁТ В WHATSAPP</div>
+            <div style="font-size:12px; color:#64748B; line-height:1.6; margin-top:8px; white-space:pre-line; max-height:190px; overflow:auto;">{{ preview }}</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = {
+    items: [], changes: [], loaded: false, titles: {},
+    // Монтаж выключен, пока не выбран город: до этого неизвестно, есть ли кому ехать.
+    // Раньше галка стояла с порога, и заказ из Астаны уходил со строкой «нужен монтаж
+    // под ключ (после замера)» — замерять там некому, обещание отзывать приходилось в
+    // переписке. Комплект от города не зависит: он едет вместе с оборудованием.
+    region: "", town: "", crewRegions: null,
+    mount: false, kit: true,
+    delivery: "",
+    payment: "Kaspi или перевод",
+    name: "", phone: "", address: "", company: "", bin: "", comment: "",
+    // номер заказа приходит из приёмника после отправки; пока пусто — заказ не отправлен
+    orderNo: "", sending: false
+  };
+  boxRefs = {};
+
+  // Справочник городов — тот же, что в приёмнике заявок (автомобильные коды РК).
+  // Второго списка городов не заводим: по этому же коду собирается номер бригады
+  // 369-BR-<РЕГ>-<NNN> и номер Сервис-карты, и по нему же корзина понимает,
+  // есть ли в городе наша бригада.
+  REGIONS = [
+    ["01", "Астана"], ["02", "Алматы"], ["03", "Акмолинская обл."],
+    ["04", "Актюбинская обл."], ["05", "Алматинская обл."], ["06", "Атырауская обл."],
+    ["07", "Западно-Казахстанская обл."], ["08", "Жамбылская обл."],
+    ["09", "Карагандинская обл."], ["10", "Костанайская обл."],
+    ["11", "Кызылординская обл."], ["12", "Мангистауская обл."],
+    ["13", "Туркестанская обл."], ["14", "Павлодарская обл."],
+    ["15", "Северо-Казахстанская обл."], ["16", "Восточно-Казахстанская обл."],
+    ["17", "Шымкент"], ["18", "Абайская обл."], ["19", "Жетысуская обл."],
+    ["20", "Улытауская обл."]
+  ];
+
+  // Где монтаж наш и без оговорок: Алматы (02) и область (05) — зона выезда
+  // бригады 369-BR-02-001 составляет 100 км. Остальные города приходят из реестра.
+  MOUNT_BASE = ["02", "05"];
+
+  fmt(n) { return (window.CART ? window.CART.fmt(n) : String(Math.round(n))); }
+
+  // корзина живёт в localStorage и общая для всех страниц: читаем её, а не свой список
+  syncFromCart() {
+    const list = (window.CART ? window.CART.list() : []);
+    list.forEach(x => { if (!this.boxRefs[x.sl]) this.boxRefs[x.sl] = React.createRef(); });
+    this.setState({ items: list });
+  }
+
+  componentDidMount() {
+    this.syncFromCart();
+    // названия групп берём из данных: захардкоженный список устаревает при новой группе
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => {
+      const titles = {};
+      ((d && d.groups) || []).forEach(g => { titles[g.slug] = g.title; });
+      this.setState({ titles });
+    }).catch(() => {});
+    this.__onCart = () => this.syncFromCart();
+    window.addEventListener("th-cart", this.__onCart);
+    // Кто где монтирует — берём из того же реестра бригад, что рисует /brigady:
+    // второго списка «где мы работаем» не заводим, иначе он разойдётся с реестром.
+    // Не ответил — остаёмся с crewRegions: null и говорим «подтвердим при звонке»,
+    // а не «монтажа нет»: молчание сети не повод отказать клиенту.
+    if (window.CART && window.CART.exec) {
+      fetch(window.CART.exec + "?data=brigady", { cache: "no-cache" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          const regs = ((d && d.brigady) || []).map(c => String(c.region || "")).filter(Boolean);
+          // Зона выезда алматинской бригады — 100 км, это вся ближняя область
+          // (Талгар, Отеген батыр, Бурундай — под них есть отдельные страницы).
+          if (regs.indexOf("02") >= 0 && regs.indexOf("05") < 0) regs.push("05");
+          this.setState({ crewRegions: regs });
+        }).catch(() => {});
+    }
+    // цена и наличие сверяются с мастером при каждом открытии корзины
+    if (window.CART) {
+      window.CART.refresh().then(res => {
+        // ключ именно changed — так его отдаёт CART.refresh(). Здесь стояло res.changes,
+        // всегда undefined: плашка «Пока заказ ждал, данные изменились» не показывалась
+        // никогда, чем бы цена ни кончилась.
+        const changes = (res.changed || []).map(c =>
+          c.what === "цена изменилась" ? c.n + ": цена была " + c.was + ", стала " + c.now
+          : c.what === "наличие изменилось" ? c.n + ": было «" + c.was + "», стало «" + c.now + "»"
+          : c.n + ": " + c.what);
+        this.setState({ items: window.CART.list(), changes, loaded: true });
+      });
+    }
+    this.syncPhotos();
+  }
+
+  componentWillUnmount() { window.removeEventListener("th-cart", this.__onCart); }
+
+  syncPhotos() {
+    Object.keys(this.boxRefs).forEach(k => {
+      const box = this.boxRefs[k] && this.boxRefs[k].current;
+      if (!box) return;
+      box.querySelectorAll("img[data-url]").forEach(el => {
+        const u = el.getAttribute("data-url");
+        if (!u || u.indexOf("{{") >= 0 || el.getAttribute("src") === u) return;
+        // одна попытка со вторым хранилищем, прежде чем прятать пустой прямоугольник
+        el.onerror = () => {
+          const alt = window.photoAlt ? window.photoAlt(el.getAttribute("src")) : "";
+          if (alt && el.getAttribute("src") !== alt) { el.onerror = null; el.setAttribute("src", alt); }
+          else el.style.display = "none";
+        };
+        el.setAttribute("src", u);
+      });
+    });
+  }
+
+  componentDidUpdate() { this.syncPhotos(); }
+
+  ph(u) { return u ? (window.photoUrl ? window.photoUrl(u) : u) : ""; }
+
+  renderVals() {
+    const s = this.state;
+    const items = s.items || [];
+    const cart = window.CART;
+
+    const rows = items.map(x => {
+      const qty = x.q || 1;
+      const inStock = /налич/i.test(x.st || "");
+      return {
+        brand: x.b, sku: x.s ? "арт. " + x.s : "артикул уточняется", name: x.n,
+        spec: (s.titles || {})[x.g] || "",
+        stock: x.st || "уточняется",
+        stockFg: inStock ? "#178841" : "#B25200",
+        stockBg: inStock ? "#E7F7F0" : "#FFF1E3",
+        img: this.ph(x.i), boxRef: this.boxRefs[x.sl], qty,
+        href: "/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || ""),
+        sum: x.p ? this.fmt(x.p * qty) + " ₸" : "цена по запросу",
+        each: x.newYearDiscount ? "Новогодняя скидка −" + this.fmt(x.newYearDiscount * qty) + " ₸" : !x.p ? "посчитаем при подтверждении" : qty > 1 ? "по " + this.fmt(x.p) + " ₸" : "с НДС",
+        inc: () => cart && cart.setQty(x.sl, qty + 1),
+        // «−» на последней штуке убирает позицию: до 02.09.2026 он упирался в 1 и
+        // молча ничего не делал — со стороны это «кнопка сломана».
+        dec: () => cart && (qty > 1 ? cart.setQty(x.sl, qty - 1) : cart.remove(x.sl)),
+        remove: () => cart && cart.remove(x.sl)
+      };
+    });
+
+    const equip = items.reduce((n, x) => n + (x.p || 0) * (x.q || 1), 0);
+    const totalQty = items.reduce((n, x) => n + (x.q || 1), 0);
+    const byRequest = items.filter(x => !x.p).length;
+
+    // Город решает две вещи: кто поедет на монтаж и как поедет оборудование.
+    // hasCrew: true — бригада в реестре есть, false — нет, null — реестр не ответил
+    // или город ещё не выбран. Три состояния, а не два: «не знаем» и «нет» —
+    // разные ответы клиенту.
+    const region = s.region;
+    const regionLabel = (this.REGIONS.filter(r => r[0] === region)[0] || [])[1] || "";
+    // Алматы и область держим своими без всякого запроса: бригада наша, витрина обещает
+    // монтаж там в девяти местах, и молчание приёмника не повод отказать в родном городе.
+    // Реестр только добавляет города, отнять эти два он не может.
+    const hasCrew = !region ? null
+      : this.MOUNT_BASE.indexOf(region) >= 0 ? true
+      : s.crewRegions ? s.crewRegions.indexOf(region) >= 0
+      : null;
+    const mountAsk = !!region && hasCrew !== true;
+
+    const svc = (key, title, text, price, locked) => {
+      const on = !locked && s[key];
+      return {
+        title, text, price, on,
+        toggle: () => { if (!locked) this.setState({ [key]: !on }); },
+        border: locked ? "#E9EFF7" : on ? "#B9DBF7" : "#DCE5F0",
+        bg: locked ? "#F9FBFE" : on ? "#E9F4FF" : "#fff",
+        boxBorder: locked ? "#E9EFF7" : on ? "#0066FF" : "#DCE5F0",
+        boxBg: locked ? "#F1F5F9" : on ? "#0066FF" : "#fff",
+        cursor: locked ? "default" : "pointer",
+        fg: locked ? "#64748B" : "#1A1A1A",
+        priceFg: locked ? "#64748B" : "#B25200"
+      };
+    };
+
+    const chip = (key, label) => ({
+      label,
+      pick: () => this.setState({ [key]: label }),
+      border: s[key] === label ? "#0066FF" : "#DCE5F0",
+      bg: s[key] === label ? "#E9F4FF" : "#fff",
+      fg: s[key] === label ? "#0033A0" : "#64748B"
+    });
+
+    // Способы доставки следуют из города: «Алматы, до адреса» при заказе в Актобе —
+    // противоречие, которое клиент замечает раньше нас.
+    const deliveryNotes = region === "02" ? {
+      "Алматы, до адреса": "Доставка по городу — стоимость уточняется при подтверждении заказа, зависит от адреса и габаритов.",
+      "Самовывоз": "Забрать можно после подтверждения наличия. Часть позиций идёт под заказ и приходит в Алматы в срок поставки."
+    } : region === "05" ? {
+      "По области, до адреса": "Возим по Алматинской области — стоимость зависит от адреса и габаритов, назовём при подтверждении.",
+      "Самовывоз": "Забрать в Алматы можно после подтверждения наличия."
+    } : region ? {
+      "Транспортной компанией": "Отправка ТК по её тарифу, оборудование в заводской упаковке. Срок называем при подтверждении — зависит от города и наличия позиции.",
+      "Самовывоз": "Забрать в Алматы можно после подтверждения наличия."
+    } : {};
+    const paymentNotes = {
+      "Kaspi или перевод": "Оплата на наш счёт: основной — АО «Банк ЦентрКредит». Если ваш счёт в Kaspi, Halyk или ForteBank — дадим реквизиты в том же банке. Отгрузка после поступления оплаты.",
+      "Рассрочка до 24 месяцев": "Оформляет банк. Решение об одобрении — на стороне банка. Монтаж в рассрочку не входит.",
+      "Счёт для юрлица": "Выставим счёт с НДС, договор и закрывающие документы. Понадобятся наименование и ИИН/БИН."
+    };
+
+    const isCompany = s.payment === "Счёт для юрлица";
+    const installment = s.payment === "Рассрочка до 24 месяцев";
+
+    // Город в заказ уходит одной строкой: «Алматинская обл., Талгар». Регион берётся
+    // из справочника, посёлок дописывает клиент — по одному региону адрес не найти.
+    const town = s.town.trim();
+    const cityLabel = regionLabel ? (town ? regionLabel + ", " + town : regionLabel) : town;
+    // Рассрочка = розница ×1,175 (правило каталога, без исключений и без округления
+    // до 990). До 02.09.2026 коэффициент стоял только в строке «₸/мес», а итог и заказ
+    // уходили по рознице: клиент видел 12 × 12 337 ₸ при сумме 125 990 ₸.
+    const instTotal = equip * 1.175;
+
+    const form = {
+      name: s.name.trim(), phone: s.phone.trim(), city: cityLabel,
+      address: s.address.trim(), company: isCompany ? s.company.trim() : "",
+      bin: isCompany ? s.bin.trim() : "", comment: s.comment.trim(),
+      mount: s.mount, mountAsk: mountAsk, kit: s.kit, delivery: s.delivery, payment: s.payment,
+      // Строку монтажа для заказа собирает страница: она одна знает, бригады нет
+      // или реестр ещё не ответил. «Бригады нет» — утверждение, и говорить его,
+      // когда мы просто не дозвонились до реестра, нельзя.
+      mountLine: hasCrew === true ? "Нужен монтаж под ключ (считается после замера)."
+        : hasCrew === false ? "Нужен монтаж: АРТЕЛИ в этом городе нет — ищем исполнителя, подтвердим при звонке."
+        : "Нужен монтаж: исполнителя в этом городе подтвердим при звонке.",
+      instTotal: installment && equip ? this.fmt(instTotal) + " ₸" : "",
+      instMonthly: installment && equip ? this.fmt(instTotal / 12) + " ₸" : ""
+    };
+    const phoneOk = form.phone.replace(/[^\d]/g, "").length >= 10;
+    const ready = items.length > 0 && form.name.length > 1 && phoneOk && !!region;
+
+    return {
+      items: rows,
+      isEmpty: items.length === 0,
+      notEmpty: items.length > 0,
+      clear: () => { if (cart) cart.clear(); },
+      hasChanges: (s.changes || []).length > 0,
+      changes: s.changes || [],
+
+      services: [
+        svc("mount", "Монтаж под ключ",
+          !region ? "Сначала выберите город — от него зависит, кто поедет на монтаж и как считается выезд."
+          : hasCrew === true ? "Установка блоков, вакуумирование, пусконаладка, уборка. Срок 1–3 дня после доставки."
+          : hasCrew === false ? "АРТЕЛИ в этом городе у нас нет. Заявку примем и поищем монтажников — цену и срок подтвердим при звонке, до начала работ."
+          : "Проверим по реестру бригад, кого можем отправить. Подтвердим при звонке, до начала работ.",
+          !region ? "нужен город" : hasCrew === true ? "после замера" : "уточним",
+          !region),
+        svc("kit", "Соединительный комплект и трасса", "Медные трубы, изоляция, кабель, дренаж. Длина зависит от расположения наружного блока.", "по длине трассы", false)
+      ],
+      mountNote: !region
+        ? "Город выбирается первым: в Алматы и области монтаж делает АРТЕЛЬ, в других городах мы сначала ищем исполнителя."
+        : hasCrew === true
+        ? "Мы не подставляем сумму монтажа заранее: она зависит от длины трассы, этажа и доступа к наружному блоку. Замерщик назовёт цену до начала работ."
+        : "Оборудование отправим транспортной компанией в любом случае. Монтаж в этом городе — отдельный разговор: подтвердим исполнителя и цену до того, как что-то оплачивать.",
+      regionOptions: [{ v: "", t: "— выберите город —" }]
+        .concat(this.REGIONS.map(r => ({ v: r[0], t: r[1] }))),
+      region,
+      regionNote: !region
+        ? "Из справочника — тот же список городов, по которому ведём бригады и сервис-карты."
+        : hasCrew === true ? regionLabel + " — здесь работает АРТЕЛЬ: монтаж, гарантия на работы и ТО наши."
+        : hasCrew === false ? regionLabel + " — АРТЕЛИ здесь нет. Оборудование отправим транспортной компанией, по монтажу вернёмся с ответом."
+        : regionLabel + " — сверяемся с реестром бригад, кого можем отправить.",
+      onRegion: e => {
+        const v = e.target.value;
+        this.setState({
+          region: v, mount: !!v,
+          delivery: v === "02" ? "Алматы, до адреса"
+            : v === "05" ? "По области, до адреса"
+            : v ? "Транспортной компанией" : ""
+        });
+      },
+      deliveryOptions: Object.keys(deliveryNotes).map(k => chip("delivery", k)),
+      deliveryNote: s.delivery ? deliveryNotes[s.delivery] : "Выберите город — покажем, как повезём.",
+      paymentOptions: Object.keys(paymentNotes).map(k => chip("payment", k)),
+      paymentNote: paymentNotes[s.payment],
+      isCompany,
+
+      fName: s.name, fPhone: s.phone, fTown: s.town, fAddress: s.address,
+      fCompany: s.company, fBin: s.bin, fComment: s.comment,
+      townPlaceholder: region === "02" ? "Район города" : region ? "Населённый пункт" : "Населённый пункт или район",
+      onName: e => this.setState({ name: e.target.value }),
+      onPhone: e => this.setState({ phone: e.target.value }),
+      onTown: e => this.setState({ town: e.target.value }),
+      onAddress: e => this.setState({ address: e.target.value }),
+      onCompany: e => this.setState({ company: e.target.value }),
+      onBin: e => this.setState({ bin: e.target.value }),
+      onComment: e => this.setState({ comment: e.target.value }),
+      nameBorder: !form.name || form.name.length > 1 ? "#DCE5F0" : "#E81C1C",
+      phoneBorder: !form.phone || phoneOk ? "#DCE5F0" : "#E81C1C",
+      // После отправки на том же месте показываем номер: отдельную плашку заводить
+      // не стали — человек смотрит именно сюда, когда нажал кнопку.
+      formNote: s.orderNo
+        ? "Заказ " + s.orderNo + " принят — он уже у нас в системе. Номер пригодится "
+          + "при вопросах по заказу, доставке и возврату."
+        : s.sending ? "Отправляем заказ…"
+        : ready
+        ? "Всё заполнено — заказ уйдёт в WhatsApp составом, останется нажать «Отправить»."
+        : !region
+        ? "Выберите город выше: от него зависят доставка и монтаж, без него заказ не считается."
+        : "Имя и телефон нужны, чтобы перезвонить и подтвердить наличие. Остальное — по желанию.",
+
+      totalQty,
+      equipTotal: equip ? this.fmt(equip) + " ₸" : "0 ₸",
+      // ставка НДС 16 %: сумма уже с налогом, выделяем его обратным счётом
+      vat: equip ? this.fmt(equip * 16 / 116) + " ₸" : "0 ₸",
+      hasByRequest: byRequest > 0,
+      byRequestLine: byRequest + " шт. — посчитаем",
+      kitLine: s.kit ? "по длине трассы" : "не нужен",
+      mountLine: !s.mount ? "не нужен" : hasCrew === true ? "после замера" : "уточним",
+      cityLine: regionLabel || "не выбран",
+      cityFg: regionLabel ? "#1A1A1A" : "#B25200",
+      deliveryLine: !s.delivery ? "нужен город" : s.delivery === "Самовывоз" ? "бесплатно" : "уточняется",
+      showInstallment: false,
+      // рассрочка = розница x 1,175, делится на 12 месяцев без округления до 990
+      monthly: this.fmt(instTotal / 12) + " ₸/мес",
+      instTotalLine: this.fmt(instTotal) + " ₸",
+      instHint: "12 × " + this.fmt(instTotal / 12) + " ₸ · при оплате сразу " + this.fmt(equip) + " ₸",
+
+      submitLabel: !items.length ? "Добавьте позиции из каталога"
+        : !region ? "Выберите город"
+        : !ready ? "Заполните имя и телефон"
+        : s.sending ? "Отправляем…"
+        : isCompany ? "Запросить счёт" : "Проверить тестовый заказ",
+      // href оставлен запасным путём: если JS-обработчик не сработает, ссылка
+      // всё равно откроет WhatsApp с составом — просто без номера.
+      orderHref: ready && cart ? cart.orderHref(form) : "",
+      orderTarget: ready ? "_blank" : "",
+      // Заказ сперва уходит в приёмник и получает номер, потом открывается WhatsApp.
+      // Окно открываем ДО ожидания ответа: открытое после await блокируется
+      // как попап. Приёмник не ответил — уходим без номера, продажу не теряем.
+      orderClick: e => {
+        if (!ready || s.sending) { e.preventDefault(); return; }
+        e.preventDefault();
+        this.setState({ sending: true });
+        const done = (no) => {
+          this.setState({ sending: false, orderNo: no || "" });
+
+          window.location.hash = "test-order";
+        };
+        if (cart && cart.submitOrder) { cart.submitOrder(form).then(done).catch(() => done("")); }
+        else { done(""); }
+      },
+      orderBg: ready ? "#0066FF" : "#8FB6E4",
+      orderCursor: ready ? "pointer" : "not-allowed",
+      preview: cart && items.length ? cart.orderText(form) : ""
+    };
+  }
+}
+</script>
+
+
+
