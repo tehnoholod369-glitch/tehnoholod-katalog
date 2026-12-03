@@ -876,7 +876,11 @@ class Component extends DCLogic {
     // Заголовок вкладки, описание и og:* — под выбранную группу (NOGI 12.09.2026).
     this.головаПодГруппу(meta, txt, s);
 
-    const items = s.items || [];
+    const campaignOnly = s.group === "bytovye" && new URLSearchParams(location.search).get("promo") === "new-year";
+    const campaignNow = Date.now();
+    const campaignDiscount = it => window.CART?.newYearDiscount?.({ b: it.b, g: s.group, p: this.priceOf(it) }, campaignNow);
+    const allItems = s.items || [];
+    const items = campaignOnly ? allItems.filter(it => !it.acc && campaignDiscount(it)) : allItems;
     const picks = s.picks || [];
     const needle = (s.q || "").trim().toLowerCase();
 
@@ -2461,7 +2465,7 @@ class Component extends DCLogic {
         // Акция. Текст в подсказке — тот, что владелец написал в АКЦИИ.csv:
         // объяснение, ПОЧЕМУ цена такая. Ни «было», ни процента скидки в нём быть
         // не может — это проверяет акции.py перед тем, как позиция сюда попадёт.
-        hasNewYearIcicle: !!window.CART?.newYearDiscount?.({ b: it.b, g: s.group, p: pNow }, Date.now()),
+        hasNewYearIcicle: !!campaignDiscount(it),
         isSale: !!this.saleOf(it),
         saleTitle: (function (sale) {
           if (!sale) return "";
@@ -2650,7 +2654,7 @@ class Component extends DCLogic {
       counterText: s.loading ? "Загружаем…"
         : accMode
           ? "Показано " + visible.length + " из " + list.length + " · сопутствующие товары к оборудованию, совместимость уточняйте по модели"
-          : "Показано " + visible.length + " из " + list.length,
+          : (campaignOnly ? "Новогодняя акция · " : "") + "Показано " + visible.length + " из " + list.length,
       dateNote: "",
       footNote: "В каталоге " + this.plural(total, "позиция", "позиции", "позиций")
         + " в " + this.plural(groups.length, "группе", "группах", "группах")
