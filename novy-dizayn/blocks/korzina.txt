@@ -119,17 +119,17 @@
           <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">МОНТАЖ И КОМПЛЕКТ</div>
           <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
             <sc-for list="{{ services }}" as="s" hint-placeholder-count="2">
-              <div onClick="{{ s.toggle }}" style="display:flex; gap:14px; align-items:flex-start; border:1px solid {{ s.border }}; background:{{ s.bg }}; border-radius:10px; padding:14px 16px; cursor:{{ s.cursor }};">
+              <div onClick="{{ s.toggle }}" style="display:flex; flex-wrap:wrap; gap:8px 14px; align-items:flex-start; border:1px solid {{ s.border }}; background:{{ s.bg }}; border-radius:10px; padding:14px 16px; cursor:{{ s.cursor }};">
                 <div style="width:22px; height:22px; border-radius:6px; border:2px solid {{ s.boxBorder }}; background:{{ s.boxBg }}; flex:none; display:flex; align-items:center; justify-content:center; margin-top:1px;">
                   <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M4.5 12.5l5 5 10-11" /></svg>
                   </sc-if>
                 </div>
-                <div style="flex:1; min-width:0;">
+                <div style="flex:1 1 150px; min-width:0;">
                   <div style="font-size:15px; font-weight:600; color:{{ s.fg }};">{{ s.title }}</div>
                   <div style="font-size:13px; color:#64748B; line-height:1.55; margin-top:4px;">{{ s.text }}</div>
                 </div>
-                <div style="font-size:14px; font-weight:700; color:{{ s.priceFg }}; white-space:nowrap;">{{ s.price }}</div>
+                <div style="font-size:14px; font-weight:700; color:{{ s.priceFg }}; flex:0 0 auto; margin-left:auto;">{{ s.price }}</div>
               </div>
             </sc-for>
           </div>
@@ -179,10 +179,10 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Оборудование, {{ totalQty }} шт.</span><b style="font-variant-numeric:tabular-nums;">{{ equipTotal }}</b></div>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">в том числе НДС</span><span style="color:#64748B; font-variant-numeric:tabular-nums;">{{ vat }}</span></div>
           <sc-if value="{{ hasByRequest }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Позиции без цены</span><b style="color:#B25200;">{{ byRequestLine }}</b></div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Позиции без цены</span><b style="color:#64748B;">{{ byRequestLine }}</b></div>
           </sc-if>
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Соединительный комплект</span><b style="color:#B25200;">{{ kitLine }}</b></div>
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Монтаж под ключ</span><b style="color:#B25200;">{{ mountLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Соединительный комплект</span><b style="color:#64748B;">{{ kitLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Монтаж под ключ</span><b style="color:#64748B;">{{ mountLine }}</b></div>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Доставка</span><b>{{ deliveryLine }}</b></div>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; font-size:14px;"><span style="color:#64748B;">Город</span><b style="color:{{ cityFg }};">{{ cityLine }}</b></div>
           <sc-if value="{{ showInstallment }}" hint-placeholder-val="{{ true }}">
@@ -386,7 +386,7 @@ class Component extends DCLogic {
         boxBg: locked ? "#F1F5F9" : on ? "#0066FF" : "#fff",
         cursor: locked ? "default" : "pointer",
         fg: locked ? "#64748B" : "#1A1A1A",
-        priceFg: locked ? "#64748B" : "#B25200"
+        priceFg: "#64748B"
       };
     };
 
