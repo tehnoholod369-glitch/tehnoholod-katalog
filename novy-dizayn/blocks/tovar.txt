@@ -911,8 +911,11 @@ class Component extends DCLogic {
       // к году, аппарат тот же. Файл маленький; не загрузился — карточка просто
       // не покажет плашку, остальное работает (31.08.2026).
       fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/vypuski.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/akcii.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-    ]).then(([items, details, aux, vypuski, saleData]) => {
+      fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/akcii.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      // «Что подходит к этой модели» по списку сопутствующих поставщика (06.12.2026). Нет файла или
+      // нет записи про модель — блок сопутствующих у бризера не показывается, а не заполняется чем попало.
+      fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/soput.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    ]).then(([items, details, aux, vypuski, saleData, soput]) => {
       // ключ sl устойчив к пересборке данных, номер в массиве — нет
       let i = idx;
       if (sl) {
@@ -920,7 +923,7 @@ class Component extends DCLogic {
         if (found >= 0) i = found;
       }
       const selected = Math.min(i, Math.max(0, items.length - 1));
-      this.setState({ items, details, aux, vypuski, sale: (saleData && saleData.items) || {}, idx: selected, loading: false });
+      this.setState({ items, details, aux, vypuski, soput: soput || {}, sale: (saleData && saleData.items) || {}, idx: selected, loading: false });
       this.loadPostSaleProduct(items[selected] && items[selected].s);
       if (window.TH_LEAD && items[selected]) window.TH_LEAD.event({ channel:"карточка товара", ev:"view_item", val:items[selected].n || "", brand:items[selected].b, type:group, model:items[selected].s });
     }).catch(() => this.setState({ items: [], details: [], loading: false }));
@@ -1075,8 +1078,27 @@ class Component extends DCLogic {
           a: "Нет. Монтаж считается отдельно: состав и стоимость работ бригада называет до начала работ." });
       } catch (e) { /* FAQ по завесам не должен ронять карточку */ }
     }
-    if (цена) out.push({ q: "Сколько стоит " + модель + "?",
-      a: "Цена " + цена.toLocaleString("ru-RU") + " ₸ с НДС. Цена указана за оборудование. Наличие смотрите на странице товара." });
+    // 06.12.2026 (замечание владельца): вопрос «Сколько стоит…» убран у всех позиций — цена уже на странице
+    // и меняется, а ответ лишь повторял её. Вместо него — вопросы из данных самой позиции; нет данных — нет вопроса.
+    if (it.t === "Бризер") {
+      try {
+        const кап = t => t.charAt(0).toUpperCase() + t.slice(1);
+        const расх = м["Производительность"], шум = м["Уровень шума"], мощн = м["Потребляемая мощность"],
+          напр = м["Электропитание"], гар = м["Гарантия"], габ = м["Габариты В×Ш×Г"], стр = м["Страна производства"];
+        const воздух = [расх ? "производительность — " + расх : "", шум ? "уровень шума — " + шум : ""].filter(Boolean);
+        if (воздух.length) out.push({ q: "Какая производительность и шум у " + модель + "?", a: кап(воздух.join(", ")) + "." });
+        const питание = [напр ? "электропитание — " + напр : "", мощн ? "потребляемая мощность — " + мощн : ""].filter(Boolean);
+        if (питание.length) out.push({ q: "Какое питание и потребление у " + модель + "?", a: кап(питание.join(", ")) + "." });
+        if (габ) out.push({ q: "Какие габариты у " + модель + "?", a: "Высота × ширина × глубина — " + габ + "." });
+        const _сп = (this.state && this.state.soput && this.state.soput[it.sl]) || null;
+        const _имена = _сп ? _сп.map(sl => ((this.state.items || []).find(x => x.sl === sl) || {}).n).filter(Boolean) : [];
+        if (_имена.length) out.push({ q: "Какие фильтры и опции подходят к " + модель + "?",
+          a: "Поставщик указывает как сопутствующие к этой модели: " + _имена.join("; ") + "." });
+        if (гар) out.push({ q: "Какая гарантия на " + модель + "?", a: "Гарантия производителя — " + гар + (стр ? ". Страна производства — " + стр : "") + "." });
+        out.push({ q: "Входит ли монтаж в цену " + модель + "?",
+          a: "Нет. Монтаж считается отдельно: состав и стоимость работ бригада называет до начала работ." });
+      } catch (e) { /* FAQ бризера не должен ронять карточку */ }
+    }
     const КОМПЛЕКТ_ТЕКСТ = "В комплект поставки входят медные трубы (3 м) и пульт управления.";
     const КОМПЛЕКТ_МОДЕЛИ = ["tcl-tac-fr12inv-r3", "tcl-tac-fr09hsv-p7w", "tcl-tac-fr09hsv-p7s", "tcl-tac-fr10hsv-p7b",
       "tcl-tac-fr12hsv-p7w", "tcl-tac-fr12hsv-p7s", "tcl-tac-fr13hsv-p7b", "tcl-tac-fr18hsv-p7w", "tcl-tac-fr18hsv-p7s", "tcl-tac-fr18hsv-p7b"];
@@ -1398,7 +1420,13 @@ class Component extends DCLogic {
     const accAll = items.filter(x => x.acc && x.sl !== it.sl && !accForeign(x));
     const sameBrand = accAll.filter(x => x.b && it.b && x.b === it.b);
     const accSameBrand = sameBrand.length > 0;
-    const accList = (accSameBrand ? sameBrand : accAll)
+    // 06.12.2026 (замечание владельца): у бризеров показываем ТОЛЬКО то, что поставщик назвал сопутствующим
+    // именно к этой модели (data/soput.json). Нет списка — блока нет: «первые пять аксессуаров группы подряд»
+    // читались как совместимые, хотя совместимость не подтверждена.
+    const _бризер = it.t === "Бризер";
+    const accBySupplier = (s.soput && s.soput[it.sl])
+      ? s.soput[it.sl].map(sl => items.find(x => x.sl === sl)).filter(x => x && x.acc) : null;
+    const accList = _бризер ? (accBySupplier || []) : (accSameBrand ? sameBrand : accAll)
       .slice()
       .sort((a, b) => (/налич/i.test(b.st || "") ? 1 : 0) - (/налич/i.test(a.st || "") ? 1 : 0)
         || (a.p || 9e9) - (b.p || 9e9))
@@ -1720,7 +1748,9 @@ class Component extends DCLogic {
       // Совместимость по данным не подтверждена — так и написано в подписи, не обещаем.
       hasAcc: accList.length > 0,
       accRef: this.accRef,
-      accNote: accList.every(x => (x.sp || []).some(s => /^совместимост/i.test(String(s[0]))))
+      accNote: accBySupplier
+        ? "Подобрано по списку сопутствующих поставщика для этой модели. Остальное из группы не показываем."
+        : accList.every(x => (x.sp || []).some(s => /^совместимост/i.test(String(s[0]))))
         ? "Совместимость указана в характеристиках каждой позиции — мы проверили её сами, "
           + "а не взяли из данных поставщика."
         : accSameBrand
