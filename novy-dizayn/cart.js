@@ -96,14 +96,44 @@
     return read().reduce(function (n, x) { return n + (x.q || 1); }, 0);
   }
 
+  var newYearBrands = new Set(["ELECTROLUX", "GREE", "HISENSE", "BALLU", "CHERBROOKE", "THAICON", "TCL"]);
+  var newYearStart = Date.parse("2026-12-01T00:00:00+05:00");
+  var newYearEnd = Date.parse("2027-02-01T00:00:00+05:00");
+
+  // Включатель: скидка действует только на странице корзины (/korzina) либо там, где страница
+  // сама выставила window.TH_CART_NEW_YEAR = true до загрузки скрипта. Без этого cart.js
+  // на остальных страницах — каталог, КП, шапка — считает цены как раньше.
+  function newYearOn() {
+    if (window.TH_CART_NEW_YEAR === true) return true;
+    try { return /^\/(novy-)?korzina\/?$/.test(window.location.pathname || ""); } catch (e) { return false; }
+  }
+
+  function newYearDiscount(item, now) {
+    if (!newYearOn()) return 0;
+    var brand = String(item.b || "").trim().toUpperCase();
+    return now >= newYearStart && now < newYearEnd && item.g === "bytovye" &&
+      newYearBrands.has(brand) && item.p > 10000 ? 10000 : 0;
+  }
+
+  function pricedList() {
+    var now = Date.now();
+    return read().map(function (item) {
+      var discount = newYearDiscount(item, now);
+      if (!discount) return item;
+      var price = item.p - discount;
+      return Object.assign({}, item, { p: price, pt: fmt(price) + " ₸", newYearDiscount: discount });
+    });
+  }
+
   function total() {
-    return read().reduce(function (n, x) { return n + (x.p || 0) * (x.q || 1); }, 0);
+    return pricedList().reduce(function (n, x) { return n + (x.p || 0) * (x.q || 1); }, 0);
   }
 
   var CART = {
-    list: function () { return read().slice(); },
+    list: function () { return pricedList(); },
     count: count,
     total: total,
+    newYearDiscount: newYearDiscount,
 
     /** Добавить позицию каталога. item — объект из data/<группа>.json плюс g. */
     add: function (item, qty) {
@@ -206,7 +236,7 @@
     /** Текст заказа для WhatsApp: состав, суммы и контакты одной строкой на позицию. */
     orderText: function (form, number) {
       form = form || {};
-      var list = read();
+      var list = pricedList();
       var lines = [];
       // Номер первой строкой: по нему заказ находится и у нас, и у клиента.
       // Нет номера (приёмник не ответил) — просто не пишем: заказ уходит как раньше,
@@ -220,6 +250,7 @@
           + (x.s ? " (арт. " + x.s + ")" : "")
           + " — " + q + " шт."
           + (x.p ? " x " + x.pt + " = " + fmt(x.p * q) + " ₸" : " — цена по запросу")
+          + (x.newYearDiscount ? " · новогодняя скидка " + fmt(x.newYearDiscount * q) + " ₸" : "")
           + (x.st ? " · " + x.st : "")
         );
       });
@@ -273,7 +304,7 @@
      *  заказ должен уйти в WhatsApp в любом случае. */
     submitOrder: function (form) {
       form = form || {};
-      var items = read().map(function (x) {
+      var items = pricedList().map(function (x) {
         return {
           art: x.s || "", name: x.n || "", brand: x.b || "",
           group: x.g || "", sub: x.sub || "",
