@@ -77,6 +77,17 @@
       <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:60px 24px; text-align:center; font-size:16px; color:#606F85;">Загружаем данные модели…</div>
     </sc-if>
 
+    <sc-if value="{{ missing }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:48px 24px; text-align:center;">
+        <h1 style="font-size:24px; line-height:1.3; margin:0; color:#1A1A1A;">Этой модели нет в каталоге</h1>
+        <div style="font-size:15px; color:#606F85; line-height:1.6; max-width:520px; margin:12px auto 0 auto;">Возможно, она снята с продажи. Напишите нам — проверим и подберём замену.</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px;">
+          <a href="{{ groupHref }}" style="display:inline-block; background:#0066FF; color:#fff; border-radius:10px; padding:13px 20px; font-size:15px; font-weight:700;">Раздел «{{ groupTitle }}»</a>
+          <a href="{{ missingWa }}" style="display:inline-block; border:1px solid #0066FF; color:#0066FF; border-radius:10px; padding:12px 20px; font-size:15px; font-weight:700;">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
       <div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
@@ -899,7 +910,7 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener("th-cart", this.__onCart); }
 
   load(group, idx, sl) {
-    this.setState({ loading: true, group, idx, photo: 0, videoPlay: false });
+    this.setState({ loading: true, group, idx, photo: 0, missing: false, videoPlay: false });
     Promise.all([
       fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/" + group + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []),
       fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/details/" + group + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []),
@@ -921,6 +932,9 @@ class Component extends DCLogic {
       if (sl) {
         const found = items.findIndex(x => x.sl === sl);
         if (found >= 0) i = found;
+        // 07.12.2026: модели по ссылке нет в данных — раньше вместо неё молча рисовался первый
+        // товар группы (чужие фото и цена). Пустые данные (сбой загрузки) сюда не относятся.
+        else if (items.length) { this.setState({ items: [], details: [], missing: true, missingSl: sl, loading: false }); return; }
       }
       const selected = Math.min(i, Math.max(0, items.length - 1));
       this.setState({ items, details, aux, vypuski, soput: soput || {}, sale: (saleData && saleData.items) || {}, idx: selected, loading: false });
@@ -1400,6 +1414,13 @@ class Component extends DCLogic {
     const items = s.items || [];
     const cartN = s.cartN || (window.CART ? window.CART.count() : 0);
     const it = items[s.idx];
+    if (s.missing) {
+      return { loading: false, ready: false, missing: true, groupTitle: titles[s.group] || "Каталог",
+               groupHref: "/katalog?g=" + s.group,
+               missingWa: "https://wa.me/77000369369?text=" + encodeURIComponent("Здравствуйте! Интересует модель " + s.missingSl + " — на сайте её нет. Что есть на замену?"),
+               cartLabel: cartN ? "Корзина · " + cartN : "Корзина",
+               cartBg: cartN ? "#0066FF" : "#E9F4FF", cartFg: cartN ? "#fff" : "#0066FF" };
+    }
     if (s.loading || !it) {
       return { loading: true, ready: false, groupTitle: titles[s.group] || "Каталог",
                cartLabel: cartN ? "Корзина · " + cartN : "Корзина",
