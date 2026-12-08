@@ -1206,10 +1206,9 @@ class Component extends DCLogic {
       const сМонтажом = ["bytovye", "poluprom", "multisplit"].indexOf(s.group) >= 0;
       const куски = [
         (названиеЗ || ядро) + (ключ ? ": " + ключ : "") + ".",
-        цена ? "Цена " + цена.toLocaleString("ru-RU") + " ₸ с НДС." : "",
         сМонтажом ? "Монтаж считается отдельно." : ""
       ].filter(Boolean);
-      while (куски.length > 2 && куски.join(" ").length > 160) куски.pop();
+      while (куски.length > 1 && куски.join(" ").length > 160) куски.pop();
       const описание = куски.join(" ");
       поставить('meta[name="description"]',
                 () => { const m = document.createElement("meta"); m.setAttribute("name", "description"); return m; },
