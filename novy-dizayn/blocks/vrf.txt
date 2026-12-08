@@ -225,7 +225,7 @@
       <h2>Что посмотреть в каталоге</h2>
       <div class="art-cards">
       <a class="art-card" href="/katalog?g=mini-vrf&amp;brand=AUX&amp;stock=in"><div class="art-card__t">AUX</div><div class="art-card__s">Марка, которую мы рекомендуем в этом разделе.</div><div class="art-card__go">В каталоге <span class="art-card__n">15 моделей</span> →</div></a>
-      <a class="art-card" href="/katalog?g=mini-vrf"><div class="art-card__t">Мини-VRF и мультизональные системы</div><div class="art-card__s">Смотреть весь раздел без фильтра по марке.</div><div class="art-card__go">В каталоге <span class="art-card__n" data-group="mini-vrf">148</span> →</div></a>
+      <a class="art-card" href="/katalog?g=mini-vrf"><div class="art-card__t">VRF и мини-VRF системы</div><div class="art-card__s">Смотреть весь раздел без фильтра по марке.</div><div class="art-card__go">В каталоге <span class="art-card__n" data-group="mini-vrf">148</span> →</div></a>
       <a class="art-card" href="/vrf-sistemy-almaty"><div class="art-card__t">VRF и мини-VRF в Алматы</div><div class="art-card__s">Наружные блоки в наличии и расчёт проекта по планировке.</div><div class="art-card__go">Открыть раздел →</div></a>
       </div>
       <h2>Частые вопросы</h2>

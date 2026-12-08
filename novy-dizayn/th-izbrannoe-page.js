@@ -13,7 +13,7 @@
     "teplovye-zavesy": "Тепловые завесы", "infrakrasnye-obogrevateli": "Инфракрасные обогреватели", "vodyanye-teploventilyatory": "Водяные тепловентиляторы",
     "kaminy": "Камины и электроочаги", "obogrevateli": "Конвекторы и обогреватели", "teplovye-nasosy": "Тепловые насосы", "ventilyaciya": "Приточные и приточно-вытяжные установки",
     "ventilyatory-prom": "Промышленные вентиляторы", "osushiteli": "Осушители воздуха", "uvlazhniteli": "Промышленные увлажнители", "vodonagrevateli": "Водонагреватели и бойлеры",
-    "vodoochistka": "Водоочистка и фильтры", "avtonomnoe-pitanie": "Зарядные станции и солнечные панели", "mini-vrf": "Мини-VRF и мультизональные", "fankoyly": "Фанкойлы",
+    "vodoochistka": "Водоочистка и фильтры", "avtonomnoe-pitanie": "Зарядные станции и солнечные панели", "mini-vrf": "VRF и мини-VRF", "fankoyly": "Фанкойлы",
     "chillery": "Чиллеры", "precizionnye": "Прецизионные кондиционеры"
   };
 
