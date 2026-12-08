@@ -71,7 +71,9 @@
         // подпись рисуем стилем, а не меняем текст: шапку страница перерисовывает позже, и текст возвращался в «Меню»
         + "[data-th-burger] span{display:block!important;font-size:0!important;line-height:0!important}"
         + "[data-th-burger] span::after{content:'Каталог';font-size:10px;line-height:12px;font-weight:600}"
-        + "[data-th-cat],#th-panel{display:none!important}";
+        + "[data-th-cat],#th-panel{display:none!important}"
+        // узкий экран: значки шапки не должны раздвигать страницу. Правило здесь: страницы берут шапку из зафиксированного коммита (09.12.2026).
+        + "@media(max-width:359px){body .th-hd .th-w{padding:10px 8px;gap:6px}body .th-hd .th-ic{gap:2px}body .th-hd .th-ic a{min-width:38px}body .th-hd .th-lg img{height:26px}}";
       document.head.appendChild(st);
     }
     [].forEach.call(document.querySelectorAll("[data-th-burger]"), function (b) {
