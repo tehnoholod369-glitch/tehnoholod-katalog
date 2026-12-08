@@ -16,12 +16,12 @@
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + inner + '</svg>';
   }
 
-  var СТИЛЬ_ССЫЛКИ = "position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;color:#0033A0;font:600 11px/14px Inter,TildaSans,Arial,sans-serif;text-decoration:none";
+  var СТИЛЬ_ССЫЛКИ = "position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 9px;min-width:0;letter-spacing:-.01em;color:#0033A0;font:600 clamp(9px,2.8vw,11px)/14px Inter,TildaSans,Arial,sans-serif;text-decoration:none";
 
   function build() {
     var bar = document.createElement("div");
     bar.id = ID;
-    bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #DCE5F0;box-shadow:0 -4px 16px rgba(0,51,160,0.08);display:grid;grid-template-columns:repeat(5,1fr)";
+    bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #DCE5F0;box-shadow:0 -4px 16px rgba(0,51,160,0.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))";
     bar.innerHTML =
       '<a href="/" style="' + СТИЛЬ_ССЫЛКИ + '">' + svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>') + 'Главная</a>'
       + '<a href="/katalog" data-th-open-menu style="' + СТИЛЬ_ССЫЛКИ + '">' + svg('<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/>') + 'Каталог</a>'
