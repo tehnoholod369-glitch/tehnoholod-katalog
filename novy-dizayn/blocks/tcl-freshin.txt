@@ -39,7 +39,7 @@
         <div role="heading" aria-level="2" style="margin:14px 0 0 0; font:800 clamp(26px,5vw,36px)/1.15 Inter,sans-serif; letter-spacing:-0.02em;">TCL FreshIN 3.0 — кондиционер, который приносит воздух с улицы</div>
         <div style="font-size:17px; line-height:1.55; color:rgba(255,255,255,0.88); margin-top:14px;">Инверторная сплит-система с притоком свежего воздуха через дефлектор Blue Wing: кислород в комнате без открытого окна, пыли и шума. Класс A+++, гарантия производителя, монтаж в Алматы и области.</div>
         <div style="display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;">
-          <a href="/katalog?g=bytovye" style="background:#0066FF; color:#fff; border-radius:8px; padding:14px 22px; font-size:16px; font-weight:700;">Выбрать модель — от 323 942 ₸</a>
+          <a href="/katalog?g=bytovye" style="background:#0066FF; color:#fff; border-radius:8px; padding:14px 22px; font-size:16px; font-weight:700;">Выбрать модель — от 282 143 ₸</a>
           <a href="https://wa.me/77000369369" style="border:2px solid rgba(255,255,255,0.55); color:#fff; border-radius:8px; padding:12px 22px; font-size:16px; font-weight:700;">Задать вопрос в WhatsApp</a>
         </div>
         <div style="display:flex; gap:22px; margin-top:26px; flex-wrap:wrap; font-size:13px; color:rgba(255,255,255,0.88);">
@@ -200,7 +200,7 @@
             <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0; margin-top:4px;">{{ m.title }}</div>
             <div style="font-size:14px; color:#64748B; line-height:1.5; margin-top:6px;">{{ m.rooms }}</div>
             <div style="display:flex; align-items:baseline; gap:8px; margin-top:12px;">
-              <div style="font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;">{{ m.price }}</div>
+              <div style="font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;">{{ m.price }}</div><s style="font-size:14px; color:#64748B; white-space:nowrap;">{{ m.old }}</s>
               <div style="font-size:12px; color:#64748B;">с НДС</div>
             </div>
             <div style="font-size:13px; color:#64748B; margin-top:2px;">{{ m.monthly }}</div>
@@ -378,19 +378,19 @@ class Component extends DCLogic {
 
     const sets = {
       "Белый": [
-        { sku: "TAC-FR09HSV/P7W", area: 25, price: 323942, photo: this.cdn + "1.jpg" },
-        { sku: "TAC-FR12HSV/P7W", area: 35, price: 340992, photo: this.cdn + "3.jpg" },
-        { sku: "TAC-FR18HSV/P7W", area: 50, price: 392142, photo: this.cdn + "4.jpg" }
+        { sku: "TAC-FR09HSV/P7W", area: 25, price: 282143, photo: this.cdn + "1.jpg" },
+        { sku: "TAC-FR12HSV/P7W", area: 35, price: 296993, photo: this.cdn + "3.jpg" },
+        { sku: "TAC-FR18HSV/P7W", area: 50, price: 341543, photo: this.cdn + "4.jpg" }
       ],
       "Серебристый": [
-        { sku: "TAC-FR09HSV/P7S", area: 25, price: 340992, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") },
-        { sku: "TAC-FR12HSV/P7S", area: 35, price: 375092, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") },
-        { sku: "TAC-FR18HSV/P7S", area: 50, price: 409192, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") }
+        { sku: "TAC-FR09HSV/P7S", area: 25, price: 296993, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") },
+        { sku: "TAC-FR12HSV/P7S", area: 35, price: 326693, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") },
+        { sku: "TAC-FR18HSV/P7S", area: 50, price: 356393, photo: this.ph("img/bytovye/tcl-tac-fr09hsv-p7s.jpg") }
       ],
       "Чёрный": [
-        { sku: "TAC-FR10HSV/P7B", area: 25, price: 340992, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") },
-        { sku: "TAC-FR13HSV/P7B", area: 35, price: 383617, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") },
-        { sku: "TAC-FR18HSV/P7B", area: 50, price: 426242, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") }
+        { sku: "TAC-FR10HSV/P7B", area: 25, price: 296993, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") },
+        { sku: "TAC-FR13HSV/P7B", area: 35, price: 334118, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") },
+        { sku: "TAC-FR18HSV/P7B", area: 50, price: 371243, photo: this.ph("img/bytovye/tcl-tac-fr10hsv-p7b.png") }
       ]
     };
 
@@ -420,7 +420,7 @@ class Component extends DCLogic {
       name: "Кондиционер TCL FreshIN 3.0 " + m.sku,
       title: "до " + m.area + " м²",
       rooms: roomsFor(m.area),
-      price: this.fmt(m.price) + " ₸",
+      price: this.fmt(m.price) + " ₸", old: this.fmt(({282143:379990,296993:399990,341543:459990,326693:439990,356393:479990,334118:449990,371243:499990})[m.price] || 0) + " ₸",
       monthly: "рассрочка до 24 месяцев",
       href: this.cardHref(m.sku),
       zoom: () => this.setState({ zoom: m.photo || "" }),
