@@ -19,7 +19,7 @@
         <a href="/baza-znaniy" style="color:#0A4EA7;">база знаний</a> ·
         <a href="/portfolio" style="color:#0A4EA7;">наши работы</a> ·
         <a href="/kontakty" style="color:#0A4EA7;">контакты и доставка</a>.
-        ИП «ТехноХолод», Алматы, ул. Какимжана Казыбаева, 286Б. Телефон и WhatsApp <a href="tel:+77000369369" style="color:#0A4EA7;">+77&nbsp;000&nbsp;369&nbsp;369</a>, Пн–Пт 9:00–18:00.
+        ИП «ТехноХолод», Алматы, ул. Какимжана Казыбаева, 286Б. Телефон и WhatsApp <a href="tel:+77000369369" style="color:#0A4EA7;">+77&nbsp;000&nbsp;369&nbsp;369</a>, Пн–Пт 10:00–19:00.
       </div>
       </div>
     </div>

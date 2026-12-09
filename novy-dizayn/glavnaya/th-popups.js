@@ -148,7 +148,7 @@
     box.innerHTML = "";
     box.appendChild(closer());
     box.appendChild(el("h2", "thp-h", "Оставьте телефон, перезвоним с расчётом"));
-    box.appendChild(el("p", "thp-t", "Перезвоним в рабочее время, Пн–Пт 9:00–18:00. Можно просто позвонить по номеру в шапке. Ни к чему не обязывает."));
+    box.appendChild(el("p", "thp-t", "Перезвоним в рабочее время, Пн–Пт 10:00–19:00. Можно просто позвонить по номеру в шапке. Ни к чему не обязывает."));
     var f = contactFields("Телефон", "Получить расчёт");
     box.appendChild(f);
     bindSend(f, function () { return { channel: "сайт: главная, заявка", comment: state.from ? "Кнопка: " + state.from : "" }; });
@@ -228,7 +228,7 @@
       g.innerHTML = '<a class="thp-b" href="' + PAMYATKA + '" target="_blank" rel="noopener">Скачать памятку про смету</a>'
         + '<a class="thp-b thp-b--line" href="' + WA + '" target="_blank" rel="noopener">Написать в WhatsApp</a>';
     } else {
-      box.appendChild(el("p", "thp-t", "Если хотите ускорить, напишите нам в WhatsApp: ответим в рабочее время, Пн–Пт 9:00–18:00."));
+      box.appendChild(el("p", "thp-t", "Если хотите ускорить, напишите нам в WhatsApp: ответим в рабочее время, Пн–Пт 10:00–19:00."));
       g.innerHTML = '<a class="thp-b" href="' + WA + '" target="_blank" rel="noopener">Написать в WhatsApp</a>';
     }
     box.appendChild(g);

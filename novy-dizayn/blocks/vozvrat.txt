@@ -153,7 +153,7 @@
 
 </div>
 <aside class="doc-aside">
-  <div class="doc-aside-card"><div class="doc-aside-t">Остались вопросы?</div><p>Позвоните или напишите: ответим в рабочее время, пн–пт 9:00–18:00.</p><a class="doc-aside-ph" href="tel:+77000369369">+77&nbsp;000&nbsp;369&nbsp;369</a><a class="doc-aside-btn" href="https://wa.me/77000369369">Написать в WhatsApp</a></div>
+  <div class="doc-aside-card"><div class="doc-aside-t">Остались вопросы?</div><p>Позвоните или напишите: ответим в рабочее время, пн–пт 10:00–19:00.</p><a class="doc-aside-ph" href="tel:+77000369369">+77&nbsp;000&nbsp;369&nbsp;369</a><a class="doc-aside-btn" href="https://wa.me/77000369369">Написать в WhatsApp</a></div>
   <div class="doc-aside-card doc-aside-links"><div class="doc-aside-t" style="margin-bottom:6px;">Другие документы и разделы</div><a href="/usloviya-ispolzovaniya">Условия использования материалов</a><a href="/uslugi">Монтаж и сервис</a><a href="/kontakty">Контакты и доставка</a></div>
 </aside>
 </div>
