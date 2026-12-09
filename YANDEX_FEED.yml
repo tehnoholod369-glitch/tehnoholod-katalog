@@ -39635,6 +39635,39 @@
         <name>ARVMD-H150/4R1M</name>
         <description>Внутренний блок VRF AUX ARVMD-H150/4R1M: канальный средненапорный, внешнее статическое давление 50 Па. Охлаждение 15 кВт, обогрев 16.5 кВт, электропитание 1/220-240/50. Расход воздуха 2100/1870/1550/1320 м³/ч (турбо/выс./сред./низк.), уровень шума 46/43/40 дБ(А). Габариты 1400x700x245 мм, вес нетто 43 кг, хладагент R410A. Трубопроводы: газ Ø15.88 мм, жидкость Ø9.52 мм; дренаж R3/4" (DN20).</description>
       </offer>
+      <offer id="RCF-70 LUX" available="true">
+        <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=royal-clima-rcf-70-lux</url>
+        <price>235600</price>
+        <currencyId>KZT</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://img.tehnoholod369.kz/img/royal-clima/royal-clima-rcf-70-lux.jpg?v=20261008</picture>
+        <vendor>ROYAL CLIMA</vendor>
+        <vendorCode>RCF-70 LUX</vendorCode>
+        <name>Приточно-вытяжная установка ROYAL CLIMA FIATO RCF-70 LUX</name>
+        <description>Приточно-вытяжная установка с рекуперацией ROYAL CLIMA, серия FIATO: производительность 30/45/70 м³/ч (3 скорости), 2 цикла — приток и вытяжка, керамический теплообменник эффективностью до 92 %, 3-скоростной бесшумный EC-электродвигатель, 2-ступенчатая очистка (фильтр грубой очистки G3, тонкой очистки F7 — опция), уровень звукового давления 11 / 24 / 35 дБ(А), электропитание 230/1 В, потребляемая мощность 12 Вт, габариты 206x206x450 мм, вес 3,7 кг. Монтаж на чистовую отделку.</description>
+      </offer>
+      <offer id="RCB 75" available="true">
+        <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=royal-clima-rcb-75</url>
+        <price>204500</price>
+        <currencyId>KZT</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://img.tehnoholod369.kz/img/royal-clima/royal-clima-rcb-75.jpg?v=20261008</picture>
+        <vendor>ROYAL CLIMA</vendor>
+        <vendorCode>RCB 75</vendorCode>
+        <name>Бризер ROYAL CLIMA BREZZA XS RCB 75</name>
+        <description>Бризер ROYAL CLIMA BREZZA XS RCB 75: приток свежего воздуха с улицы, 40 / 58 / 75 м³/ч, встроенный электрический нагреватель 600 Вт, фильтры F7 и угольный с сетчатым предфильтром, датчик качества воздуха, пульт в комплекте. Для помещений площадью до 37 м².</description>
+      </offer>
+      <offer id="RCB 80 LUX" available="true">
+        <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=royal-clima-rcb-80-lux</url>
+        <price>245000</price>
+        <currencyId>KZT</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://img.tehnoholod369.kz/img/royal-clima/royal-clima-rcb-80-lux.jpg?v=20261008</picture>
+        <vendor>ROYAL CLIMA</vendor>
+        <vendorCode>RCB 80 LUX</vendorCode>
+        <name>Бризер ROYAL CLIMA BREZZA LUNA RCB 80 LUX</name>
+        <description>Бризер ROYAL CLIMA BREZZA LUNA RCB 80 LUX в чёрном корпусе: приток свежего воздуха, 10 / 40 / 60 / 80 м³/ч, встроенный электрический нагреватель 600 Вт, фильтры F7 и угольный, датчик PM2,5, управление по Wi-Fi и с пульта. Для помещений площадью до 40 м².</description>
+      </offer>
     </offers>
   </shop>
 </yml_catalog>
