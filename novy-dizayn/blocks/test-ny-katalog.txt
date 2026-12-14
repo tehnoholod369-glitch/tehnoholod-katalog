@@ -95,7 +95,7 @@
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@10db557d58d99f68298b9c2b96bf46555e99de0e/novy-dizayn/cart-new-year-staging.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@83c3669838d187f4bce625cf4d77a9848dab2a05/novy-dizayn/ny-corner-all-brands-test.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=8e6f6377"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=3d2cce48"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
 <script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-share.js?v=7ae04008"></script>
@@ -869,6 +869,10 @@ class Component extends DCLogic {
     const items = s.items || [];
     const picks = s.picks || [];
     const needle = (s.q || "").trim().toLowerCase();
+    // то же правило, что в сквозном поиске: артикул находится и без дефисов, и без пробелов
+    const found = it => !needle || (window.THSearch && window.THSearch.matches
+      ? window.THSearch.matches(needle, it.s, it.n + " " + it.b)
+      : (it.n + " " + it.b).toLowerCase().indexOf(needle) >= 0);
 
     const priceBands = {
       "до 150 тыс": [1, 150000],
@@ -965,7 +969,7 @@ class Component extends DCLogic {
       if (s.ser !== "all" && it.ser !== s.ser) return false;
       if (s.stock === "in" && !/налич/i.test(it.st)) return false;
       if (s.stock === "order" && /налич/i.test(it.st)) return false;
-      if (needle && (it.n + " " + it.b).toLowerCase().indexOf(needle) < 0) return false;
+      if (!found(it)) return false;
       return true;
     });
     const subList = s.sub === "all" ? baseList : baseList.filter(x => inSub(x, s.sub));
@@ -1950,7 +1954,7 @@ class Component extends DCLogic {
         const band = priceBands[s.price];
         if (!it.p || it.p < band[0] || it.p > band[1]) return false;
       }
-      if (needle && (it.n + " " + it.b).toLowerCase().indexOf(needle) < 0) return false;
+      if (!found(it)) return false;
       return true;
     });
 
@@ -1992,7 +1996,7 @@ class Component extends DCLogic {
         const band = priceBands[s.price];
         if (!it.p || it.p < band[0] || it.p > band[1]) return false;
       }
-      if (needle && (it.n + " " + it.b).toLowerCase().indexOf(needle) < 0) return false;
+      if (!found(it)) return false;
       return true;
     };
     const fac = skip => items.filter(it => matches(it, skip));

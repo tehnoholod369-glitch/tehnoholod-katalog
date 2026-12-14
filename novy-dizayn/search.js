@@ -11,52 +11,264 @@
  * перерисовку компонентов DC.
  */
 (function () {
+  // Адрес данных абсолютный и намеренно: сборщик блоков переписывает
+  // fetch("data/…") только в теле страницы, внутрь .js он не заглядывает.
+  // Относительный путь на Tilda вёл в tehnoholod369.kz/data/ — там 404.
+  // Тот же урок, что с cart.js 25.08.2026. Менять — вместе с RAW в сборщике.
   var DATA = "https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/";
   var ID = "th-search-layer";
-  var IDX = null;      // {fields, rows}
+  var IDX = null;      // {f, rows, keys, updated}
   var LOADING = null;
   var TITLES = null;
+  var FAILED = false;
+
+  /* ── Нормализация ─────────────────────────────────────────────────────────
+     Два ключа на каждую строку. «Текст» — слова через пробел, для названий.
+     «Код» — без единого разделителя и с заменой русских букв-двойников на
+     латинские, для артикулов: «ТСС-24НН», «tcc 24 hh» и «TCC-24HH» — один код. */
+  var KZ = { "ә": "а", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "і": "и" };
+  var TWIN = { "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "н": "h", "о": "o",
+               "р": "p", "с": "c", "т": "t", "у": "y", "х": "x" };
+
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/ё/g, "е")
+      .replace(/[әғқңөұүһі]/g, function (c) { return KZ[c]; })
+      .replace(/[^a-zа-я0-9]+/g, " ").trim();
+  }
+
+  function code(s) {
+    return norm(s).replace(/ /g, "").replace(/[авекмнорстух]/g, function (c) { return TWIN[c]; });
+  }
+
+  /* Как марку набирают по-русски. Только марки, которые есть в каталоге. */
+  var BRAND_RU = {
+    "балу": "ballu", "баллу": "ballu", "тсл": "tcl", "электролюкс": "electrolux",
+    "хайсенс": "hisense", "хайер": "haier", "мидеа": "midea", "гри": "gree",
+    "самсунг": "samsung", "панасоник": "panasonic", "элджи": "lg", "шафт": "shuft",
+    "зилон": "zilon", "тимберк": "timberk", "аукс": "aux"
+  };
+  /* Казахские названия разделов (после замены букв KZ) → русская основа слова. */
+  var WORD_KZ = {
+    "желдеткиш": "вентилятор", "жылыткыш": "обогреват", "ылгалдандыргыш": "увлажнит",
+    "ылгалсыздандыргыш": "осушит", "тазарткыш": "очистит", "желдету": "вентиляц",
+    "жылыту": "отоплен", "салкындаткыш": "кондиционер"
+  };
+  /* Окончания, из-за которых «кондиционеры» не находили «кондиционер». */
+  var ENDING = /(иями|ями|ами|ого|ему|ыми|ими|ый|ий|ой|ая|яя|ые|ие|ов|ев|ей|ах|ях|ы|и|а|я|у|ю|ь)$/;
+
+  function word(t) {
+    if (BRAND_RU.hasOwnProperty(t)) return BRAND_RU[t];
+    if (WORD_KZ.hasOwnProperty(t)) return WORD_KZ[t];
+    if (t.length >= 5 && /^[а-я]+$/.test(t)) {
+      var stem = t.replace(ENDING, "");
+      if (stem.length >= 4) return stem;
+    }
+    return t;
+  }
+
+  /* Набрано в русской раскладке вместо латинской и наоборот. */
+  var RU_KEYS = "йцукенгшщзхъфывапролджэячсмитьбю";
+  var EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,.";
+  function swapLayout(s, from, to) {
+    return String(s).toLowerCase().split("").map(function (c) {
+      var i = from.indexOf(c);
+      return i < 0 ? c : to.charAt(i);
+    }).join("");
+  }
+
+  /* Ревизию в скобках «(05)» клиент и КП часто опускают. Только с ведущим нулём:
+     «GWHD(14)NK6NO» — это типоразмер, его выбрасывать нельзя. */
+  function noRevision(s) {
+    return String(s).replace(/\(0\d\)/g, "");
+  }
+
+  /* Комплект записан как «внутренний + наружный + панель» или «вн / нар». */
+  function components(sku) {
+    var out = [];
+    String(sku || "").split(/\+|\s\/\s|,\s/).forEach(function (part) {
+      var p = part.replace(/^\s*панель\s+/i, "");
+      var whole = code(p);
+      if (!whole) return;
+      out.push(whole);
+      var bare = code(noRevision(p));
+      if (bare && bare !== whole) out.push(bare);
+      // половины через слэш без пробелов
+      if (p.indexOf("/") >= 0) {
+        p.split("/").forEach(function (half) {
+          var h = code(half);
+          if (h.length >= 6 && /\d/.test(h) && /[a-zа-я]/.test(h)) out.push(h);
+        });
+      }
+    });
+    return out;
+  }
+
+  function keysOf(sku, name, extra) {
+    sku = String(sku || "");
+    var text = norm(name + " " + (extra || ""));
+    var full = code(sku);
+    var bare = code(noRevision(sku));
+    return {
+      raw: norm(sku),
+      full: full,
+      bare: bare,
+      parts: /[+\/]/.test(sku) ? components(sku) : [],
+      text: text,
+      hay: norm(sku) + " " + text,
+      tight: code(name)
+    };
+  }
+
+  /* Похоже ли на артикул: есть цифра и хотя бы четыре знака, либо длинная латиница. */
+  function codeLike(c) {
+    return (c.length >= 4 && /\d/.test(c)) || (c.length >= 5 && /^[a-z0-9]+$/.test(c));
+  }
+
+  function parseQuery(q) {
+    var raw = norm(q);
+    // «A + B» — клиент перечислил блоки комплекта: каждый ищем по отдельности
+    var blocks = String(q || "").split("+").map(function (p) {
+      return code(p.replace(/панель/i, ""));
+    }).filter(Boolean);
+    return {
+      raw: raw,
+      code: code(q),
+      tokens: raw.split(" ").filter(Boolean).map(word),
+      blocks: blocks.length > 1 ? blocks : null
+    };
+  }
+
+  /* Ступени ранга разнесены так, что наличие и цена не перебивают модель:
+     точный артикул > тот же код без разделителей > блок комплекта >
+     часть артикула > слова в названии. −1 — не подходит. */
+  function rank(k, q) {
+    var i, p;
+    if (!q.raw) return -1;
+    if (k.full) {
+      if (k.raw === q.raw) return 7000;
+      if (k.full === q.code) return 6000;
+      if (k.bare === q.code) return 5500;
+      for (i = 0; i < k.parts.length; i++) if (k.parts[i] === q.code) return 5000;
+      if (q.blocks) {
+        var all = true;
+        for (i = 0; i < q.blocks.length; i++) {
+          p = q.blocks[i];
+          if (k.full.indexOf(p) < 0 && k.parts.indexOf(p) < 0) { all = false; break; }
+        }
+        if (all) return 4500;
+      }
+      if (codeLike(q.code)) {
+        for (i = 0; i < k.parts.length; i++) if (k.parts[i].indexOf(q.code) === 0) return 4000;
+        if (k.full.indexOf(q.code) === 0) return 3800;
+        if (k.full.indexOf(q.code) >= 0 || k.bare.indexOf(q.code) >= 0) return 3000;
+      }
+    }
+    // модель набрана слитно, а артикула у позиции нет — сверяем с названием без пробелов
+    var whole = codeLike(q.code) && /\d/.test(q.code) && k.tight.indexOf(q.code) >= 0;
+    for (i = 0; !whole && i < q.tokens.length; i++) {
+      var t = q.tokens[i];
+      if (k.hay.indexOf(t) >= 0) continue;
+      var c = code(t);
+      if (codeLike(c) && (k.full.indexOf(c) >= 0 || k.tight.indexOf(c) >= 0)) continue;
+      return -1;
+    }
+    var s = 1000;
+    var phrase = q.tokens.join(" ");
+    if (k.text.indexOf(phrase) === 0) s += 120;
+    else if (k.text.indexOf(phrase) >= 0) s += 60;
+    return s;
+  }
+
+  function prepare(d) {
+    var f = {};
+    d.fields.forEach(function (name, i) { f[name] = i; });
+    var keys = d.rows.map(function (r) {
+      return keysOf(r[f.s], r[f.n], (r[f.b] || "") + " " + (r[f.sub] || ""));
+    });
+    IDX = { f: f, rows: d.rows, keys: keys, updated: d.updated };
+    return IDX;
+  }
+
+  function run(query) {
+    var q = parseQuery(query);
+    var f = IDX.f;
+    var hits = [];
+    for (var i = 0; i < IDX.rows.length; i++) {
+      var s = rank(IDX.keys[i], q);
+      if (s < 0) continue;
+      var row = IDX.rows[i];
+      if (row[f["in"]]) s += 25;          // в наличии — выше: его можно купить сегодня
+      if (row[f.p]) s += 5;               // с ценой — выше, чем «по запросу»
+      hits.push([s, row]);
+    }
+    hits.sort(function (a, b) { return b[0] - a[0]; });
+    return hits;
+  }
+
+  /** Поиск по индексу; при пустой выдаче — вторая попытка в другой раскладке. */
+  function find(query) {
+    var hits = run(query);
+    if (hits.length) return hits;
+    var low = String(query || "").toLowerCase();
+    var alt = [swapLayout(low, RU_KEYS, EN_KEYS), swapLayout(low, EN_KEYS, RU_KEYS)];
+    for (var i = 0; i < alt.length; i++) {
+      if (alt[i] === low) continue;
+      hits = run(alt[i]);
+      if (hits.length) return hits;
+    }
+    return [];
+  }
+
+  /* То же правило для фильтров внутри страниц (выдача группы, сравнение). */
+  var cache = {};
+  function matches(query, sku, text) {
+    var key = sku + "|" + text;
+    var k = cache[key] || (cache[key] = keysOf(sku, text, ""));
+    return rank(k, parseQuery(query)) >= 0;
+  }
+
+  var RETRY_MS = [600, 1800];
+
+  function fetchJson(name, attempt) {
+    return fetch(DATA + name, { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .catch(function (e) {
+        if (attempt >= RETRY_MS.length) throw e;
+        return new Promise(function (done) { setTimeout(done, RETRY_MS[attempt]); })
+          .then(function () { return fetchJson(name, attempt + 1); });
+      });
+  }
+
+  function loadTitles() {
+    if (TITLES) return;
+    fetchJson("index.json", 0)
+      .then(function (d) {
+        TITLES = {};
+        ((d && d.groups) || []).forEach(function (g) { TITLES[g.slug] = g.title; });
+      })
+      .catch(function () { TITLES = null; });
+  }
 
   function loadIndex() {
     if (IDX) return Promise.resolve(IDX);
     if (LOADING) return LOADING;
-    LOADING = fetch(DATA + "search-index.json", {cache:"no-cache"})
-      .then(function (r) { return r.ok ? r.json() : null; })
+    FAILED = false;
+    loadTitles();
+    LOADING = fetchJson("search-index.json", 0)
       .then(function (d) {
-        if (!d || !d.rows) return null;
-        var f = {};
-        d.fields.forEach(function (name, i) { f[name] = i; });
-        IDX = { f: f, rows: d.rows, updated: d.updated };
-        return IDX;
+        if (!d || !d.rows || !d.rows.length) throw new Error("пустой индекс");
+        return prepare(d);
       })
-      .catch(function () { return null; });
-    fetch(DATA + "index.json", {cache:"no-cache"}).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        TITLES = {};
-        ((d && d.groups) || []).forEach(function (g) { TITLES[g.slug] = g.title; });
-      }).catch(function () { TITLES = {}; });
+      .catch(function () {
+        // не запоминаем неудачу: следующее открытие окна попробует снова
+        LOADING = null;
+        FAILED = true;
+        return null;
+      });
     return LOADING;
-  }
-
-  function norm(s) {
-    return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/gi, " ").trim();
-  }
-
-  /** Ранг: точный артикул выше начала артикула, начало — выше вхождения в название. */
-  function score(row, f, q, tokens) {
-    var sku = norm(row[f.s]);
-    var name = norm(row[f.n] + " " + row[f.b] + " " + row[f.sub]);
-    var hay = sku + " " + name;
-    for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) < 0) return -1;
-    var s = 0;
-    if (sku === q) s += 1000;
-    else if (sku.indexOf(q) === 0) s += 500;
-    else if (sku.indexOf(q) >= 0) s += 200;
-    if (name.indexOf(q) === 0) s += 120;
-    else if (name.indexOf(q) >= 0) s += 60;
-    if (row[f["in"]]) s += 25;          // в наличии — выше: его можно купить сегодня
-    if (row[f.p]) s += 5;               // с ценой — выше, чем «по запросу»
-    return s;
   }
 
   function href(row, f) {
@@ -66,7 +278,7 @@
   }
 
   function money(n) {
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
   }
 
   function esc(s) {
@@ -96,9 +308,21 @@
       + '<div id="th-search-foot" style="border-top:1px solid #E9EFF7;padding:9px 16px;font-size:12px;color:#8593A6"></div>'
       + '</div>';
     layer.addEventListener("click", function (e) {
+      if (e.target.closest("[data-th-search-retry]")) {
+        retry();
+        return;
+      }
       if (e.target === layer || e.target.closest("[data-th-search-close]")) close();
     });
     return layer;
+  }
+
+  /* Сначала loadIndex (он снимает пометку прошлой неудачи), потом отрисовка. */
+  function retry() {
+    var inp = document.getElementById("th-search-input");
+    var loading = loadIndex();
+    render(inp.value);
+    loading.then(function () { render(inp.value); });
   }
 
   function render(q) {
@@ -106,25 +330,22 @@
     var foot = document.getElementById("th-search-foot");
     if (!box) return;
     if (!IDX) {
-      box.innerHTML = '<div style="padding:22px;color:#5A6675;font-size:14px">Загружаем каталог…</div>';
+      box.innerHTML = FAILED
+        ? '<div style="padding:22px;color:#5A6675;font-size:14px;line-height:1.6">Каталог не загрузился — проверьте интернет и повторите.<br>'
+          + '<button type="button" data-th-search-retry style="margin-top:12px;border:0;background:#0872D3;color:#fff;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Повторить</button></div>'
+        : '<div style="padding:22px;color:#5A6675;font-size:14px">Загружаем каталог…</div>';
+      foot.textContent = "";
       return;
     }
     var f = IDX.f;
-    var qq = norm(q);
-    if (qq.length < 2) {
+    if (norm(q).length < 2) {
       box.innerHTML = '<div style="padding:22px;color:#5A6675;font-size:14px;line-height:1.6">'
         + 'Введите модель, артикул или бренд. Поиск идёт по всем группам каталога сразу — '
         + 'позиций в индексе: ' + IDX.rows.length + '.</div>';
       foot.textContent = "Данные каталога от " + (IDX.updated || "—");
       return;
     }
-    var tokens = qq.split(" ").filter(Boolean);
-    var hits = [];
-    for (var i = 0; i < IDX.rows.length; i++) {
-      var s = score(IDX.rows[i], f, qq, tokens);
-      if (s >= 0) hits.push([s, IDX.rows[i]]);
-    }
-    hits.sort(function (a, b) { return b[0] - a[0]; });
+    var hits = find(q);
     var shown = hits.slice(0, 30);
     if (!shown.length) {
       box.innerHTML = '<div style="padding:22px;color:#5A6675;font-size:14px;line-height:1.6">'
@@ -172,6 +393,8 @@
       });
       input.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
+          clearTimeout(t);
+          render(input.value);   // Enter раньше задержки открывал прошлую выдачу
           var first = document.querySelector("#th-search-results a");
           if (first) location.href = first.getAttribute("href");
         }
@@ -183,8 +406,7 @@
     if (initial) inp.value = initial;
     inp.focus();
     inp.select();
-    render(inp.value);
-    loadIndex().then(function () { render(inp.value); });
+    retry();
   }
 
   function close() {
@@ -203,5 +425,5 @@
     if ((e.key === "k" || e.key === "л") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); open(""); }
   });
 
-  window.THSearch = { open: open, close: close, load: loadIndex };
+  window.THSearch = { open: open, close: close, load: loadIndex, prepare: prepare, find: find, matches: matches };
 })();
