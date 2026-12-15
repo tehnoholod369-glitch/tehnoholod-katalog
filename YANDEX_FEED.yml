@@ -12291,7 +12291,7 @@
         <name>CFW 315</name>
         <description>Канальный круглый вентилятор SHUFT, серия CFW: производительность 1650 м³/ч, максимальный напор 660 Па, потребляемая мощность 200 Вт, частота вращения 2500 об/мин, уровень шума 60 дБ, электропитание 230/1/50 (В/ф/Гц), двигатель AC, класс защиты IPX4, рабочая температура −30 °C … 50 °C, размеры 500×220×500 мм, производство — Россия, модель CFW 315. Канальный вытяжной вентилятор SHUFT серии CFW для жилых, общественных и производственных помещений. Корпус из оцинкованной стали с порошковой окраской, мотор-колесо Ziehl-Abegg, крыльчатка с загнутыми назад лопатками.</description>
       </offer>
-      <offer id="CFk 100 MAX" available="true">
+      <offer id="CFk 100 MAX" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-cfk-100-max</url>
         <price>89473</price>
         <currencyId>KZT</currencyId>
@@ -15646,7 +15646,7 @@
         <name>EHC 100 - 2,4 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 100–2,4 / 1. Электронагреватель для круглого канала EHC 100–2,4/1.</description>
       </offer>
-      <offer id="EHC 125 - 1,2 / 1" available="false">
+      <offer id="EHC 125 - 1,2 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-125-1-2-1</url>
         <price>55418</price>
         <currencyId>KZT</currencyId>
@@ -15657,7 +15657,7 @@
         <name>EHC 125 - 1,2 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 125–1,2 / 1. Эл/нагреватель для круглого канала SHUFT EHC 125–1,2/1.</description>
       </offer>
-      <offer id="EHC 125 - 1,8 / 1" available="false">
+      <offer id="EHC 125 - 1,8 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-125-1-8-1</url>
         <price>65158</price>
         <currencyId>KZT</currencyId>
@@ -15668,7 +15668,7 @@
         <name>EHC 125 - 1,8 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 125–1,8 / 1. Эл/нагреватель для круглого канала SHUFT EHC 125–1,8/1.</description>
       </offer>
-      <offer id="EHC 125 - 2,4 / 1" available="false">
+      <offer id="EHC 125 - 2,4 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-125-2-4-1</url>
         <price>66066</price>
         <currencyId>KZT</currencyId>
@@ -15679,7 +15679,7 @@
         <name>EHC 125 - 2,4 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 125–2,4 / 1. Электронагреватель для круглого канала EHC 125–2,4/1.</description>
       </offer>
-      <offer id="EHC 160 - 1,2 / 1" available="false">
+      <offer id="EHC 160 - 1,2 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-160-1-2-1</url>
         <price>56144</price>
         <currencyId>KZT</currencyId>
@@ -15690,7 +15690,7 @@
         <name>EHC 160 - 1,2 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 160–1,2 / 1. Эл/нагреватель для круглого канала SHUFT EHC 160–1,2/1.</description>
       </offer>
-      <offer id="EHC 160 - 2,4 / 1" available="false">
+      <offer id="EHC 160 - 2,4 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-160-2-4-1</url>
         <price>66490</price>
         <currencyId>KZT</currencyId>
@@ -15701,7 +15701,7 @@
         <name>EHC 160 - 2,4 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 160–2,4 / 1. Эл/нагреватель для круглого канала SHUFT EHC 160–2,4/1.</description>
       </offer>
-      <offer id="EHC 160 - 3,0 / 1" available="false">
+      <offer id="EHC 160 - 3,0 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-160-3-0-1</url>
         <price>70301</price>
         <currencyId>KZT</currencyId>
@@ -15712,7 +15712,7 @@
         <name>EHC 160 - 3,0 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 160–3,0 / 1. Эл/нагреватель для круглого канала SHUFT EHC 160–3,0/1.</description>
       </offer>
-      <offer id="EHC 160 - 5,0 / 2" available="false">
+      <offer id="EHC 160 - 5,0 / 2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-160-5-0-2</url>
         <price>83914</price>
         <currencyId>KZT</currencyId>
@@ -15734,7 +15734,7 @@
         <name>EHC 160 - 6,0 / 2</name>
         <description>Канальный нагреватель SHUFT: модель EHC 160–6,0 / 2. Электронагреватель для круглого канала EHC 160–6,0/2.</description>
       </offer>
-      <offer id="EHC 160 - 6,0 / 3" available="false">
+      <offer id="EHC 160 - 6,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-160-6-0-3</url>
         <price>106359</price>
         <currencyId>KZT</currencyId>
@@ -15767,7 +15767,7 @@
         <name>EHC 200 - 2,4 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–2,4 / 1. Эл/нагреватель для круглого канала SHUFT EHC 200–2,4/1.</description>
       </offer>
-      <offer id="EHC 200 - 3,0 / 1" available="false">
+      <offer id="EHC 200 - 3,0 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-200-3-0-1</url>
         <price>78529</price>
         <currencyId>KZT</currencyId>
@@ -15778,7 +15778,7 @@
         <name>EHC 200 - 3,0 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–3,0 / 1. Эл/нагреватель для круглого канала SHUFT EHC 200–3,0/1.</description>
       </offer>
-      <offer id="EHC 200 - 5,0 / 2" available="false">
+      <offer id="EHC 200 - 5,0 / 2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-200-5-0-2</url>
         <price>88088</price>
         <currencyId>KZT</currencyId>
@@ -15789,7 +15789,7 @@
         <name>EHC 200 - 5,0 / 2</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–5,0 / 2. Эл/нагреватель для круглого канала SHUFT EHC 200–5,0/2.</description>
       </offer>
-      <offer id="EHC 200 - 6,0 / 2" available="false">
+      <offer id="EHC 200 - 6,0 / 2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-200-6-0-2</url>
         <price>89116</price>
         <currencyId>KZT</currencyId>
@@ -15800,7 +15800,7 @@
         <name>EHC 200 - 6,0 / 2</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–6,0 / 2. Эл/нагреватель для круглого канала SHUFT EHC 200–6,0/2.</description>
       </offer>
-      <offer id="EHC 200 - 6,0 / 3" available="false">
+      <offer id="EHC 200 - 6,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-200-6-0-3</url>
         <price>89116</price>
         <currencyId>KZT</currencyId>
@@ -15811,7 +15811,7 @@
         <name>EHC 200 - 6,0 / 3</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–6,0 / 3. Эл/нагреватель для круглого канала SHUFT EHC 200–6,0/3.</description>
       </offer>
-      <offer id="EHC 200 - 9,0 / 3" available="false">
+      <offer id="EHC 200 - 9,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-200-9-0-3</url>
         <price>106662</price>
         <currencyId>KZT</currencyId>
@@ -15822,7 +15822,7 @@
         <name>EHC 200 - 9,0 / 3</name>
         <description>Канальный нагреватель SHUFT: модель EHC 200–9,0 / 3. Электронагреватель для круглого канала EHC 200–9,0/3.</description>
       </offer>
-      <offer id="EHC 250 - 12,0 / 3" available="false">
+      <offer id="EHC 250 - 12,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-250-12-0-3</url>
         <price>166375</price>
         <currencyId>KZT</currencyId>
@@ -15833,7 +15833,7 @@
         <name>EHC 250 - 12,0 / 3</name>
         <description>Канальный нагреватель SHUFT: модель EHC 250–12,0 / 3. Эл/нагреватель для круглого канала SHUFT EHC 250–12,0/3.</description>
       </offer>
-      <offer id="EHC 250 - 3,0 / 1" available="false">
+      <offer id="EHC 250 - 3,0 / 1" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-250-3-0-1</url>
         <price>83672</price>
         <currencyId>KZT</currencyId>
@@ -15844,7 +15844,7 @@
         <name>EHC 250 - 3,0 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 250–3,0 / 1. Эл/нагреватель для круглого канала SHUFT EHC 250–3,0/1.</description>
       </offer>
-      <offer id="EHC 250 - 6,0 / 2" available="false">
+      <offer id="EHC 250 - 6,0 / 2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-250-6-0-2</url>
         <price>119366</price>
         <currencyId>KZT</currencyId>
@@ -15855,7 +15855,7 @@
         <name>EHC 250 - 6,0 / 2</name>
         <description>Канальный нагреватель SHUFT: модель EHC 250–6,0 / 2. Эл/нагреватель для круглого канала SHUFT EHC 250–6,0/2.</description>
       </offer>
-      <offer id="EHC 250 - 6,0 / 3" available="false">
+      <offer id="EHC 250 - 6,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-250-6-0-3</url>
         <price>120879</price>
         <currencyId>KZT</currencyId>
@@ -15866,7 +15866,7 @@
         <name>EHC 250 - 6,0 / 3</name>
         <description>Канальный нагреватель SHUFT: модель EHC 250–6,0 / 3. Эл/нагреватель для круглого канала SHUFT EHC 250–6,0/3.</description>
       </offer>
-      <offer id="EHC 250 - 9,0 / 3" available="false">
+      <offer id="EHC 250 - 9,0 / 3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-250-9-0-3</url>
         <price>134552</price>
         <currencyId>KZT</currencyId>
@@ -15899,7 +15899,7 @@
         <name>EHC 315 - 3,0 / 1</name>
         <description>Канальный нагреватель SHUFT: модель EHC 315–3,0 / 1. Эл/нагреватель для круглого канала SHUFT EHC 315–3,0/1.</description>
       </offer>
-      <offer id="EHC 315 - 6,0 / 2" available="false">
+      <offer id="EHC 315 - 6,0 / 2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehc-315-6-0-2</url>
         <price>119366</price>
         <currencyId>KZT</currencyId>
@@ -16635,7 +16635,7 @@
         <name>FBRr-K 500x300</name>
         <description>Фильтр вентиляционный SHUFT: модель FBRr-K 500x300. Фильтр-бокс (корпус) SHUFT FBRr-K 500x300.</description>
       </offer>
-      <offer id="FBRr-K 600x300" available="true">
+      <offer id="FBRr-K 600x300" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-fbrr-k-600x300</url>
         <price>71208</price>
         <currencyId>KZT</currencyId>
@@ -17977,7 +17977,7 @@
         <name>RSK 500 *</name>
         <description>Клапан обратный SHUFT: модель RSK 500 *. Клапан обратный SHUFT RSK-500.</description>
       </offer>
-      <offer id="SCr 100/600" available="false">
+      <offer id="SCr 100/600" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-scr-100-600</url>
         <price>31629</price>
         <currencyId>KZT</currencyId>
@@ -18318,7 +18318,7 @@
         <name>SRSr 500*300</name>
         <description>Шумоглушитель SHUFT: модель SRSr 500*300. Шумоглушитель SHUFT SRSr 500x300/1000.</description>
       </offer>
-      <offer id="SRSr 600*300" available="false">
+      <offer id="SRSr 600*300" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-srsr-600-300</url>
         <price>115682</price>
         <currencyId>KZT</currencyId>
@@ -18549,7 +18549,7 @@
         <name>WHR 1000x500-2</name>
         <description>Канальный нагреватель SHUFT: модель WHR 1000x500–2. Нагреватель водяной для прямоугольных каналов SHUFT WHR 1000x500–2.</description>
       </offer>
-      <offer id="WHR 1000x500-3" available="true">
+      <offer id="WHR 1000x500-3" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-whr-1000x500-3</url>
         <price>491260</price>
         <currencyId>KZT</currencyId>
@@ -24237,7 +24237,7 @@
         <name>Ballu BIH-APL-0.8-M</name>
         <description>Обогреватель инфракрасный электрический Ballu: тепловая мощность 0,8 кВт, на площадь до 16 м², нагревательный элемент панельный монолитный нагревательный элемент, длинные волны, ступени мощности 0,80 кВт, высота установки 3,5 м, механическое управление, термостат доп.опция, класс защиты IP20, питание 220–240 В, установка потолочная, габариты В×Ш×Г 4,5 × 109 × 13 мм, производство — Россия, модель Ballu BIH-APL-0,8-M. Обогреватель инфракрасный электрический Ballu BIH-APL-0,8-M. Основные показатели: тепловая мощность 0,8 кВт, обогрев помещений до 16 м², высота установки до 3,5 м. Нагрев: нагревательный элемент — панельный монолитный нагревательный элемент, тип волны — длинные волны. Управление: управление механическое, термостат — доп.опция. Безопасность: класс защиты IP20. Питание и монтаж: питание 220–240 В, установка — потолочная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BIH-APL-1.0-M" available="true">
+      <offer id="BIH-APL-1.0-M" available="false">
         <url>https://tehnoholod369.kz/tovar?g=infrakrasnye-obogrevateli&amp;sl=ballu-bih-apl-1-0-m</url>
         <price>27690</price>
         <currencyId>KZT</currencyId>
@@ -24281,7 +24281,7 @@
         <name>Ballu BIH-APL-3.0-M</name>
         <description>Обогреватель инфракрасный электрический Ballu: тепловая мощность 3 кВт, на площадь до 60 м², нагревательный элемент панельный монолитный нагревательный элемент, длинные волны, ступени мощности 3,00 кВт, высота установки 15 м, механическое управление, термостат доп.опция, класс защиты IP20, питание 220–240 В, установка потолочная, габариты В×Ш×Г 4,5 × 176,5 × 26 мм, производство — Россия, модель Ballu BIH-APL-3,0-M. Обогреватель инфракрасный электрический Ballu BIH-APL-3,0-M. Основные показатели: тепловая мощность 3 кВт, обогрев помещений до 60 м², высота установки до 15 м. Нагрев: нагревательный элемент — панельный монолитный нагревательный элемент, тип волны — длинные волны. Управление: управление механическое, термостат — доп.опция. Безопасность: класс защиты IP20. Питание и монтаж: питание 220–240 В, установка — потолочная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BIH-T-1.0-E" available="true">
+      <offer id="BIH-T-1.0-E" available="false">
         <url>https://tehnoholod369.kz/tovar?g=infrakrasnye-obogrevateli&amp;sl=ballu-bih-t-1-0-e</url>
         <price>24990</price>
         <currencyId>KZT</currencyId>
@@ -29143,7 +29143,7 @@
         <name>Радиатор INFINITY 500 /Silver Satin — 8 секц.</name>
         <description>Секционный радиатор INFINITY 500 /Silver Satin, 8 секц., теплоотдача ~1376 Вт.</description>
       </offer>
-      <offer id="RTIBT30010" available="true">
+      <offer id="RTIBT30010" available="false">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtibt30010</url>
         <price>98123</price>
         <currencyId>KZT</currencyId>
@@ -29154,7 +29154,7 @@
         <name>Радиатор INFINITY 300 /Bianco Traffico — 10 секц.</name>
         <description>Секционный радиатор INFINITY 300 /Bianco Traffico, 10 секц., теплоотдача ~1150 Вт.</description>
       </offer>
-      <offer id="RTIBT30012" available="true">
+      <offer id="RTIBT30012" available="false">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtibt30012</url>
         <price>117747</price>
         <currencyId>KZT</currencyId>
@@ -31376,7 +31376,7 @@
         <name>Ballu BHC-L15-S09 (пульт BRC-E)</name>
         <description>Завеса тепловая электрическая Ballu: тепловая мощность 9,8 кВт, производительность 1050 м³/ч, нагревательный элемент СТИЧ на объемном каркасе, ступени мощности 0,21 кВт, 4,50 кВт, 9,00 кВт, ширина проёма 1,5 м, высота установки 2,5 м, уровень шума 53 дБ, дистанционное проводное управление, класс защиты IP20, питание 380–400 В, установка горизонтальное, габариты В×Ш×Г 15 × 157,5 × 15,5 мм, производство — Россия, модель Ballu BHC-L15-S09. Завеса тепловая BALLU BHC-L15-S09 (пульт BRC-E), 9,8 кВт. Основные показатели: тепловая мощность 9,8 кВт, производительность по воздуху 1050 м³/ч, максимальная высота установки 2,5 м, рекомендованная ширина проёма 1,5 м. Нагрев: нагревательный элемент — стич на объемном каркасе, ступени мощности 0,21 кВт, 4,50 кВт, 9 кВт, нагрев воздуха 25,7 °C. Управление: управление дистанционное проводное, пульт в комплекте, режимов нагрева — 3. Безопасность: защита от перегрева, класс защиты IP20. Питание и монтаж: питание 380–400 В, потребляемая мощность 9 кВт, уровень шума 53 дБ, установка — горизонтальное. Габариты: габариты (В×Ш×Г) 15 × 157,5 × 15,5 см, вес 12,6 кг. Гарантия: гарантия производителя 2 года, срок службы 7 лет, страна производства — Россия.</description>
       </offer>
-      <offer id="BHC-L08-S05-M" available="false">
+      <offer id="BHC-L08-S05-M" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-zavesy&amp;sl=ballu-bhc-l08-s05-m</url>
         <price>98790</price>
         <currencyId>KZT</currencyId>
@@ -31387,7 +31387,7 @@
         <name>Ballu BHC-L08-S05-M</name>
         <description>Завеса тепловая электрическая Ballu: тепловая мощность 5 кВт, производительность 450 м³/ч, нагревательный элемент СТИЧ на объемном каркасе, ступени мощности 2,50 кВт, 5,00 кВт, 0,1 кВт, ширина проёма 0,8 м, высота установки 2,5 м, уровень шума 47 дБ, механическое управление, класс защиты IP10, питание 220–240 В, установка горизонтальное, габариты В×Ш×Г 15 × 80,5 × 15,5 мм, производство — Россия, модель Ballu BHC-L08-S05-M. Завеса тепловая BALLU BHC-L08-S05-M, 5 кВт. Основные показатели: тепловая мощность 5 кВт, производительность по воздуху 450 м³/ч, максимальная высота установки 2,5 м, рекомендованная ширина проёма 0,8 м. Нагрев: нагревательный элемент — стич на объемном каркасе, ступени мощности 2,50 кВт, 5 кВт, 0,1 кВт, нагрев воздуха 33,2 °C. Управление: управление механическое, режимов нагрева — 3. Безопасность: защита от перегрева, класс защиты IP10. Питание и монтаж: питание 220–240 В, потребляемая мощность 5 кВт, уровень шума 47 дБ, установка — горизонтальное. Габариты: габариты (В×Ш×Г) 15 × 80,5 × 15,5 см, вес 6,8 кг. Гарантия: гарантия производителя 2 года, срок службы 7 лет, страна производства — Россия.</description>
       </offer>
-      <offer id="BHC-L10-S06-M (BRC-S)" available="true">
+      <offer id="BHC-L10-S06-M (BRC-S)" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-zavesy&amp;sl=ballu-bhc-l10-s06-m-brc-s</url>
         <price>137740</price>
         <currencyId>KZT</currencyId>
@@ -31464,7 +31464,7 @@
         <name>Ballu BHC-CE-3L</name>
         <description>Завеса тепловая электрическая Ballu: тепловая мощность 2,5 кВт, производительность 250 м³/ч, нагревательный элемент СТИЧ на объемном каркасе, ступени мощности 1,25 кВт, 2,50 кВт, ширина проёма 0,5 м, высота установки 2,2 м, уровень шума 44 дБ, механическое управление, класс защиты IP20, питание 220–240 В, установка горизонтальное, габариты В×Ш×Г 21 × 46 × 13,5 мм, производство — Россия, модель Ballu BHC-CE-3L. Завеса тепловая BALLU BHC-CE-3L, 2,5 кВт. Основные показатели: тепловая мощность 2,5 кВт, производительность по воздуху 250 м³/ч, максимальная высота установки 2,2 м, рекомендованная ширина проёма 0,5 м. Нагрев: нагревательный элемент — стич на объемном каркасе, ступени мощности 1,25 кВт, 2,50 кВт, нагрев воздуха 37,5 °C. Управление: управление механическое, режимов нагрева — 2. Безопасность: защита от перегрева, класс защиты IP20. Питание и монтаж: питание 220–240 В, потребляемая мощность 2,5 кВт, уровень шума 44 дБ, установка — горизонтальное. Габариты: габариты (В×Ш×Г) 21 × 46 × 13,5 см, вес 3,2 кг. Гарантия: гарантия производителя 2 года, срок службы 7 лет, страна производства — Россия.</description>
       </offer>
-      <offer id="BHC-L10T05" available="true">
+      <offer id="BHC-L10T05" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-zavesy&amp;sl=ballu-bhc-l10t05</url>
         <price>111900</price>
         <currencyId>KZT</currencyId>
@@ -32058,7 +32058,7 @@
         <name>Ballu BHC-H20T24-PS (пульт BRC-D1)</name>
         <description>Завеса тепловая электрическая Ballu, серия High Professional Standard Plus: тепловая мощность 24 кВт, производительность 5000 м³/ч, нагревательный элемент ТЭН с оребрением, ступени мощности 0,00 кВт, 12,00 кВт, 24,00 кВт, ширина проёма 2 м, высота установки 4,5 м, уровень шума 64 дБ, дистанционное проводное управление, термостат электронный, класс защиты IP21, питание 380–400 В, установка универсальное, габариты В×Ш×Г 28,6 × 202 × 29,4 мм, производство — Россия, модель Ballu BHC-H20T24-PS (пульт BRC-D1). Завеса тепловая Ballu BHC-H20T24-PS (пульт BRC-D1), проём до 2 м, 24 кВт. Назначение: электрический нагрев (тэн с оребрением), рекомендованная ширина проёма до 2 м, высота установки до 4,5 м. Производительность: производительность по воздуху 5000 м³/ч, тепловая мощность 24 кВт, ступени нагрева 0,00 кВт, 12,00 кВт, 24,00 кВт, нагрев воздуха на 14 °C. Управление: управление дистанционное проводное, термостат электронный, регулировка температуры — да, регулировка скорости вентилятора ступенчатая, режимов вентиляции — 2, пульт в комплекте — да. Шум и защита: уровень шума на расстоянии 5 м — 64 дБ, класс защиты IP21, защита от перегрева. Подключение и монтаж: питание 380–400 В, потребляемая мощность 24 кВт, размещение — универсальное. Корпус и габариты: габариты (В×Ш×Г) 28,6 × 202 × 29,4 см, вес 42,4 кг, корпус — металл, цвет белый. Гарантия: гарантия производителя 3 года, срок службы 7 лет, страна производства — Россия.</description>
       </offer>
-      <offer id="BHC-H20T36-PS (BRC-D1)" available="true">
+      <offer id="BHC-H20T36-PS (BRC-D1)" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-zavesy&amp;sl=ballu-bhc-h20t36-ps-brc-d1</url>
         <price>409118</price>
         <currencyId>KZT</currencyId>
@@ -32124,7 +32124,7 @@
         <name>Ballu BHC-M10T09-PS (пульт BRC-D1)</name>
         <description>Завеса тепловая электрическая Ballu, серия Medium Professional Standard Plus: тепловая мощность 9 кВт, производительность 1500 м³/ч, нагревательный элемент ТЭН с оребрением, ступени мощности 6,00 кВт, 9,00 кВт, ширина проёма 1 м, высота установки 3,5 м, уровень шума 53 дБ, дистанционное проводное управление, термостат электронный, класс защиты IP21, питание 380–400 В, установка универсальное, габариты В×Ш×Г 24 × 108,4 × 22 мм, производство — Россия, модель Ballu BHC-M10T09-PS (пульт BRC-D1). Завеса тепловая Ballu BHC-M10T09-PS (пульт BRC-D1), проём до 1 м, 9 кВт. Назначение: электрический нагрев (тэн с оребрением), рекомендованная ширина проёма до 1 м, высота установки до 3,5 м. Производительность: производительность по воздуху 1500 м³/ч, тепловая мощность 9 кВт, ступени нагрева 6,00 кВт, 9,00 кВт, нагрев воздуха на 18 °C. Управление: управление дистанционное проводное, термостат электронный, регулировка температуры — да (механический регулятор), регулировка скорости вентилятора ступенчатая, режимов вентиляции — 2, пульт в комплекте — да. Шум и защита: уровень шума на расстоянии 5 м — 53 дБ, класс защиты IP21, защита от перегрева. Подключение и монтаж: питание 380–400 В, потребляемая мощность 9 кВт, размещение — универсальное. Корпус и габариты: габариты (В×Ш×Г) 24 × 108,4 × 22 см, вес 15,9 кг, корпус — металл, цвет белый. Гарантия: гарантия производителя 3 года, срок службы 7 лет, страна производства — Россия.</description>
       </offer>
-      <offer id="BHC-M15T09-PS (BRC-D1)" available="true">
+      <offer id="BHC-M15T09-PS (BRC-D1)" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-zavesy&amp;sl=ballu-bhc-m15t09-ps-brc-d1</url>
         <price>263066</price>
         <currencyId>KZT</currencyId>
@@ -33492,7 +33492,7 @@
         <name>Ballu BHP-M2-3</name>
         <description>Пушка тепловая электрическая Ballu BHP-M2-3. Основные показатели: тепловая мощность 3 кВт, производительность по воздуху 300 м³/ч, обогрев помещений до 30 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 0 кВт,1,50 кВт,3 кВт. Управление: управление механическое, термостат — механический. Безопасность: защита от перегрева, класс защиты IP24. Питание и монтаж: питание 220–240 В, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-M2-5" available="false">
+      <offer id="BHP-M2-5" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-m2-5</url>
         <price>53090</price>
         <currencyId>KZT</currencyId>
@@ -33547,7 +33547,7 @@
         <name>Ballu BHP-M2-30</name>
         <description>Пушка тепловая электрическая Ballu BHP-M2-30. Основные показатели: тепловая мощность 30 кВт, производительность по воздуху 2400 м³/ч, обогрев помещений до 300 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 15 кВт,30 кВт. Управление: управление механическое, термостат — механический. Безопасность: защита от перегрева, класс защиты IP24. Питание и монтаж: питание 380–400 В, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-M2-40" available="false">
+      <offer id="BHP-M2-40" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-m2-40</url>
         <price>432590</price>
         <currencyId>KZT</currencyId>
@@ -33613,7 +33613,7 @@
         <name>Ballu BHP-ME-15</name>
         <description>Пушка тепловая электрическая Ballu BHP-ME-15. Основные показатели: тепловая мощность 15 кВт, производительность по воздуху 1700 м³/ч, обогрев помещений до 150 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 7,50 кВт,15 кВт. Управление: управление механическое, термостат — механический. Безопасность: защита от перегрева, класс защиты IP20. Питание и монтаж: питание 380–400 В, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-P-3" available="false">
+      <offer id="BHP-P-3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-p-3</url>
         <price>45990</price>
         <currencyId>KZT</currencyId>
@@ -33624,7 +33624,7 @@
         <name>Ballu BHP-P-3</name>
         <description>Пушка тепловая электрическая Ballu BHP-P-3. Основные показатели: тепловая мощность 3 кВт, производительность по воздуху 300 м³/ч, обогрев помещений до 35 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 1,50 кВт,3 кВт. Управление: управление механическое, термостат — отсутствует. Безопасность: защита от перегрева, класс защиты IP20. Питание и монтаж: питание 220–240 В, уровень шума 48 дБ, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-P-5" available="true">
+      <offer id="BHP-P-5" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-p-5</url>
         <price>49990</price>
         <currencyId>KZT</currencyId>
@@ -33745,7 +33745,7 @@
         <name>Ballu BHP-MW2-10</name>
         <description>Пушка тепловая электрическая Ballu BHP-MW2-10. Основные показатели: тепловая мощность 10 кВт, производительность по воздуху 1600 м³/ч, обогрев помещений до 100 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 3,30 кВт,10 кВт,6,60 кВт. Управление: управление дистанционное проводное, термостат — механический, пульт в комплекте. Безопасность: защита от перегрева, класс защиты IP54. Питание и монтаж: питание 380–400 В, установка — настенная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-MW2-15" available="false">
+      <offer id="BHP-MW2-15" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-mw2-15</url>
         <price>341490</price>
         <currencyId>KZT</currencyId>
@@ -33767,7 +33767,7 @@
         <name>Ballu BHP-MW-5</name>
         <description>Пушка тепловая электрическая Ballu BHP-MW-5. Основные показатели: тепловая мощность 4,5 кВт, производительность по воздуху 450 м³/ч, обогрев помещений до 50 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 1,50 кВт,3 кВт,4,50 кВт. Управление: управление дистанционное проводное, термостат — механический, пульт в комплекте. Безопасность: защита от перегрева, класс защиты IP10. Питание и монтаж: питание 220–240 В, установка — настенная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-MW-9" available="true">
+      <offer id="BHP-MW-9" available="false">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-mw-9</url>
         <price>142290</price>
         <currencyId>KZT</currencyId>
@@ -35144,7 +35144,7 @@
         <name>Установка приточно-вытяжная Shuft Star PVS-450</name>
         <description>Приточно-вытяжная установка SHUFT, серия Star PVS: производительность 450 м³/ч, рекуператор пластинчатый мембранный, уровень шума 37 дБ, размещение под любым углом, регулировка скорости ступенчатая, пульт в комплекте, масса 42 кг, размеры 230×1070×820 мм, производство — КНР, модель Установка приточно-вытяжная Shuft Star PVS-450. Приточно-вытяжная установка SHUFT серии Star PVS с рекуперацией тепла, однофазное питание 220–240 В.</description>
       </offer>
-      <offer id="PVS-650" available="true">
+      <offer id="PVS-650" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-pvs-650</url>
         <price>680625</price>
         <currencyId>KZT</currencyId>
