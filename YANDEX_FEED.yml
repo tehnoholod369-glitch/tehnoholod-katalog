@@ -16316,7 +16316,7 @@
         <name>EHR 800x500 - 30</name>
         <description>Канальный нагреватель SHUFT: модель EHR 800x500–30. Нагреватель электрический для прямоугольных каналов SHUFT EHR 800x500–30.</description>
       </offer>
-      <offer id="EHR 800x500 - 45" available="true">
+      <offer id="EHR 800x500 - 45" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehr-800x500-45</url>
         <price>631015</price>
         <currencyId>KZT</currencyId>
@@ -16470,7 +16470,7 @@
         <name>FBCr 500 *</name>
         <description>Фильтр вентиляционный SHUFT: модель FBCr 500 *. Фильтр-бокс (корпус с материалом) SHUFT FBCr 500.</description>
       </offer>
-      <offer id="FBRr 1000*500" available="false">
+      <offer id="FBRr 1000*500" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-fbrr-1000-500</url>
         <price>121000</price>
         <currencyId>KZT</currencyId>
@@ -16668,7 +16668,7 @@
         <name>FBRr-K 700x400</name>
         <description>Фильтр вентиляционный SHUFT: модель FBRr-K 700x400. Фильтр-бокс (корпус) SHUFT FBRr-K 700x400.</description>
       </offer>
-      <offer id="FBRr-K 800x500" available="false">
+      <offer id="FBRr-K 800x500" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-fbrr-k-800x500</url>
         <price>89855</price>
         <currencyId>KZT</currencyId>
@@ -24314,7 +24314,7 @@
         <name>Ballu BIH-T-2.0-E</name>
         <description>Обогреватель инфракрасный электрический Ballu: тепловая мощность 2 кВт, на площадь до 20 м², нагревательный элемент трубчатый электронагреватель (ТЭН), средние волны, ступени мощности 2,00 кВт, высота установки 3,5 м, механическое управление, термостат доп.опция, класс защиты IP20, питание 220–240 В, установка потолочная, габариты В×Ш×Г 4,5 × 173,5 × 11 мм, производство — Россия, модель Ballu BIH-T-2,0-E. Обогреватель инфракрасный электрический Ballu BIH-T-2,0-E. Основные показатели: тепловая мощность 2 кВт, обогрев помещений до 20 м², высота установки до 3,5 м. Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), тип волны — средние волны. Управление: управление механическое, термостат — доп.опция. Безопасность: класс защиты IP20. Питание и монтаж: питание 220–240 В, установка — потолочная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BIH-T-3.0" available="false">
+      <offer id="BIH-T-3.0" available="true">
         <url>https://tehnoholod369.kz/tovar?g=infrakrasnye-obogrevateli&amp;sl=ballu-bih-t-3-0</url>
         <price>61990</price>
         <currencyId>KZT</currencyId>
@@ -26128,7 +26128,7 @@
         <name>Ballu BD30EL</name>
         <description>Осушитель воздуха Ballu BD30EL серии Scandinavia, производительность 30 л/сут, для помещений до 35 м2, бак 5.5 л, хладагент R290, уровень шума 42 дБ, управление по Wi-Fi, размещение: напольное.</description>
       </offer>
-      <offer id="BD120HP" available="false">
+      <offer id="BD120HP" available="true">
         <url>https://tehnoholod369.kz/tovar?g=osushiteli&amp;sl=ballu-bd120hp</url>
         <price>864990</price>
         <currencyId>KZT</currencyId>
@@ -28703,7 +28703,7 @@
         <name>Радиатор PIANOFORTE 300 Белый — 16 секц.</name>
         <description>Секционный радиатор PIANOFORTE 300 Белый, 16 секц., теплоотдача ~2208 Вт.</description>
       </offer>
-      <offer id="RTPB3030008" available="true">
+      <offer id="RTPB3030008" available="false">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtpb3030008</url>
         <price>93054</price>
         <currencyId>KZT</currencyId>
@@ -28725,7 +28725,7 @@
         <name>Радиатор PIANOFORTE 300 Чёрный — 10 секц.</name>
         <description>Секционный радиатор PIANOFORTE 300 Чёрный, 10 секц., теплоотдача ~1380 Вт.</description>
       </offer>
-      <offer id="RTPB3030012" available="true">
+      <offer id="RTPB3030012" available="false">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtpb3030012</url>
         <price>139581</price>
         <currencyId>KZT</currencyId>
@@ -28736,7 +28736,7 @@
         <name>Радиатор PIANOFORTE 300 Чёрный — 12 секц.</name>
         <description>Секционный радиатор PIANOFORTE 300 Чёрный, 12 секц., теплоотдача ~1656 Вт.</description>
       </offer>
-      <offer id="RTPB3030014" available="false">
+      <offer id="RTPB3030014" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtpb3030014</url>
         <price>162845</price>
         <currencyId>KZT</currencyId>
@@ -28747,7 +28747,7 @@
         <name>Радиатор PIANOFORTE 300 Чёрный — 14 секц.</name>
         <description>Секционный радиатор PIANOFORTE 300 Чёрный, 14 секц., теплоотдача ~1932 Вт.</description>
       </offer>
-      <offer id="RTPB3030016" available="true">
+      <offer id="RTPB3030016" available="false">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtpb3030016</url>
         <price>186108</price>
         <currencyId>KZT</currencyId>
@@ -33125,7 +33125,7 @@
         <name>Ballu BHDN-5</name>
         <description>Пушка дизельная непрямого нагрева Ballu BHDN-5, 5 кВт. Основные показатели: тепловая мощность 5 кВт, производительность по воздуху 153 м³/ч. Топливо и горение: топливо — дизельное, непрямой нагрев, бак 5 л, средний расход 0,395 кг/ч, время работы на одном баке 11 ч. Управление: управление электронное, термостат — встроенный, дисплей — Информативный LED, количество режимов нагрева — 6. Безопасность: защита от перегрева, автоотключение при исчерпании топлива, контроль наличия пламени. Питание и условия: питание 12–12 В. Габариты: габариты (В×Ш×Г) 25 × 41,9 × 34 см, вес 7,4 кг. Гарантия: гарантия производителя 12 мес, срок службы 5 лет, страна производства — КНР.</description>
       </offer>
-      <offer id="BHDN-50" available="false">
+      <offer id="BHDN-50" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhdn-50</url>
         <price>786090</price>
         <currencyId>KZT</currencyId>
@@ -33404,7 +33404,7 @@
         <name>Ballu BHP-PE-3</name>
         <description>Пушка тепловая электрическая Ballu BHP-PE-3. Основные показатели: тепловая мощность 3 кВт, производительность по воздуху 230 м³/ч, обогрев помещений до 35 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн), ступени мощности 0 кВт,1,50 кВт,3 кВт. Управление: управление механическое, термостат — механический. Безопасность: защита от перегрева, класс защиты IP20. Питание и монтаж: питание 220–240 В, установка — напольная,настольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-M-3" available="false">
+      <offer id="BHP-M-3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-m-3</url>
         <price>30990</price>
         <currencyId>KZT</currencyId>
@@ -33558,7 +33558,7 @@
         <name>Ballu BHP-M2-40</name>
         <description>Пушка тепловая электрическая Ballu BHP-M2-40. Основные показатели: тепловая мощность 40 кВт, производительность по воздуху 1750 м³/ч, обогрев помещений до 400 м². Нагрев: нагревательный элемент — трубчатый электронагреватель (тэн). Управление: управление механическое, термостат — механический. Безопасность: защита от перегрева, класс защиты IP24. Питание и монтаж: питание 380–400 В, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHP-ME-2" available="false">
+      <offer id="BHP-ME-2" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhp-me-2</url>
         <price>18890</price>
         <currencyId>KZT</currencyId>
