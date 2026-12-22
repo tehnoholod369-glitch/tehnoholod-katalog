@@ -1512,6 +1512,11 @@ class Component extends DCLogic {
       if (/золот/.test(v)) return "Золотистый";
       if (/син/.test(v)) return "Тёмно-синий";
       if (/красн/.test(v)) return "Красный";
+      if (/беж/.test(v)) return "Бежевый";
+      if (/зел[её]н/.test(v)) return "Зелёный";
+      if (/голуб/.test(v)) return "Голубой";
+      if (/розов/.test(v)) return "Розовый";
+      if (/коричн/.test(v)) return "Коричневый";
       if (/сер/.test(v)) return "Серый";
       return "";
     };
@@ -1635,8 +1640,8 @@ class Component extends DCLogic {
       { key: "panel", title: "Размер панели кассеты", of: panelOf, only: ["poluprom"],
         order: ["620×620", "650×650", "655×655", "670×670", "950×950", "1000×1000", "1198×500"],
         note: "Декоративная панель по паспорту. Панели около 600–670 мм рассчитаны на модуль подвесного потолка 600×600, панели 950 мм и больше — на проём под них. Сверьте размер с проектом потолка" },
-      { key: "colorAc", title: "Цвет", of: colorAcOf, only: ["bytovye"],
-        order: ["Белый", "Чёрный", "Серебристый", "Золотистый", "Тёмно-синий", "Красный"],
+      { key: "colorAc", title: "Цвет", of: colorAcOf, only: ["bytovye"], multi: true,
+        order: ["Белый", "Чёрный", "Серебристый", "Серый", "Золотистый", "Тёмно-синий", "Бежевый", "Зелёный", "Красный", "Голубой", "Розовый", "Коричневый"],
         note: "Цвет внутреннего блока по данным производителя. У части моделей он не указан — такие модели в подборе по цвету не показываются" }
     ];
     const BAND_FACETS = [
@@ -1772,7 +1777,7 @@ class Component extends DCLogic {
         if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
         return tally[b] - tally[a];
       });
-      EXTRA.push({ key: f.key, title: f.title, note: f.note, kind: "value", of: f.of, has: x => !!f.of(x), keys, anyLabel: f.anyLabel });
+      EXTRA.push({ key: f.key, title: f.title, note: f.note, kind: "value", of: f.of, has: x => !!f.of(x), keys, anyLabel: f.anyLabel, multi: !!f.multi });
     });
     BAND_FACETS.forEach(f => {
       if (facetOff(f)) return;
@@ -1816,7 +1821,8 @@ class Component extends DCLogic {
       const cur = s[f.key] || "all";
       if (cur === "all") return true;
       const v = f.of(it);
-      if (f.kind === "value") return cur === "__any" ? !!v : facetHas(v, cur);
+      // multi: в состоянии массив выбранных значений, подходит позиция с любым из них
+      if (f.kind === "value") return Array.isArray(cur) ? cur.some(c => facetHas(v, c)) : (cur === "__any" ? !!v : facetHas(v, cur));
       const b = f.bands.find(x => x.k === cur);
       return !!(b && !isNaN(v) && v !== 0 && v >= b.lo && v <= b.hi);
     });
@@ -2303,14 +2309,26 @@ class Component extends DCLogic {
         return {
           key: f.key, title: f.title,
           note: this.hvostPropuskov(f.note, pool.length, pool.filter(f.has).length),
-          activeLabel: cur === "all" ? "" : cur,
+          activeLabel: cur === "all" ? "" : [].concat(cur).join(", "),
           options: [this.chip(cur === "all", "Любой", () => this.setState({ [f.key]: "all", shown: 12 }))].concat(
             f.anyLabel ? [this.chip(cur === "__any", f.anyLabel,
               () => this.setState({ [f.key]: "__any", shown: 12 }),
               String(pool.filter(x => f.of(x)).length))] : []
           ).concat(
-            opts.filter(o => o.n > 0 || cur === o.k)
-              .map(o => this.chip(cur === o.k, o.k, () => this.setState({ [f.key]: o.k, shown: 12 }), String(o.n)))
+            f.multi
+              // цвета показываем все, что есть в группе: недоступные при текущих фильтрах — серые, с «0»
+              ? opts.map(o => {
+                  const sel = Array.isArray(cur) ? cur : [];
+                  const on = sel.indexOf(o.k) >= 0;
+                  const c = this.chip(on, o.k, () => {
+                    const next = on ? sel.filter(c => c !== o.k) : sel.concat(o.k);
+                    this.setState({ [f.key]: next.length ? next : "all", shown: 12 });
+                  }, String(o.n));
+                  if (!on && o.n === 0) { c.lbl = "#9AA7B8"; c.fg = "#9AA7B8"; }
+                  return c;
+                })
+              : opts.filter(o => o.n > 0 || cur === o.k)
+                .map(o => this.chip(cur === o.k, o.k, () => this.setState({ [f.key]: o.k, shown: 12 }), String(o.n)))
           )
         };
       }),
