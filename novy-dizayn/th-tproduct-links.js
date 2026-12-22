@@ -6,7 +6,7 @@
 (function () {
   if (window.__thTpLinks) return;
   window.__thTpLinks = 1;
-  var MAP_URL = (window.TH_TP_MAP_URL) || "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@5a94964684a5b09e77452d33f45404cfdc19cdb2/novy-dizayn/data/tproduct-forward.json";
+  var MAP_URL = (window.TH_TP_MAP_URL) || "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@fa59106383320bb33ba2c6a03a88c5a8d4e38c1c/novy-dizayn/data/tproduct-forward.json";
   var map = null;
 
   function conv(a) {
