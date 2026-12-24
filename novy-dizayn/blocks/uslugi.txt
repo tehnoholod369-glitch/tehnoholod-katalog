@@ -1,0 +1,411 @@
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
+
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
+  h1, h2, h3 { font-family: "Inter", "Segoe UI", sans-serif; }
+  a { color: #0066FF; text-decoration: none; }
+  a:hover { color: #0052D6; }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=15c0976b" async></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=c64cd745"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/lead.js?v=5c4686e2"></script>
+</helmet>
+
+<div style="min-height:100vh; background:#F1F5F9;">
+
+  <div class="th-t1"><div class="th-w"><b>Доставка по Казахстану</b><span><a href="tel:+77000369369">+77 000 369 369</a> · пн–пт 10:00–19:00 · <a href="https://wa.me/77000369369?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C.">Заказать звонок</a></span></div></div>
+<header class="th-hd"><div class="th-w"><button type="button" class="th-bg" data-th-burger aria-label="Меню">☰<span>Меню</span></button><a class="th-lg" href="/"><img src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/assets/logo-369-horizontal-compact.png" alt="ТЕХНОХОЛОД 369" /></a><button type="button" class="th-sr" data-th-search aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>Поиск по каталогу</span></button><nav class="th-ic"><a href="/izbrannoe"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg><span>Избранное</span><i class="th-bd" data-th-fav-count style="display:none"></i></a><a href="/sravnenie"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 20V10M12 20V4M18 20v-7" /></svg><span>Сравнение</span><i class="th-bd" data-th-cmp-count style="display:none"></i></a><a href="/korzina"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg><span>Корзина</span><i class="th-bd" data-th-cart-count></i></a></nav></div></header>
+<nav class="th-mn"><div class="th-w"><a class="th-home" href="/" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg><span>Главная</span></a><a class="th-cat" href="/katalog" data-th-cat aria-expanded="false" aria-controls="th-panel"><span class="th-ci">☰</span><span class="th-ct">Каталог товаров</span></a><div class="th-dd"><a href="/kondicionery-almaty">Кондиционирование</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Кондиционирование" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a><a href="/katalog?g=mini-vrf">VRF и мини-VRF</a><a href="/vrf-sistemy-almaty">VRF-системы для объекта</a><a href="/proekt">Проектные решения</a></div></div><div class="th-dd"><a href="/otoplenie">Отопление</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Отопление" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div></div><div class="th-dd"><a href="/ventilyaciya">Вентиляция</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Вентиляция" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a><a href="/proekt">Проектные решения</a></div></div><div class="th-dd"><a href="/vodonagrevateli">Водонагреватели</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Водонагреватели" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div></div><a href="/katalog?g=avtonomnoe-pitanie">Автономное питание</a><a href="/brendy">Бренды</a><a href="/baza-znaniy">База знаний</a><a href="/kontakty">Контакты</a></div><div class="th-pn" id="th-panel"><div class="th-w th-pg"><div class="th-pc"><b>Кондиционирование</b><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div><div class="th-pc"><b>Отопление</b><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div><div class="th-pc"><b>Вентиляция</b><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div><div class="th-pc"><b>Водонагреватели и водоочистка</b><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div><div class="th-pc"><b>Автономное питание</b><a href="/katalog?g=avtonomnoe-pitanie">Зарядные станции и солнечные панели</a></div><div class="th-pc"><b>VRF, фанкойлы, чиллеры</b><a href="/katalog?g=mini-vrf">VRF и мини-VRF</a><a href="/katalog?g=fankoyly">Фанкойлы</a><a href="/katalog?g=chillery">Чиллеры</a><a href="/katalog?g=precizionnye">Прецизионные кондиционеры</a><a href="/proekt">Расчёт под объект</a></div></div><div class="th-w th-pf"><a href="/katalog">Весь каталог →</a></div></div></nav>
+
+  <div style="max-width:1248px; box-sizing:border-box; margin:0 auto; padding:18px 24px 72px 24px;">
+    <div style="font-size:13px; color:#64748B;"><a href="/">Главная</a> → <span style="color:#1A1A1A;">Монтаж, сервис и зона ответственности</span></div>
+
+    <div style="background:linear-gradient(120deg,#0033A0,#0033A0 75%); color:#fff; border-radius:16px; padding:38px; margin-top:12px;">
+      <div style="font-size:13px; font-weight:700; letter-spacing:0.12em; color:#E9F4FF;">УСЛУГИ ИП «ТЕХНОХОЛОД»</div>
+      <h1 style="margin:14px 0 0 0;     max-width:760px; font:800 clamp(26px,5vw,36px)/1.15 Inter,sans-serif; letter-spacing:-0.02em;">Монтаж под ключ, сервис и понятная зона ответственности</h1>
+      <div style="font-size:17px; line-height:1.55; color:#D5E9FA; margin-top:14px; max-width:640px;">На монтажные работы нового оборудования через АРТЕЛЬ даётся 12 месяцев гарантии. Оборудование идёт с гарантией производителя, срок указан в паспорте изделия. Сервис-карта 369 записывает, кто выполнял монтаж, и помогает обратиться к тому же исполнителю. Оборудование, соединительный комплект и работы идут отдельными строками — вы видите, за что платите.</div>
+      <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+        <a href="https://wa.me/77000369369" style="background:#0066FF; color:#fff; border-radius:8px; padding:14px 22px; font-size:16px; font-weight:700;">Вызвать замерщика</a>
+        <a href="https://wa.me/77000369369" style="border:2px solid rgba(255,255,255,0.55); color:#fff; border-radius:8px; padding:12px 22px; font-size:16px; font-weight:700;">Записаться на ТО</a>
+      </div>
+      
+      <div style="font-size:14px; color:#D5E9FA; margin-top:18px;">Частая сервисная работа: <a href="/chistka-i-zapravka-kondicionera-almaty" style="color:#fff; font-weight:700; text-decoration:underline;">чистка и заправка кондиционера в Алматы — от 35 000 ₸ →</a></div>
+    </div>
+
+    <div style="display:flex; gap:0 26px; border-bottom:2px solid #DCE5F0; margin-top:30px; flex-wrap:wrap; font-size:16px; font-weight:600;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <div onClick="{{ t.pick }}" style="padding-bottom:12px; margin-bottom:-2px; border-bottom:3px solid {{ t.line }}; color:{{ t.fg }}; cursor:pointer;">{{ t.label }}</div>
+      </sc-for>
+    </div>
+
+    
+    <sc-if value="{{ showDirs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;">
+        <sc-for list="{{ dirs }}" as="d" hint-placeholder-count="7">
+          <div onClick="{{ d.pick }}" style="background:{{ d.bg }}; color:{{ d.fg }}; border:1px solid #DCE5F0; border-radius:999px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; line-height:1.2;">{{ d.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMount }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:14px;">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">{{ includedTitle }}</div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            <sc-for list="{{ included }}" as="i" hint-placeholder-count="6">
+              <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex:none; margin-top:1px;"><path d="M4.5 12.5l5 5 10-11" /></svg>
+                <span>{{ i }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ includedNote }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">{{ includedNote }}</div>
+          </sc-if>
+        </div>
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#D73D3D;">Считается отдельной строкой</div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            <sc-for list="{{ extra }}" as="e" hint-placeholder-count="6">
+              <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E81C1C" stroke-width="2" stroke-linecap="round" style="display:block; flex:none; margin-top:1px;"><path d="M12 5v14M5 12h14" /></svg>
+                <span>{{ e }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">Состав работ называем заранее. Монтаж настенного кондиционера от 45 000 ₸, с притоком от 75 000 ₸, полупромышленного (кассетные, канальные, колонные, напольно-потолочные) от 60 000 ₸, бризера от 45 000 ₸, водонагревателя от 20 000 ₸. Цену мультисплита и VRF называют МАСТЕРА после осмотра. <a href="https://tehnoholod369.kz/ustanovka-kondicionerov-almaty" style="color:#0066FF;">Все виды установки и цены</a>.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:26px; margin-top:16px;">
+        <div style="font-family:Inter,sans-serif; font-size:20px; font-weight:700; color:#0033A0;">Как проходит установка</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:18px; margin-top:18px;">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:30px; height:30px; border-radius:50%; background:#E9F4FF; color:#0033A0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; flex:none;">{{ s.n }}</div>
+                <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#64748B;">{{ s.when }}</div>
+              </div>
+              <div style="font-family:Inter,sans-serif; font-size:16px; font-weight:600; margin-top:10px;">{{ s.title }}</div>
+              <div style="font-size:14px; color:#64748B; line-height:1.55; margin-top:6px;">{{ s.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ isPritok }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FDECEA; border:1px solid #F8CBBE; border-radius:14px; padding:22px 24px; margin-top:16px;">
+          <div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#D73D3D;">Особый случай: модели с притоком воздуха</div>
+          <div style="font-size:15px; color:#1A1A1A; line-height:1.6; margin-top:8px; max-width:900px;">У приточных сплит-систем монтаж сложнее обычного: нужен канал для наружного воздуха, дренаж приточного канала на случай конденсата и повышенная герметичность — лишние щели снижают КПД воздухообмена. Зимой отдельно контролируем качество герметиков и креплений на морозе. Монтаж приточной модели от 75 000 ₸, итог называем после осмотра.</div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isService }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:14px;">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">{{ serviceTitle }}</div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            <sc-for list="{{ service }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex:none; margin-top:1px;"><path d="M4.5 12.5l5 5 10-11" /></svg>
+                <span>{{ s }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">{{ serviceNote }}</div>
+        </div>
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#D73D3D;">Считается отдельной строкой</div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            <sc-for list="{{ serviceExtra }}" as="e" hint-placeholder-count="6">
+              <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E81C1C" stroke-width="2" stroke-linecap="round" style="display:block; flex:none; margin-top:1px;"><path d="M12 5v14M5 12h14" /></svg>
+                <span>{{ e }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">Выезд, подъём оборудования и работа в неурочное время считаются так же, как на монтаже.</div>
+        </div>
+      </div>
+
+      
+      <sc-if value="{{ isFreon }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:26px; margin-top:16px;">
+          <div style="font-family:Inter,sans-serif; font-size:20px; font-weight:700; color:#0033A0;">Когда пора вызывать МАСТЕРА</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; margin-top:16px;">
+            <sc-for list="{{ symptoms }}" as="s" hint-placeholder-count="4">
+              <div style="background:#F1F5F9; border-radius:10px; padding:16px 18px;">
+                <div style="font-size:15px; font-weight:600;">{{ s.q }}</div>
+                <div style="font-size:14px; color:#64748B; line-height:1.55; margin-top:6px;">{{ s.a }}</div>
+              </div>
+            </sc-for>
+          </div>
+          
+          <a href="/chistka-i-zapravka-kondicionera-almaty" style="font-size:13px; font-weight:700; color:#0066FF; display:inline-block; margin-top:14px;">Чистка и заправка кондиционера в Алматы — от 35 000 ₸ →</a>
+        </div>
+      </sc-if>
+
+    </sc-if>
+
+    <sc-if value="{{ isWarranty }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#0033A0; color:#fff; border-radius:16px; padding:30px; margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:28px; align-items:center;">
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#E9F4FF;">КАРТА ОБСЛУЖИВАНИЯ</div>
+          <div style="font-family:Inter,sans-serif; font-size:26px; font-weight:800; margin-top:10px; letter-spacing:-0.02em; line-height:1.15;">Сервис-карта 369</div>
+          <div style="font-size:16px; color:rgba(255,255,255,0.88); line-height:1.6; margin-top:12px;">Карта не заменяет гарантию производителя и не расширяет её. Она фиксирует факты: что куплено, когда установлено, какой бригадой, куда обращаться. По номеру мы находим вашу продажу в реестре — даже если карта потерялась.</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:8px; padding:9px 14px; font-size:14px; font-weight:600;">Формат A6, печать 300 dpi</div>
+            <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:8px; padding:9px 14px; font-size:14px; font-weight:600;">Активация по QR через WhatsApp</div>
+          </div>
+        </div>
+        <div style="background:#fff; color:#1A1A1A; border-radius:12px; padding:20px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#64748B;">НОМЕР КАРТЫ УСТРОЕН ТАК</div>
+          <div style="font-family:ui-monospace,monospace; font-size:17px; font-weight:700; margin-top:10px; color:#0033A0; word-break:break-all;">369-РЕГ-ТИП-АРТ-ГГММ-NNNN</div>
+          <div style="font-size:13px; color:#64748B; line-height:1.7; margin-top:10px;">регион · тип оборудования · артикул · год и месяц · порядковый номер</div>
+          <div style="border-top:1px solid #E9EFF7; margin-top:14px; padding-top:14px; font-size:14px; line-height:1.6; color:#1A1A1A;">По номеру находим продажу, модель, дату монтажа и бригаду. Серийный номер вписывает клиент при активации — мы его не придумываем.</div>
+        </div>
+      </div>
+
+      <div style="background:#E9F4FF; border:1px solid #B9DBF7; border-radius:14px; padding:22px 24px; margin-top:16px;">
+        <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">Гарантия на работы и сезонное обслуживание</div>
+        <div style="font-size:15px; color:#1A1A1A; line-height:1.65; margin-top:8px; max-width:940px;">Гарантия АРТЕЛЬ на монтаж нового оборудования — 12 месяцев. Сезонное обслуживание рекомендуем проводить регулярно: оно снижает риск загрязнения, проблем с дренажом и потери эффективности, но не подменяет гарантию на качество выполненного монтажа.</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:16px; margin-top:16px;">
+        <sc-for list="{{ warrantySteps }}" as="w" hint-placeholder-count="4">
+          <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:20px;">
+            <div style="width:30px; height:30px; border-radius:50%; background:#E9F4FF; color:#0033A0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;">{{ w.n }}</div>
+            <div style="font-family:Inter,sans-serif; font-size:16px; font-weight:600; margin-top:10px;">{{ w.title }}</div>
+            <div style="font-size:14px; color:#64748B; line-height:1.55; margin-top:6px;">{{ w.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:16px; margin-top:16px;">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">Гарантия на оборудование — производителя</div>
+          <div style="font-size:14px; color:#64748B; line-height:1.6; margin-top:8px;">Срок устанавливает производитель, он указан в карточке модели и в её паспорте. Гарантийный ремонт выполняют сервисные центры, сертифицированные на этот бренд: обращение в сторонний сервис аннулирует гарантию. Поможем оформить обращение и доведём его до решения. Само оборудование в сервисный центр мы не перевозим — порядок передачи подскажем при обращении.</div>
+        </div>
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">Гарантия на монтаж — 12 месяцев</div>
+          <div style="font-size:14px; color:#64748B; line-height:1.6; margin-top:8px;">Монтаж нового оборудования через АРТЕЛЬ: 12 месяцев гарантии на монтажные работы. Покрывает качество выполненных соединений, креплений, дренажа и пусконаладки. Обращение направляется тому же МАСТЕРУ или бригаде, которые выполняли монтаж. Оборудование идёт с гарантией производителя, срок указан в паспорте изделия. На б/у оборудование условия называем отдельно, при заказе.</div>
+          
+          <a href="/brigady" style="font-size:13px; font-weight:700; color:#0066FF; display:inline-block; margin-top:10px;">Кто приедет: бригады и оценки →</a>
+        </div>
+        <div style="background:#F1F5F9; border:1px solid #DCE5F0; border-radius:14px; padding:24px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">Что не относится к нашим работам</div>
+          <div style="font-size:14px; color:#64748B; line-height:1.6; margin-top:8px;">Заводские дефекты оборудования, механические повреждения, скачки напряжения, эксплуатация вне паспортного диапазона, неисправности из-за загрязнения и отсутствия необходимого обслуживания, вмешательство третьих лиц в блоки и трассу, строительная пыль в помещении после монтажа. Эти причины не являются дефектом выполненного монтажа.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:28px; margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:26px;">
+      <div>
+        <div style="font-family:Inter,sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Вызвать замерщика или МАСТЕРА</div>
+        <div style="font-size:15px; color:#64748B; line-height:1.6; margin-top:10px;">Оставьте имя, номер и адрес объекта. Перезвоним в рабочее время. От обращения до монтажа 1–3 дня, цену называют МАСТЕРА после осмотра объекта.</div>
+        <div style="font-size:14px; color:#64748B; line-height:1.7; margin-top:14px;">Телефон и WhatsApp: <b style="color:#1A1A1A;">+77 000 369 369</b><br />Дополнительный: <b style="color:#1A1A1A;">+77 000 33 66 99</b></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="text" placeholder="Имя" value="{{ fName }}" onInput="{{ onName }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A;" />
+        <input type="tel" placeholder="+7 (___) ___-__-__" value="{{ fPhone }}" onInput="{{ onPhone }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A;" />
+        <input type="text" placeholder="Адрес объекта и площадь помещения" value="{{ fAddr }}" onInput="{{ onAddr }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A;" />
+        <a href="{{ formHref }}" onClick="{{ onSend }}" target="_blank" rel="noreferrer" style="background:{{ sendBg }}; color:#fff; border-radius:8px; padding:14px; text-align:center; font-size:16px; font-weight:700;">{{ sendLabel }}</a>
+        <div style="font-size:12px; color:#64748B; line-height:1.5;">{{ sendNote }}</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { tab: 0, dir: 0, form: { name: "", phone: "", addr: "" }, sent: false, sending: false };
+
+  renderVals() {
+    // поля заявки уходят в текст сообщения WhatsApp, иначе введённое теряется
+    const f = this.state.form || { name: "", phone: "", addr: "" };
+    const filled = [
+      f.name ? "Имя: " + f.name : "",
+      f.phone ? "Телефон: " + f.phone : "",
+      f.addr ? "Объект: " + f.addr : ""
+    ].filter(Boolean);
+    const text = "Заявка на замер. " + filled.join(". ") + ".";
+    const formHref = filled.length
+      ? "https://wa.me/77000369369?text=" + encodeURIComponent(text)
+      : "https://wa.me/77000369369";
+    const setField = k => e => this.setState({ form: Object.assign({}, f, { [k]: e.target.value }) });
+
+    // Заявка пишется в приёмник, а не только уходит в WhatsApp: до 31.08.2026
+    // заполненная и брошенная форма не оставляла следа нигде. Ссылка в href
+    // остаётся запасным путём — если обработчик не сработает, WhatsApp откроется
+    // с тем же текстом. Телефон обязателен: без него приёмник уводит обращение
+    // в «События», и рапортовать о принятой заявке было бы неправдой.
+    const canSend = !!String(f.phone || "").trim();
+    const onSend = e => {
+      if (this.state.sending) { e.preventDefault(); return; }
+      if (!canSend || !window.TH_LEAD) { return; }
+      e.preventDefault();
+      this.setState({ sending: true });
+      window.TH_LEAD.submit({
+        channel: "сайт · вызов замерщика",
+        name: f.name, phone: f.phone, comment: f.addr ? "Объект: " + f.addr : ""
+      }, text).then(ok => this.setState({ sending: false, sent: ok }))
+        .catch(() => this.setState({ sending: false }));
+    };
+
+    /* ⟨РАБОТЫ:НАЧАЛО⟩ собрано raboty_uslugi.py из справочника (Код.gs). Руками не править. */
+    const РАБОТЫ = [
+      { key: "byt", label: "Бытовые и мультисплит",
+        basket: ["Выезд на замер и выбор места установки блоков", "Установка внутреннего и наружного блоков", "Трасса до 3 м", "Одно алмазное бурение стены с пылесосом", "Дренаж самотёком", "Подключение к розетке рядом (до 1,5 м)", "Вакуумирование контура", "Пусконаладка", "Сухая уборка за собой"],
+        works: ["Монтаж сплит-системы 7–9k BTU, стандарт", "Монтаж сплит-системы 12k BTU, стандарт", "Монтаж сплит-системы 18k BTU, стандарт", "Монтаж сплит-системы 24k BTU, стандарт", "Монтаж сплит-системы 28–30k BTU, стандарт", "Монтаж сплит-системы с притоком воздуха", "Монтаж б/у сплит-системы (техника заказчика)", "Двухэтапный монтаж, 1-й этап: закладка трассы на ремонте", "Двухэтапный монтаж, 2-й этап: блоки, вакуум, пусконаладка", "Мультисплит-комплект: наружный + 2 внутренних", "Мультисплит-комплект: наружный + 3 внутренних", "Мультисплит-комплект: наружный + 4 внутренних", "Демонтаж сплит-системы", "Демонтаж одного блока: только внутренний или только наружный", "Перенос сплит-системы, до 3 м трассы", "Перенос только внутреннего блока, без удлинения трассы", "Перенос только наружного блока, без удлинения трассы"],
+        extra: ["Надбавка за монолит: бурение и штробление по железобетону", "Мультисплит: каждый следующий внутренний блок", "Доп. метр трассы 6/10 (модели 7–12k)", "Доп. метр трассы 10/16 (модели 18–24k)", "Доп. метр трассы 12/19 и крупнее", "Доп. метр межблочного кабеля", "Штробление: бетон", "Штробление: кирпич, газоблок", "Штробление отдельной штробы под дренаж", "Дополнительное бурение перфоратором", "Алмазное бурение, стена свыше 500 мм", "Декоративный короб / кабель-канал до 60 мм", "Короб / кабель-канал 80 мм и шире", "Кронштейны на фасад: установка", "Корзина под наружный блок: установка с земли, из окна, с лестницы", "Корзина под наружный блок: демонтаж", "Дренажная помпа: установка и подключение", "Дренаж: доп. метр / вывод в канализацию с сифоном", "Козырёк или антивандальная решётка: установка", "Зимний комплект: установка", "Демонтаж и обратная сборка окна для проноса блока", "Проход и крепёж по плитке или декоративной отделке", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Чистка и профилактика (внутренний + наружный), 1 кондиционер", "Чистка: от 3 кондиционеров на одном адресе, цена за штуку", "Чистка только наружного блока", "Глубокая чистка с парогенератором", "Антибактериальная обработка и дезинфекция", "Дозаправка хладагентом", "Полная заправка после ремонта или утечки", "Поиск утечки: опрессовка азотом, течеискатель", "Диагностика с выездом", "Устранение утечки: перевальцовка или перепайка соединения", "Замена участка трассы с вакуумом и заправкой", "Опрессовка азотом: проверка герметичности трассы", "Вакуумирование системы с проверкой удержания вакуума", "Эвакуация (откачка) хладагента в баллон станцией", "Прочистка дренажа: продувка и промывка, устранение течи из блока", "Внеплановый выезд мастера без работ", "Сезонное обслуживание по договору: за кондиционер в год", "Ремонт: замена вентилятора или электродвигателя", "Ремонт: замена платы управления", "Ремонт: замена компрессора с вакуумом и заправкой", "Ремонт: датчики, пусковые элементы, электрика", "Сервис на фасаде: чистка наружного блока, дозаправка на высоте", "Осмотр креплений наружного блока на высоте с фотоотчётом"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "poluprom", label: "Полупромышленные",
+        basket: [],
+        works: ["Монтаж кассетного до 5 кВт (12–18k)", "Монтаж кассетного 5–7,1 кВт (24k)", "Монтаж кассетного 7,1–10,5 кВт (36k)", "Монтаж кассетного 10,5–12,5 кВт (42–48k)", "Монтаж канального до 5 кВт (12–18k)", "Монтаж канального 5–7,1 кВт (24k)", "Монтаж канального 7,1–10,5 кВт (36k)", "Монтаж канального 10,5–12,5 кВт (42–48k)", "Монтаж напольно-потолочного до 7,1 кВт (18–24k)", "Монтаж напольно-потолочного 7,1–12,5 кВт (36–48k)", "Монтаж колонного до 7,1 кВт (18–24k)", "Монтаж колонного 7,1–12,5 кВт (36–48k)", "Монтаж полупрома 12,5–16,5 кВт (55–60k), любой корпус", "Монтаж полупрома свыше 16,5 кВт (68k и выше), любой корпус", "Демонтаж полупром-блока", "Пусконаладка полупром-системы"],
+        extra: ["Расходные материалы и трасса: оплачиваются по факту", "Дренажная магистраль с уклоном или помпой", "Рама или кронштейн под наружный блок полупрома", "Воздуховоды и решётки к канальному блоку", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Сервис полупрома: чистка теплообменников и дренажа", "Чистка и профилактика (внутренний + наружный), 1 кондиционер", "Чистка: от 3 кондиционеров на одном адресе, цена за штуку", "Чистка только наружного блока", "Глубокая чистка с парогенератором", "Антибактериальная обработка и дезинфекция", "Дозаправка хладагентом", "Полная заправка после ремонта или утечки", "Поиск утечки: опрессовка азотом, течеискатель", "Диагностика с выездом", "Устранение утечки: перевальцовка или перепайка соединения", "Замена участка трассы с вакуумом и заправкой", "Опрессовка азотом: проверка герметичности трассы", "Вакуумирование системы с проверкой удержания вакуума", "Эвакуация (откачка) хладагента в баллон станцией", "Прочистка дренажа: продувка и промывка, устранение течи из блока", "Внеплановый выезд мастера без работ", "Сезонное обслуживание по договору: за кондиционер в год", "Ремонт: замена вентилятора или электродвигателя", "Ремонт: замена платы управления", "Ремонт: замена компрессора с вакуумом и заправкой", "Ремонт: датчики, пусковые элементы, электрика", "Сервис на фасаде: чистка наружного блока, дозаправка на высоте", "Осмотр креплений наружного блока на высоте с фотоотчётом"],
+        serviceExtra: ["Дозаправка фреоном, за 100 г", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "vrf", label: "VRF и mini-VRF",
+        basket: [],
+        works: ["Монтаж наружного модуля VRF", "Монтаж внутреннего блока VRF", "Пусконаладка: опрессовка азотом, вакуум, паспорт", "«Под ключ за точку», если считаете точками", "Монтаж фанкойла", "Монтаж чиллера или модульной станции"],
+        extra: ["Магистраль: медь, изоляция, монтаж", "Рефнет-разветвитель: установка и пайка", "Обвязка фанкойла: краны, подводки, дренаж", "Трубопровод теплоносителя: сталь, ППР, медь", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Сервис VRF и фанкойлов: чистка, проверка давлений, отчёт", "Эвакуация (откачка) хладагента в баллон станцией"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "vent", label: "Вентиляция",
+        basket: [],
+        works: ["Монтаж приточной установки до 1000 м³/ч", "Монтаж приточной установки свыше 1000 м³/ч", "Приточно-вытяжная установка с рекуператором: монтаж", "Бризер/проветриватель: монтаж с алмазным буром", "Канальный/крышный вентилятор: монтаж", "Зонт или купол вытяжки над плитой: монтаж", "Пусконаладка и балансировка с паспортом"],
+        extra: ["Воздуховоды жёсткие: монтаж", "Воздуховоды гибкие и полужёсткие: монтаж", "Утепление/изоляция воздуховодов", "Точка вентиляции: решётка, диффузор, клапан, шумоглушитель", "Огнезадерживающий клапан: установка", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Чистка воздуховодов и вентканалов", "Замена фильтров приточной установки"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "heat", label: "Отопление",
+        basket: [],
+        works: ["Замена радиатора на готовую подводку", "Установка радиатора с новой подводкой", "Монтаж котла (настенный): навес, подключение, дымоход", "Обвязка котла: коллектор, группа безопасности, расширительный бак", "Тёплый пол: укладка контура", "Конвектор или электроочаг: навес и подключение", "Инфракрасный обогреватель: подвес и подключение", "Тепловая завеса над проёмом", "Водяной тепловентилятор: монтаж и обвязка", "Тепловой насос (сплит): монтаж", "Полотенцесушитель: установка", "Опрессовка и запуск системы отопления"],
+        extra: ["Точка отопления: подводка к прибору", "Коллекторный шкаф тёплого пола: сборка и подключение", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Поиск утечки в отоплении или тёплом полу", "Сервис отопления: промывка системы, чистка грязевика"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "boiler", label: "Водонагреватели",
+        basket: [],
+        works: ["Монтаж бойлера до 50 л", "Монтаж бойлера 80–100 л", "Монтаж бойлера 100–200 л", "Монтаж бойлера свыше 200 л или напольного", "Проточный водонагреватель: монтаж", "Замена бойлера «старый на новый» одним заходом", "Демонтаж старого бойлера"],
+        extra: ["Вывоз старого бойлера на утилизацию", "Точка воды: подводка", "Обвязка с группой безопасности", "Редуктор давления: установка", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Чистка бака от накипи (со сливом и заполнением)", "Замена магниевого анода", "Комплексное ТО: ТЭН, анод, промывка бака", "Замена ТЭНа"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+      { key: "uvlazh", label: "Увлажнители",
+        basket: [],
+        works: ["Монтаж промышленного увлажнителя"],
+        extra: ["Водоподготовка для увлажнителя: фильтр, осмос, умягчитель", "Распределительная линия пара или форсуночная система", "Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+        service: ["Сервис увлажнителя: чистка, замена цилиндра или электродов"],
+        serviceExtra: ["Подъём/спуск блока верёвкой (без альпиниста)", "Подъём оборудования по этажам без лифта", "Выезд за город", "Минимальный выезд: приехали, работы не было", "Уборка и вывоз мусора после работ", "Срочность: выезд в день обращения в пик сезона", "Ночные работы: надбавка", "Работа в выходной или праздник: надбавка"],
+      },
+    ];
+    /* ⟨РАБОТЫ:КОНЕЦ⟩ */
+
+    const R = РАБОТЫ[this.state.dir] || РАБОТЫ[0]
+      || { basket: [], works: [], extra: [], service: [], serviceExtra: [] };
+    const dirs = РАБОТЫ.map((d, i) => ({
+      label: d.label,
+      bg: this.state.dir === i ? "#0066FF" : "#EEF4FB",
+      fg: this.state.dir === i ? "#FFFFFF" : "#3B4A5C",
+      pick: () => this.setState({ dir: i })
+    }));
+    // Сервис по направлению — из того же справочника (колонка «Вид»), а не один
+    // текст про сплит: у бойлера это анод, ТЭН и накипь, у вентиляции — фильтры
+    // и воздуховоды. Пустой список честно говорит, что работ в справочнике нет.
+    const service = R.service || [];
+    const serviceTitle = "Обслуживание и ремонт: " + (R.label || "");
+    const serviceNote = service.length
+      ? (R.key === "byt"
+        ? "Чистка и заправка кондиционера комплектом: от 35 000 ₸. Ремонт: цена зависит от сложности, называют МАСТЕРА после диагностики."
+        : "Состав и цену уточняйте у МАСТЕРОВ: они зависят от состояния оборудования и от того, что покажет диагностика.")
+      : "По этому направлению сервисных работ в справочнике бригад пока нет — состав и цену называем после осмотра.";
+    const isFreon = ["byt", "poluprom", "vrf"].indexOf(R.key) >= 0;
+    const isPritok = R.key === "byt";
+
+    const hasBasket = (R.basket || []).length > 0;
+    const included = hasBasket ? R.basket : R.works;
+    const includedTitle = hasBasket ? "Входит в монтаж под ключ" : "Что делаем по этому направлению";
+    const includedNote = hasBasket ? "" : "Единой корзины стандарта по этому направлению у нас пока нет: состав работ и цену называют МАСТЕРА после осмотра объекта.";
+
+    const labels = ["Монтаж под ключ", "Сервис и обслуживание", "Гарантия и Сервис-карта 369"];
+    const tabs = labels.map((label, i) => ({
+      label,
+      line: this.state.tab === i ? "#0066FF" : "transparent",
+      fg: this.state.tab === i ? "#1A1A1A" : "#64748B",
+      pick: () => this.setState({ tab: i })
+    }));
+
+    return {
+      tabs,
+      fName: f.name,
+      fPhone: f.phone,
+      fAddr: f.addr,
+      onName: setField("name"),
+      onPhone: setField("phone"),
+      onAddr: setField("addr"),
+      formHref,
+      onSend,
+      sendBg: this.state.sending ? "rgba(255,255,255,0.78)" : "#0066FF",
+      sendLabel: this.state.sending ? "Отправляем…"
+        : this.state.sent ? "Заявка принята — открыть WhatsApp"
+        : "Отправить заявку",
+      sendNote: this.state.sent
+        ? "Заявка у нас: перезвоним в рабочее время. Если WhatsApp не открылся — напишите сами, текст уже готов."
+        : "Нажимая кнопку, вы соглашаетесь на обработку данных для расчёта и связи по заявке.",
+      showDirs: this.state.tab === 0 || this.state.tab === 1,
+      isMount: this.state.tab === 0,
+      isService: this.state.tab === 1,
+      isWarranty: this.state.tab === 2,
+
+      dirs,
+      included,
+      includedTitle,
+      includedNote,
+      extra: R.extra,
+      service,
+      serviceExtra: R.serviceExtra || [],
+      serviceTitle,
+      serviceNote,
+      isFreon,
+      isPritok,
+      steps: [
+        { n: "1", when: "день обращения", title: "Заявка и подбор", text: "Уточняем площадь, назначение помещения и сроки. Подбираем модель по мощности, а не по тому, что осталось в наличии." },
+        { n: "2", when: "после заявки", title: "Осмотр места", text: "МАСТЕРА смотрят место установки, трассу или подводки и доступ для техники. После осмотра называют окончательную стоимость работ." },
+        { n: "3", when: "после оплаты", title: "Доставка", text: "По Алматы и в любой город Казахстана. Оборудование, комплект и работы — отдельными строками в счёте." },
+        { n: "4", when: "от обращения 1–3 дня", title: "Монтаж и пусконаладка", text: "От обращения до монтажа 1–3 дня. Установка и пусконаладка с проверкой режимов; у фреоновых систем — вакуумирование. Показываем, как работает управление и что делать дальше." },
+        { n: "5", when: "в день монтажа", title: "Документы на руки", text: "Выдаём «Сервис-карту 369»: номер продажи, дата монтажа и бригада. Гарантия на оборудование — производителя, срок в паспорте изделия; гарантия на монтаж — бригады, её срок в карте." }
+      ],
+
+      symptoms: [
+        { q: "Слабо охлаждает, работает без остановки", a: "Чаще всего забиты фильтры или не хватает хладагента. Начинаем с чистки и проверки давления." },
+        { q: "Течёт вода из внутреннего блока", a: "Засор или неверный уклон дренажа. Дальше эксплуатировать нельзя — вода идёт по стене." },
+        { q: "Появился запах при включении", a: "Загрязнение теплообменника и поддона. Нужна полная чистка, а не бытовой аэрозоль." },
+        { q: "Приток воздуха стал слабым", a: "У приточных моделей отдельно проверяем канал наружного воздуха и фильтры притока — это не то же самое, что фильтр внутреннего блока." }
+      ],
+
+      warrantySteps: [
+        { n: "1", title: "Покупка", text: "Выписываем карту на проданное оборудование: номер, модель, дата. Запись уходит в реестр." },
+        { n: "2", title: "Активация", text: "Клиент сканирует QR и отправляет сообщение в WhatsApp. Серийный номер вписывает сам — с фото шильдика." },
+        { n: "3", title: "Обращение", text: "Достаточно назвать номер карты. Не нужно искать чек и коробку — продажа находится в реестре." },
+        { n: "4", title: "Решение", text: "По оборудованию обращение идёт в авторизованный сервис производителя. По качеству монтажа — тому же мастеру или бригаде АРТЕЛЬ, которые выполняли работу. Если случай не гарантийный, стоимость согласуем до дополнительных работ." }
+      ]
+    };
+  }
+}
+</script>

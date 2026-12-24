@@ -1,0 +1,308 @@
+﻿<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
+
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
+  h1, h2, h3 { font-family: "Inter", "Segoe UI", sans-serif; }
+  a { color: #0066FF; text-decoration: none; }
+  a:hover { color: #0052D6; }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=2defb6c8"></script>
+</helmet>
+
+<div style="min-height:100vh; background:#F1F5F9;">
+
+  <div class="th-t1"><div class="th-w"><b>Доставка по Казахстану</b><span><a href="tel:+77000369369">+77 000 369 369</a> · пн–пт 10:00–19:00 · <a href="https://wa.me/77000369369?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C.">Заказать звонок</a></span></div></div>
+<header class="th-hd"><div class="th-w"><button type="button" class="th-bg" data-th-burger aria-label="Меню">☰<span>Меню</span></button><a class="th-lg" href="/"><img src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/assets/logo-369-horizontal-compact.png" alt="ТЕХНОХОЛОД 369" /></a><button type="button" class="th-sr" data-th-search aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>Поиск по каталогу</span></button><nav class="th-ic"><a href="/izbrannoe"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg><span>Избранное</span><i class="th-bd" data-th-fav-count style="display:none"></i></a><a href="/sravnenie"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 20V10M12 20V4M18 20v-7" /></svg><span>Сравнение</span><i class="th-bd" data-th-cmp-count style="display:none"></i></a><a href="/korzina"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg><span>Корзина</span><i class="th-bd" data-th-cart-count></i></a></nav></div></header>
+<nav class="th-mn"><div class="th-w"><a class="th-home" href="/" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg><span>Главная</span></a><a class="th-cat" href="/katalog" data-th-cat aria-expanded="false" aria-controls="th-panel"><span class="th-ci">☰</span><span class="th-ct">Каталог товаров</span></a><div class="th-dd"><a href="/kondicionery-almaty">Кондиционирование</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Кондиционирование" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a><a href="/katalog?g=mini-vrf">VRF и мини-VRF</a><a href="/vrf-sistemy-almaty">VRF-системы для объекта</a><a href="/proekt">Проектные решения</a></div></div><div class="th-dd"><a href="/otoplenie">Отопление</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Отопление" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div></div><div class="th-dd"><a href="/ventilyaciya">Вентиляция</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Вентиляция" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a><a href="/proekt">Проектные решения</a></div></div><div class="th-dd"><a href="/vodonagrevateli">Водонагреватели</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Водонагреватели" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div></div><a href="/katalog?g=avtonomnoe-pitanie">Автономное питание</a><a href="/brendy">Бренды</a><a href="/baza-znaniy">База знаний</a><a href="/kontakty">Контакты</a></div><div class="th-pn" id="th-panel"><div class="th-w th-pg"><div class="th-pc"><b>Кондиционирование</b><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div><div class="th-pc"><b>Отопление</b><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div><div class="th-pc"><b>Вентиляция</b><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div><div class="th-pc"><b>Водонагреватели и водоочистка</b><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div><div class="th-pc"><b>Автономное питание</b><a href="/katalog?g=avtonomnoe-pitanie">Зарядные станции и солнечные панели</a></div><div class="th-pc"><b>VRF, фанкойлы, чиллеры</b><a href="/katalog?g=mini-vrf">VRF и мини-VRF</a><a href="/katalog?g=fankoyly">Фанкойлы</a><a href="/katalog?g=chillery">Чиллеры</a><a href="/katalog?g=precizionnye">Прецизионные кондиционеры</a><a href="/proekt">Расчёт под объект</a></div></div><div class="th-w th-pf"><a href="/katalog">Весь каталог →</a></div></div></nav>
+
+  <div style="max-width:1248px; box-sizing:border-box; margin:0 auto; padding:18px 24px 72px 24px;">
+    <div style="font-size:13px; color:#64748B;"><a href="/">Главная</a> → <span style="color:#1A1A1A;">B2B и госзакупки</span></div>
+
+    <div style="background:#0033A0; color:#fff; border-radius:16px; padding:38px; margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:30px; align-items:center;">
+      <div>
+        <div style="font-size:13px; font-weight:700; letter-spacing:0.12em; color:#E9F4FF;">ЮРИДИЧЕСКИМ ЛИЦАМ, ЗАКУПКАМ И МОНТАЖНИКАМ</div>
+        <h1 style="margin:14px 0 0 0; font:800 clamp(26px,5vw,36px)/1.15 Inter,sans-serif; letter-spacing:-0.02em;">Поставка климатического оборудования с НДС и закрывающими документами</h1>
+        <div style="font-size:17px; line-height:1.55; color:rgba(255,255,255,0.88); margin-top:14px;">Счёт на оплату, договор, накладные, поставка на объект по Казахстану. Монтаж силами АРТЕЛИ, гарантия на работы — по договору.</div>
+        <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+          <a href="https://wa.me/77000369369?text=%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D1%80%D0%B0%D0%B9%D1%81%20%D0%B4%D0%BB%D1%8F%20%D1%8E%D1%80%D0%BB%D0%B8%D1%86%D0%B0" style="background:#0066FF; color:#fff; border-radius:8px; padding:14px 22px; font-size:16px; font-weight:700;">Запросить прайс</a>
+          <a href="https://wa.me/77000369369?text=%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D1%87%D1%91%D1%82%20%D0%BD%D0%B0%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%83" style="border:2px solid rgba(255,255,255,0.55); color:#fff; border-radius:8px; padding:12px 22px; font-size:16px; font-weight:700;">Получить счёт на оплату</a>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:22px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#E9F4FF;">КОРОТКО О НАС</div>
+        <div style="display:flex; flex-direction:column; gap:11px; margin-top:14px; font-size:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:rgba(255,255,255,0.78);">Налогообложение</span><b>работаем с НДС</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:rgba(255,255,255,0.78);">Документы</span><b>счёт, договор, счёт-фактура</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:rgba(255,255,255,0.78);">Обмен документами</span><b>ЭДО</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:rgba(255,255,255,0.78);">Каталог</span><b>{{ catalogLine }}</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px;"><span style="color:rgba(255,255,255,0.78);">Монтаж</span><b>силами АРТЕЛИ, гарантия по договору</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:16px; margin-top:20px;">
+      <sc-for list="{{ offers }}" as="o" hint-placeholder-count="4">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:22px;">
+          <div style="font-family:Inter,sans-serif; font-size:18px; font-weight:700; color:#0033A0;">{{ o.title }}</div>
+          <div style="font-size:14px; color:#64748B; line-height:1.6; margin-top:8px;">{{ o.text }}</div>
+          <sc-if value="{{ o.hasLink }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ o.href }}" style="font-size:13px; font-weight:700; color:#0066FF; display:inline-block; margin-top:10px;">{{ o.link }}</a>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px; margin-top:20px;">
+<div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#64748B;">ЧТО ПОСТАВЛЯЕМ БИЗНЕСУ</div>
+<h2 style="margin:6px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Оборудование для офиса, магазина, склада и объекта</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:14px; margin-top:16px;">
+<div style="background:#F5FAFF; border:1px solid #B9DBF7; border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#0033A0;">Кондиционеры для офиса и магазина</div>
+<div style="font-size:14px; color:#1A1A1A; line-height:1.55;">Настенные, кассетные, канальные. Считаем мощность под помещение и назначение.</div>
+<a href="/kondicionery-dlya-ofisa" style="font-size:13px; font-weight:700; color:#0066FF; margin-top:auto;">Смотреть кондиционеры для офиса →</a>
+</div>
+<div style="background:#F5FAFF; border:1px solid #B9DBF7; border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#0033A0;">Полупромышленные кондиционеры</div>
+<div style="font-size:14px; color:#1A1A1A; line-height:1.55;">Канальные, кассетные и напольно-потолочные для больших помещений.</div>
+<a href="/poluprom" style="font-size:13px; font-weight:700; color:#0066FF; margin-top:auto;">Смотреть полупромышленные →</a>
+</div>
+<div style="background:#F5FAFF; border:1px solid #B9DBF7; border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#0033A0;">Проектные решения</div>
+<div style="font-size:14px; color:#1A1A1A; line-height:1.55;">VRF, чиллеры, фанкойлы, приточно-вытяжные установки. Состав и цену считаем по схеме объекта.</div>
+<a href="/proekt" style="font-size:13px; font-weight:700; color:#0066FF; margin-top:auto;">Проектные системы →</a>
+</div>
+<div style="background:#F5FAFF; border:1px solid #B9DBF7; border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#0033A0;">Вентиляция</div>
+<div style="font-size:14px; color:#1A1A1A; line-height:1.55;">Приточные и приточно-вытяжные установки, вытяжные вентиляторы, рекуператоры.</div>
+<a href="/ventilyaciya" style="font-size:13px; font-weight:700; color:#0066FF; margin-top:auto;">Смотреть вентиляцию →</a>
+</div>
+<div style="background:#F5FAFF; border:1px solid #B9DBF7; border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<div style="font-family:Inter,sans-serif; font-size:17px; font-weight:700; color:#0033A0;">Тепловые завесы и пушки</div>
+<div style="font-size:14px; color:#1A1A1A; line-height:1.55;">Завесы для входной группы магазина, склада, офиса. Пушки для склада, гаража, стройки.</div>
+<div style="display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:auto;"><a href="/teplovye-zavesy-almaty" style="font-size:13px; font-weight:700; color:#0066FF;">Тепловые завесы →</a><a href="/teplovye-pushki-almaty" style="font-size:13px; font-weight:700; color:#0066FF;">Тепловые пушки →</a></div>
+</div>
+</div>
+<div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">Цены для юрлиц считаем по вашему списку: объём, сроки, условия поставки. Пришлите спецификацию или задачу — ответим ценой и сроком.</div>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:20px;">
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#64748B;">ДЛЯ ДОГОВОРА И ПЛАТЁЖКИ</div>
+            <h2 style="margin:6px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Реквизиты</h2>
+          </div>
+          <div onClick="{{ copy }}" style="border:1px solid #DCE5F0; border-radius:8px; padding:10px 16px; font-size:14px; font-weight:600; color:{{ copyFg }}; cursor:pointer;">{{ copyLabel }}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+          <sc-for list="{{ req }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:16px; border-bottom:1px solid #E9EFF7; padding-bottom:9px; font-size:14px;">
+              <span style="color:#64748B;">{{ r.k }}</span><b style="text-align:right; font-variant-numeric:tabular-nums;">{{ r.v }}</b>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">Счёт выставляем в день обращения при наличии позиции и подтверждённой спецификации. Оплата — на расчётный счёт, Kaspi или в рассрочку для физлиц.</div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#64748B;">ЗАПРОС ПРАЙСА И СПЕЦИФИКАЦИИ</div>
+        <h2 style="margin:6px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Пришлём цены под ваш объект</h2>
+        <div style="font-size:15px; color:#64748B; line-height:1.6; margin-top:10px;">Цены для юрлиц зависят от объёма, сроков и условий поставки — поэтому не публикуем общий прайс, а считаем по вашему списку.</div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+          <input type="text" placeholder="Организация" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A;" />
+          <input type="tel" placeholder="Телефон или WhatsApp" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A;" />
+          <textarea placeholder="Что нужно: модели или задача, количество, город, срок поставки" style="border:1px solid #DCE5F0; border-radius:8px; padding:13px 14px; font-family:inherit; font-size:15px; outline:none; color:#1A1A1A; min-height:96px; resize:vertical;"></textarea>
+          <a href="https://wa.me/77000369369" style="background:#0066FF; color:#fff; border-radius:8px; padding:14px; text-align:center; font-size:16px; font-weight:700;">Отправить запрос</a>
+          <div style="font-size:12px; color:#64748B; line-height:1.5;">Отвечаем в рабочее время. Если позиции нет в наличии — сразу назовём срок поставки, а не «уточняем».</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#64748B;">ФИЗЛИЦАМ — УДАЛЁННАЯ ОПЛАТА</div>
+        <h2 style="margin:6px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Оплата переводом, без визита в магазин</h2>
+        <div style="font-size:15px; color:#64748B; line-height:1.6; margin-top:10px;">Частным покупателям принимаем удалённую оплату через приложения банков:</div>
+        <div style="display:flex; flex-direction:column; gap:9px; margin-top:14px; font-size:14px; color:#1A1A1A;">
+          <div>· Kaspi.kz</div>
+          <div>· Halyk (Homebank)</div>
+          <div>· ForteBank</div>
+          <div>· Банк ЦентрКредит (БЦК)</div>
+        </div>
+        <div style="font-size:13px; color:#64748B; margin-top:14px; line-height:1.6;">Реквизиты для перевода пришлёт менеджер в WhatsApp после подтверждения заказа. Для физлиц доступна и рассрочка.</div>
+        <a href="https://wa.me/77000369369" style="display:block; background:#0066FF; color:#fff; border-radius:8px; padding:13px; text-align:center; font-size:15px; font-weight:700; margin-top:16px;">Написать в WhatsApp</a>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px; margin-top:20px;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#64748B;">ГОСЗАКУПКИ И ТЕНДЕРЫ</div>
+          <h2 style="margin:6px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Участвуем в закупках: goszakup.gov.kz и omarket.kz</h2>
+        </div>
+        <div style="font-size:14px; color:#64748B;">Кондиционирование · вентиляция · отопление · водонагрев · сервис</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:12px; margin-top:16px;">
+        <sc-for list="{{ platforms }}" as="p" hint-placeholder-count="2">
+          <a href="{{ p.href }}" target="_blank" rel="noreferrer" style="border:1px solid #B9DBF7; background:#F5FAFF; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:4px; color:#1A1A1A;">
+            <div style="font-family:Inter,sans-serif; font-size:16px; font-weight:700; color:#0033A0;">{{ p.name }}</div>
+            <div style="font-size:12px; color:#64748B; font-family:ui-monospace,monospace;">{{ p.host }}</div>
+            <div style="font-size:13px; color:#1A1A1A; line-height:1.5; margin-top:4px;">{{ p.text }}</div>
+          </a>
+        </sc-for>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:16px; margin-top:18px;">
+        <sc-for list="{{ tender }}" as="t" hint-placeholder-count="4">
+          <div style="background:#F1F5F9; border-radius:12px; padding:18px 20px;">
+            <div style="width:30px; height:30px; border-radius:50%; background:#E9F4FF; color:#0033A0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;">{{ t.n }}</div>
+            <div style="font-family:Inter,sans-serif; font-size:16px; font-weight:600; margin-top:10px;">{{ t.title }}</div>
+            <div style="font-size:14px; color:#64748B; line-height:1.55; margin-top:6px;">{{ t.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#E9F4FF; border-radius:12px; padding:16px 20px; margin-top:16px; font-size:14px; color:#0033A0; line-height:1.6;">Что ускоряет ответ: спецификация с моделями или ТТХ, количество, город поставки, требуемый срок и нужен ли монтаж. По лоту отвечаем ценой и сроком, а не запросом «уточните».</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:20px;">
+      <div style="background:#1A1A1A; color:#fff; border-radius:16px; padding:26px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#E9F4FF;">МОНТАЖНЫМ БРИГАДАМ И УСТАНОВЩИКАМ</div>
+        <h2 style="margin:8px 0 0 0; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Оборудование для ваших объектов</h2>
+        <div style="font-size:15px; color:rgba(255,255,255,0.88); line-height:1.6; margin-top:10px;">Работаем с бригадами напрямую: подбор по ТТХ, наличие и сроки без посредников, отгрузка на объект. Условия по объёму — по запросу, в переписке с менеджером.</div>
+        <div style="display:flex; flex-direction:column; gap:9px; margin-top:16px; font-size:14px; color:rgba(255,255,255,0.88);">
+          <div>· Подбираем аналог, если позиции нет в наличии</div>
+          <div>· Отгружаем комплект: оборудование, трасса, крепёж</div>
+          <div>· Сохраняем гарантию производителя при монтаже вашей бригадой</div>
+        </div>
+        <a href="https://wa.me/77000369369" style="display:block; background:#0066FF; color:#fff; border-radius:8px; padding:13px; text-align:center; font-size:15px; font-weight:700; margin-top:18px;">Написать менеджеру</a>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px;">
+        <div style="font-family:Inter,sans-serif; font-size:20px; font-weight:700; color:#0033A0;">Частые вопросы юрлиц</div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <sc-for list="{{ faq }}" as="f" hint-placeholder-count="4">
+            <div onClick="{{ f.toggle }}" style="border:1px solid #DCE5F0; border-radius:10px; padding:14px 16px; cursor:pointer;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:12px; align-items:flex-start;">
+                <div style="font-size:15px; font-weight:600; line-height:1.4;">{{ f.q }}</div>
+                <div style="font-size:18px; color:#0066FF; font-weight:700; line-height:1;">{{ f.sign }}</div>
+              </div>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:14px; color:#64748B; line-height:1.6; margin-top:8px;">{{ f.a }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { open: 0, copied: false, idx: null };
+
+  componentDidMount() {
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => this.setState({ idx: d })).catch(() => {});
+  }
+
+  renderVals() {
+    // счётчик каталога читаем из данных, а не вписываем руками
+    const gs = ((this.state.idx || {}).groups) || [];
+    const total = gs.reduce((n, g) => n + g.count, 0);
+    const plural = (n, one, few, many) => {
+      const a = n % 10, b = n % 100;
+      if (a === 1 && b !== 11) return n + " " + one;
+      if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return n + " " + few;
+      return n + " " + many;
+    };
+    const catalogLine = total
+      ? plural(total, "позиция", "позиции", "позиций") + " в " + plural(gs.length, "группе", "группах", "группах")
+      : "загружаем";
+
+    const req = [
+      { k: "Наименование", v: "ИП «ТехноХолод»" },
+      { k: "ИИН/БИН", v: "770313000379" },
+      { k: "Свидетельство НДС", v: "серия 60001 № 1262026" },
+      { k: "Банк", v: "АО «Банк ЦентрКредит»" },
+      { k: "БИК", v: "KCJBKZKX" },
+      { k: "ИИК", v: "KZ578562204145486984" },
+      { k: "Телефон", v: "+77 000 369 369" },
+      { k: "E-mail", v: "tehnoholod369@gmail.com" },
+      { k: "Юридический адрес", v: "г. Алматы, мкр Алтай-1, д. 29/1, оф. 43" },
+      { k: "Фактический адрес", v: "г. Алматы, ул. Какимжана Казыбаева, 286Б" }
+    ];
+
+    const faqItems = [
+      { q: "Выставите счёт на оплату юрлицу?", a: "Да. Нужны наименование, ИИН/БИН и спецификация с количеством. Счёт выставляем в день обращения, цены — с НДС." },
+      { q: "Работаете по договору поставки и через ЭДО?", a: "Да, договор с приложением спецификации, обмен документами через ЭДО. Закрывающие документы — накладная и счёт-фактура." },
+      { q: "Даёте отсрочку платежа?", a: "Условия оплаты обсуждаются по объёму и срокам — конкретные варианты назовём в переписке по вашей спецификации." },
+      { q: "Что с гарантией, если монтаж делают наши МАСТЕРА?", a: "Гарантия производителя на оборудование сохраняется. Гарантия на монтажные работы — по договору поставки с монтажом; если монтаж делали не наши бригады, за работы отвечает тот, кто их выполнял." },
+      { q: "Поставляете в другие города Казахстана?", a: "Да, доставка по всей стране. Срок зависит от города и объёма поставки — называем его сразу в ответе на запрос." }
+    ];
+
+    return {
+      catalogLine,
+      copyLabel: this.state.copied === true ? "Реквизиты скопированы" : this.state.copied === "fail" ? "Выделите и скопируйте вручную" : "Скопировать реквизиты",
+      copyFg: this.state.copied === true ? "#178841" : this.state.copied === "fail" ? "#B25200" : "#0033A0",
+      copy: () => {
+        const text = req.map(r => r.k + ": " + r.v).join("\n");
+        const done = ok => {
+          this.setState({ copied: ok ? true : "fail" });
+          setTimeout(() => this.setState({ copied: false }), 3000);
+        };
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            done(ok);
+          } catch (e) { done(false); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => done(true)).catch(fallback);
+        } else fallback();
+      },
+      req,
+      platforms: [
+        { name: "Госзакупки РК", host: "goszakup.gov.kz", href: "https://goszakup.gov.kz",
+          text: "Школы, больницы, акиматы и госучреждения: кондиционирование кабинетов, вентиляция, отопление, водонагрев." },
+        { name: "Маркетплейс поставщиков", host: "omarket.kz", href: "https://omarket.kz",
+          text: "Планируемые закупки и запросы ценовых предложений. Отвечаем ценой и сроком по лоту, а не запросом «уточните»." }
+      ],
+      offers: [
+        { title: "Счёт и закрывающие документы", text: "Счёт на оплату, договор поставки, накладная, счёт-фактура (ЭСФ). Обмен через ЭДО — подписываем электронно, без курьеров и ожидания оригиналов. Мы работаем с НДС и оформляем полный комплект закрывающих документов." },
+        { title: "Поставка на объект", text: "Доставка по Алматы и в любой город Казахстана. Отгрузка партиями под график работ, а не «всё сразу на склад»." },
+        { title: "Монтаж силами АРТЕЛИ", text: "Установка, пусконаладка, сдача объекта. Гарантия на работы фиксируется в договоре; на оборудование — гарантия производителя, её срок в паспорте изделия. Для организаций монтаж оформляем с НДС и актом выполненных работ; стоимость называем в КП до начала работ.", hasLink: true, href: "/brigady", link: "Кто приедет: бригады и оценки →" },  // ссылка снималась 27.08 (404); возвращена 28.08.2026 — /brigady заведена.
+        { title: "Подбор по ТТХ, а не по картинке", text: "Считаем мощность под помещение и назначение, предлагаем аналог, если позиции нет в наличии. Инвертор и ON/OFF не смешиваем." }
+      ],
+      tender: [
+        { n: "1", title: "Присылаете лот", text: "Номер закупки или спецификация: модели либо требуемые ТТХ, количество, город." },
+        { n: "2", title: "Считаем и проверяем наличие", text: "Сверяем позиции со складом, подбираем аналоги там, где точной модели нет." },
+        { n: "3", title: "Даём цену и срок", text: "Цена оборудования с НДС, срок поставки, при необходимости — стоимость монтажа отдельной строкой, тоже с НДС и актом." },
+        { n: "4", title: "Поставляем и закрываем", text: "Отгрузка по договору, документы, монтаж и сдача при необходимости." }
+      ],
+      faq: faqItems.map((f, i) => ({
+        q: f.q,
+        a: f.a,
+        open: this.state.open === i,
+        sign: this.state.open === i ? "−" : "+",
+        toggle: () => this.setState({ open: this.state.open === i ? -1 : i })
+      }))
+    };
+  }
+}
+</script>

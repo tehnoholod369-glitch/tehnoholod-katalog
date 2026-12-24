@@ -1,0 +1,216 @@
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
+
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Заготовка шаблонизатора: до гидратации внутри стоят «{{ }}», после
+     отрисовки элемент из DOM исчезает. Прячем, чтобы робот, снявший кадр
+     раньше скриптов, не принял разметку шаблона за текст страницы. */
+  sc-for { display: none; }
+
+  body { margin: 0; background: #F3F7FB; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #18212F; }
+  h1, h2, h3 { font-family: "Montserrat", "Inter", sans-serif; }
+  a { color: #0A4EA7; text-decoration: none; }
+  a:hover { color: #0872D3; }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=2bce89da"></script>
+</helmet>
+
+<div style="min-height:100vh; background:#F3F7FB;">
+
+  <div style="background:#071C3B; color:#fff; padding:9px 0; font-size:13px;">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px;">
+      <span style="opacity:0.85;">Алматы · доставка по Казахстану</span>
+      <span style="margin-left:auto; opacity:0.85;">Продажа · монтаж · сервис</span>
+      <a href="tel:+77000369369" style="color:#fff; font-weight:700;">+77 000 369 369</a>
+    </div>
+  </div>
+
+  <div style="background:#fff; border-bottom:1px solid #DCE5F0;">
+    <div style="max-width:1240px; margin:0 auto; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px;">
+      <a href="/"><img src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/assets/logo-horizontal.png" alt="ИП «ТехноХолод»" style="height:40px; width:auto; display:block;" /></a>
+      <a href="/katalog" style="display:flex; align-items:center; gap:8px; background:#0872D3; color:#fff; border-radius:8px; padding:10px 15px; font-size:15px; font-weight:600;">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="display:block; flex:none;"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" /></svg>Каталог
+      </a>
+      <div style="flex:1;"></div>
+      <a href="https://wa.me/77000369369" style="background:#E6F2FD; color:#0A4EA7; border-radius:8px; padding:10px 16px; font-size:15px; font-weight:700;">WhatsApp</a>
+    </div>
+  </div>
+
+  <div style="max-width:1240px; margin:0 auto; padding:18px 24px 72px 24px;">
+    <div style="font-size:13px; color:#8593A6;"><a href="/">Главная</a> → <span style="color:#18212F;">База знаний</span></div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px; margin-top:12px; align-items:end;">
+      <div>
+        <h1 style="margin:0; font-size:clamp(21px,5.6vw,34px); font-weight:800; letter-spacing:-0.025em;">База знаний</h1>
+        <div style="font-size:16px; color:#5A6675; margin-top:10px; line-height:1.6;">Разбираемся в климатической технике до покупки: как выбрать мощность, чем приток отличается от проветривания, что делать с фильтрами. Коротко и без продающих обещаний.</div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:16px;">
+          <span style="font-size:13px; font-weight:700; color:#8593A6; letter-spacing:0.04em;">ПОДОБРАТЬ ТЕХНИКУ:</span>
+          <a href="/podbor-kondicionera" style="border:1px solid #B9DBF7; background:#E6F2FD; color:#0A4EA7; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600;">Кондиционер</a>
+          <a href="/podbor-ventilyacii" style="border:1px solid #B9DBF7; background:#E6F2FD; color:#0A4EA7; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600;">Вентиляция</a>
+          <a href="/podbor-teplovoj-zavesy" style="border:1px solid #B9DBF7; background:#E6F2FD; color:#0A4EA7; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600;">Тепловая завеса</a>
+          <a href="/teplovye-pushki-almaty#podbor" style="border:1px solid #B9DBF7; background:#E6F2FD; color:#0A4EA7; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600;">Тепловая пушка</a>
+          <a href="/podbor-kamina" style="border:1px solid #B9DBF7; background:#E6F2FD; color:#0A4EA7; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600;">Камин</a>
+          <a href="/podbor" style="color:#0872D3; font-size:14px; font-weight:700; padding:8px 4px;">Все подборщики →</a>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <sc-for list="{{ rubrics }}" as="r" hint-placeholder-count="4">
+          <div onClick="{{ r.pick }}" style="border:1px solid {{ r.border }}; background:{{ r.bg }}; color:{{ r.fg }}; border-radius:999px; padding:9px 15px; font-size:14px; font-weight:600; cursor:pointer;">{{ r.label }}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:22px;">
+      <sc-for list="{{ articles }}" as="a" hint-placeholder-count="6">
+        <a href="{{ a.href }}" style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:24px; display:flex; flex-direction:column; color:inherit;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:{{ a.tagFg }}; background:{{ a.tagBg }}; border-radius:5px; padding:4px 9px;">{{ a.rubric }}</div>
+            <div style="font-size:12px; color:#8593A6;">{{ a.read }}</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif; font-size:18px; font-weight:700; line-height:1.3; margin-top:12px;">{{ a.title }}</div>
+          <div style="font-size:14px; color:#5A6675; line-height:1.6; margin-top:8px;">{{ a.sub }}</div>
+          <div style="border-top:1px solid #E9EFF7; margin-top:14px; padding-top:12px;">
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; color:#8593A6;">КУДА ДАЛЬШЕ</div>
+            <div style="font-size:13px; color:#0A4EA7; font-weight:600; margin-top:6px; line-height:1.5;">{{ a.next }}</div>
+          </div>
+          <div style="font-size:14px; font-weight:700; color:{{ a.ctaFg }}; margin-top:14px;">{{ a.cta }}</div>
+        </a>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ editMode }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#071C3B; color:#fff; border-radius:16px; padding:28px; margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:26px; align-items:center;">
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#7FC4F2;">ЗАЧЕМ ЭТОТ РАЗДЕЛ</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size:24px; font-weight:800; margin-top:8px; letter-spacing:-0.015em; line-height:1.2;">Каждая статья ведёт в каталог, а каждая карточка — в статью</div>
+        <div style="font-size:15px; color:#CBDCEC; line-height:1.6; margin-top:10px;">Сейчас статьи и каталог живут отдельно: прочитав про расчёт мощности, человек не может сразу перейти к подходящим моделям. Мы связываем их — из статьи в отфильтрованную выдачу, из карточки в две-три статьи по теме.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:20px;">
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:#9FB0C4;">Статей сейчас</span><b style="font-variant-numeric:tabular-nums;">7</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:9px;"><span style="color:#9FB0C4;">Рубрик</span><b>3: выбор, эксплуатация, монтаж</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px;"><span style="color:#9FB0C4;">Что даёт</span><b>трафик по вопросам, а не по бренду</b></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="background:#E6F2FD; border:1px solid #B9DBF7; border-radius:16px; padding:26px; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:24px; align-items:center;">
+      <div>
+        <div style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:#071C3B; letter-spacing:-0.015em;">Не нашли ответ?</div>
+        <div style="font-size:15px; color:#2C3846; line-height:1.6; margin-top:8px;">Напишите вопрос в WhatsApp — ответим и, если вопрос частый, добавим статью в базу знаний.</div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://wa.me/77000369369" style="background:#0872D3; color:#fff; border-radius:8px; padding:14px 22px; font-size:16px; font-weight:700;">Задать вопрос</a>
+        <a href="/podbor" style="border:2px solid #0872D3; color:#0A4EA7; border-radius:8px; padding:12px 22px; font-size:16px; font-weight:700;">Подобрать модель</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { rubric: "Все" };
+
+  renderVals() {
+    // Список статей ведёт СТАТЬИ_РЕЕСТР.csv, пишет его сюда gen_stati.py —
+    // руками не править, разъедется с реестром при первой же новой статье.
+    // В хаб попадают только заведённые в Tilda страницы: битую ссылку не ставим,
+    // это то же правило, что у ГЕО-подборок в подвале. 02.09.2026.
+    /* СТАТЬИ-ХАБА-НАЧАЛО */
+    const all = [
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Кондиционер или обогреватель: что выгоднее зимой в Алматы", "sub": "Сравниваем кондиционер и обогреватель по цене, расходу электричества и комфорту. Расчёт для Алматы — что выгоднее этой зимой.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kondicioner-ili-obogrevatel", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Когда дешевле купить кондиционер: сезонность цен в Казахстане", "sub": "В какое время года кондиционеры дешевле всего и когда выгоднее покупать. Разбор сезонности цен в Казахстане + советы, как сэкономить.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kogda-deshevle-kupit-kondicioner", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Свежий воздух зимой без открытых окон: как решить проблему духоты и", "sub": "Зимой окна закрыты — в квартире духота и высокий CO₂. Разбираем, как подавать свежий воздух с улицы, не открывая окно и не впуская мороз.", "next": "После статьи — вентиляция · приточные установки в каталоге", "href": "https://tehnoholod369.kz/svezhii-vozduh-zimoi", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Сухой воздух зимой: увлажнитель или приточный кондиционер", "sub": "Зимой в квартире сухой воздух — пересыхает кожа, тяжело дышать. Сравниваем увлажнитель и приточный кондиционер: что реально решает проблему.", "next": "После статьи — вентиляция · приточные установки в каталоге", "href": "https://tehnoholod369.kz/suhoi-vozduh-zimoi", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Как выбрать радиатор отопления для квартиры: типы и советы", "sub": "Разбираем биметаллические, алюминиевые и стальные радиаторы: плюсы, минусы, для каких квартир и домов подходят. Как выбрать без ошибок.", "next": "После статьи — радиаторы отопления в каталоге", "href": "https://tehnoholod369.kz/kak-vybrat-radiator", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Сколько секций радиатора нужно на комнату: расчёт с примерами", "sub": "Формула расчёта секций радиатора на комнату для квартиры и частного дома. Готовые таблицы для 15, 18, 20, 25 м². Учитываем окна, угол, этаж.", "next": "После статьи — радиаторы отопления · секционные в каталоге", "href": "https://tehnoholod369.kz/skolko-sekcii-radiatora", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Конвектор или обогреватель: что выбрать для квартиры и дома", "sub": "Электрический конвектор, тепловентилятор, масляный радиатор или ИК-панель — что реально греет и экономит электричество. Сравнение и советы.", "next": "После статьи — конвекторы и обогреватели · конвекторы электрические в каталоге", "href": "https://tehnoholod369.kz/konvektor-obogrevatel", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Тепловой насос воздух-вода: экономика отопления в Алматы", "sub": "Сколько реально экономит тепловой насос воздух-вода по сравнению с газом и электричеством. Окупаемость, минусы, для каких домов подходит.", "next": "После статьи — тепловые насосы в каталоге", "href": "https://tehnoholod369.kz/teplovoy-nasos", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Инфракрасный обогреватель: плюсы, минусы и где реально работает", "sub": "Как работает ИК-обогреватель, где он выигрывает у конвектора, а где проигрывает. Плюсы, минусы, для каких помещений подходит.", "next": "После статьи — инфракрасные обогреватели · электрические в каталоге", "href": "https://tehnoholod369.kz/ik-obogrevatel", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Рекуператор — что это и зачем он зимой в Алматы", "sub": "Как работает рекуператор, сколько тепла возвращает, окупаемость в квартире и частном доме. Отличие от бризера и приточки.", "next": "После статьи — вентиляция · приточно-вытяжные установки в каталоге", "href": "https://tehnoholod369.kz/rekuperator", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Вытяжка в ванной и кухне: как выбрать и не ошибиться", "sub": "Как рассчитать мощность вытяжки для ванной и кухни, чем отличаются осевые и центробежные, чек-клапан. Модели и монтаж в Алматы.", "next": "После статьи — вентиляция · вытяжные бытовые в каталоге", "href": "https://tehnoholod369.kz/vytyazhka", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Накопительный или проточный водонагреватель: что выбрать", "sub": "Сравнение накопительного и проточного бойлера: мощность, скорость, электросеть, цена. Что выбрать для квартиры и дома в Алматы.", "next": "После статьи — водонагреватели · накопительные в каталоге", "href": "https://tehnoholod369.kz/nakopitelnyi-ili-protochnyi", "где": "статью"},
+      {"rubric": "Выбор", "read": "14 минут", "title": "Какого объёма нужен бойлер: расчёт на семью", "sub": "Как рассчитать объём накопительного водонагревателя на 1, 2, 3, 4 человек. Готовые таблицы под квартиру и частный дом в Алматы.", "next": "После статьи — водонагреватели · накопительные в каталоге", "href": "https://tehnoholod369.kz/obem-boilera", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Осушитель воздуха: когда нужен и как выбрать в Алматы", "sub": "Плесень, конденсат, сушка белья в квартире — когда нужен осушитель. Расчёт мощности в литрах в сутки, типы, отличие от кондиционера.", "next": "После статьи — осушители воздуха · бытовые в каталоге", "href": "https://tehnoholod369.kz/osushitel", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Электрокамин в квартире: как выбрать и чем отличается от био", "sub": "Электрокамин, биокамин или декоративный портал — что выбрать в квартиру. Реалистичность пламени, обогрев, безопасность, цена. Алматы.", "next": "После статьи — камины и электроочаги · электроочаги 2d в каталоге", "href": "https://tehnoholod369.kz/elektrokamin", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Тепловая завеса на входную дверь: зачем нужна и как выбрать", "sub": "Расчёт мощности тепловой завесы для магазина, офиса, склада, кафе. Электрическая или водяная. Монтаж и экономика в Алматы.", "next": "После статьи — тепловые завесы · электрические в каталоге", "href": "https://tehnoholod369.kz/teplovaya-zavesa", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Тепловая пушка: как выбрать для гаража, склада, стройки", "sub": "Электрические, газовые, дизельные тепловые пушки: расчёт мощности, безопасность, экономика. Что выбрать для гаража, склада, стройки в Алматы.", "next": "После статьи — тепловые пушки · электрические в каталоге", "href": "https://tehnoholod369.kz/teplovaya-pushka", "где": "статью"},
+      {"rubric": "Выбор", "read": "8 минут", "title": "Отопление частного дома: сравнение вариантов для Алматы", "sub": "Электрокотёл, газовый котёл, тепловой насос, конвекторы, ИК-панели — что выбрать для дома в Алматы. Расчёт стоимости и окупаемости.", "next": "После статьи — радиаторы отопления в каталоге", "href": "https://tehnoholod369.kz/otoplenie-chastnogo-doma", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Как выбрать мульти сплит систему: плюсы, минусы и расчёт на 2–5 комнат", "sub": "Как работает мульти сплит система, когда она выгоднее нескольких сплитов, какие бывают ограничения и как рассчитать на 2–5 комнат. Разбор для квартиры в Алматы.", "next": "После статьи — мультисплит-системы в каталоге", "href": "https://tehnoholod369.kz/multisplit-sistema", "где": "статью"},
+      {"rubric": "Выбор", "read": "7 минут", "title": "VRF-система для офиса и бизнес-центра: как выбрать", "sub": "VRF-система: до 64 внутренних блоков на один наружный, одновременный нагрев и охлаждение, зональное управление. Для офисов, БЦ, гостиниц в Алматы.", "next": "После статьи — vrf и мини-vrf системы в каталоге", "href": "https://tehnoholod369.kz/vrf", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Бризер или кондиционер с притоком свежего воздуха: что выбрать", "sub": "Чем бризер отличается от кондиционера с притоком свежего воздуха, когда выгоднее каждый и как выбрать модель под квартиру в Алматы.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/brizer-ili-konditsioner-s-pritokom", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Как работает кондиционер с притоком свежего воздуха", "sub": "Принцип работы приточной сплит-системы: забор воздуха с улицы, очистка HEPA H13, доведение до комнатной температуры и подача в комнату.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kak-rabotaet-konditsioner-s-pritokom", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "Как выбрать мощность кондиционера по площади комнаты", "sub": "Как подобрать мощность кондиционера по площади комнаты: правило 100 Вт на м², перевод BTU в кВт, классы 9/12/18 и поправки на солнце.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kak-vybrat-moshchnost-konditsionera", "где": "статью"},
+      {"rubric": "Выбор", "read": "2 минуты", "title": "Приток через кондиционер или форточка: что выбрать", "sub": "Сравниваем способы получить свежий воздух дома: форточка, приточный клапан и кондиционер с притоком — очистка, температура, шум, цена.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/pritok-vozdukha-vs-fortochka", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Как выбрать TCL FreshIN 3.0: сравнение всех девяти исполнений", "sub": "Все девять исполнений TCL FreshIN 3.0 рядом: мощность, площадь, класс и цена. Чёрная серия — отдельный ряд мощностей, а не тот же аппарат в другом корпусе.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/freshin-sravnenie", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Какой кондиционер выбрать для квартиры в Алматы", "sub": "Пошаговый выбор кондиционера для квартиры: мощность, инвертор или on/off, уровень шума для спальни, нужен ли приток. Что важно именно в Алматы.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kakoy-kondicioner-vybrat-dlya-kvartiry", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Инверторный или обычный кондиционер: что выгоднее", "sub": "Чем инвертор отличается от on/off: расход электричества, шум, ресурс, цена ремонта. Когда переплата за инвертор окупается, а когда нет.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/invertor-ili-obychnyy-kondicioner", "где": "статью"},
+      {"rubric": "Выбор", "read": "5 минут", "title": "Какую марку кондиционера выбрать: TCL, Midea, Gree, LG и другие", "sub": "Чем марки кондиционеров действительно отличаются, а чем нет. Что сравнивать вместо рейтингов: сервис в Казахстане, ширина линейки, наличие, функции.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kak-vybrat-marku-kondicionera", "где": "статью"},
+      {"rubric": "Выбор", "read": "6 минут", "title": "Две «девятки»: почему кондиционеры одинаковой мощности стоят по-разному", "sub": "Почему кондиционеры 9000 BTU отличаются по цене, расходу энергии и возможностям. На чём экономят производители, что такое OEM и как выбрать кондиционер в Алматы.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/pochemu-kondicionery-9000-btu-stoyat-po-raznomu", "где": "статью"},
+      {"rubric": "Выбор", "read": "3 минуты", "title": "CHERBROOKE: история марки и что в ассортименте", "sub": "История и ассортимент CHERBROOKE: кто стоит за маркой, с какими производителями работает, какие кондиционеры есть в каталоге в Алматы и на что смотреть при выборе.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/cherbrooke-istoriya-i-assortiment-marki", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Мобильный кондиционер: когда он оправдан, а когда нет", "sub": "Чем мобильный кондиционер отличается от сплита: шум в комнате, потери через воздуховод, приоткрытое окно. Когда он единственный вариант, а когда деньги на ветер.", "next": "После статьи — мобильные кондиционеры в каталоге", "href": "https://tehnoholod369.kz/mobilnyy-kondicioner", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Кондиционер с Wi-Fi: что даёт управление со смартфона", "sub": "Встроенный Wi-Fi и докупаемый модуль — разные вещи. Что реально даёт управление со смартфона, о чём молчат в описаниях и что проверить до покупки.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/zachem-kondicioneru-wifi", "где": "статью"},
+      {"rubric": "Выбор", "read": "4 минуты", "title": "Напольно-потолочный кондиционер: где его ставят", "sub": "Когда выбирают напольно-потолочный блок вместо кассетного и канального: нет подвесного потолка, помещение вытянутое. Плюсы, минусы и что уточнить до заказа.", "next": "После статьи — полупромышленные · напольно-потолочные в каталоге", "href": "https://tehnoholod369.kz/napolno-potolochnyy-kondicioner", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "4 минуты", "title": "Можно ли греться кондиционером зимой в Алматы: честный расчёт", "sub": "Разбираем, до какой температуры инверторный кондиционер греет, сколько это стоит и выгоднее ли он обогревателя. Честный расчёт для Алматы.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/obogrev-kondicionerom-zimoy", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "3 минуты", "title": "Подготовка кондиционера к зиме: чеклист из 6 шагов", "sub": "Как правильно подготовить кондиционер к зиме: чистка, консервация, зимний комплект. Пошаговый чеклист + что можно сделать самому, а что доверить мастеру.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/podgotovka-kondicionera-k-zime", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "3 минуты", "title": "Почему дома душно даже с включённым кондиционером", "sub": "Кондиционер охлаждает, но не приносит свежий воздух — копится CO₂ и появляется духота. Разбираем причину и рабочие решения для квартиры.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/pochemu-dushno-doma-s-konditsionerom", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "2 минуты", "title": "До какой температуры работает кондиционер зимой и летом", "sub": "До какой жары кондиционер холодит и до какого мороза греет: рабочий диапазон, что снижает производительность и какой запас брать в Алматы.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/do-kakoy-temperatury-rabotaet-konditsioner", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "2 минуты", "title": "Обслуживание кондиционера: чистка и замена фильтров", "sub": "Как часто мыть фильтр грубой очистки и менять HEPA-элемент, что входит в ежегодное ТО и что лучше не делать самостоятельно.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/obsluzhivanie-konditsionera-zamena-filtra", "где": "статью"},
+      {"rubric": "Эксплуатация", "read": "5 минут", "title": "Кондиционер и дети: температура, поток, фильтры", "sub": "Как пользоваться кондиционером в детской: куда направить поток, какую разницу с улицей держать, как часто чистить фильтры и почему дело чаще в них.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kondicioner-i-deti", "где": "статью"},
+      {"rubric": "Монтаж", "read": "5 минут", "title": "Приточная вентиляция в квартиру: что это и зачем нужна", "sub": "Как работает приточка, чем отличается от бризера и проветривателя, кому нужна в Алматы. Мощность, шум, установка, фильтры.", "next": "После статьи — вентиляция · приточные установки в каталоге", "href": "https://tehnoholod369.kz/pritochnaya-ventilyaciya", "где": "статью"},
+      {"rubric": "Монтаж", "read": "6 минут", "title": "Канальный кондиционер: скрытое кондиционирование квартиры и дома", "sub": "Канальный кондиционер: как работает, когда его брать вместо сплитов, монтаж и высота потолка. Подбор для квартиры и коттеджа в Алматы.", "next": "После статьи — полупромышленные · канальные в каталоге", "href": "https://tehnoholod369.kz/kanalny-kondicioner", "где": "статью"},
+      {"rubric": "Монтаж", "read": "6 минут", "title": "Кассетный кондиционер: потолочный на 4 стороны для офиса и магазина", "sub": "Кассетный кондиционер: как работает, где ставят, отличия от настенного. Подбор для офиса, магазина, ресторана в Алматы. Плюсы, минусы, монтаж.", "next": "После статьи — полупромышленные · кассетные в каталоге", "href": "https://tehnoholod369.kz/kassetny-kondicioner", "где": "статью"},
+      {"rubric": "Монтаж", "read": "9 минут", "title": "Монтаж кондиционера: что даёт проверенная бригада", "sub": "Как проверить монтажников кондиционера: внутренний допуск 369, личный рейтинг Мастеров, прозрачная смета, сервис-карта и сопровождение после установки.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/montazh-kondicionera-proverennaya-brigada", "где": "статью"},
+      {"rubric": "Монтаж", "read": "3 минуты", "title": "Монтаж кондиционера с притоком свежего воздуха", "sub": "Как проходит монтаж приточной сплит-системы: воздуховод притока, пусконаладка, что входит в работу и на что смотреть при приёмке.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/montazh-kondicionera-s-pritokom", "где": "статью"},
+      {"rubric": "Монтаж", "read": "5 минут", "title": "Сколько стоит установка кондиционера в Алматы: из чего складывается", "sub": "Из чего складывается цена монтажа кондиционера: что входит в стандартную установку, что считается отдельно и почему точную сумму называют после замера.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/skolko-stoit-ustanovka-kondicionera", "где": "статью"},
+      {"rubric": "Монтаж", "read": "5 минут", "title": "Кондиционер в новостройке: 7 ошибок при установке", "sub": "Когда закладывать трассу, куда вешать наружный блок, что согласовать с УК и почему монолит дороже. Семь ошибок, которые дорого исправлять после ремонта.", "next": "После статьи — бытовые сплит-системы в каталоге", "href": "https://tehnoholod369.kz/kondicioner-v-novostroyke", "где": "статью"},
+      {"rubric": "Проектные решения", "read": "5 минут", "title": "Кондиционер для офиса: как рассчитать и что выбрать", "sub": "Расчёт мощности для офиса с людьми и техникой, выбор между кассетным, канальным и мультизональной системой. Серверная, согласование, обслуживание.", "next": "После статьи — полупромышленные в каталоге", "href": "https://tehnoholod369.kz/kak-vybrat-kondicioner-dlya-ofisa", "где": "статью"},
+      {"rubric": "Вентиляция", "read": "4 минуты", "title": "Вентиляция в квартире без ремонта: 4 способа", "sub": "Как наладить приток свежего воздуха, не разбирая отделку: клапан в стене, проветриватель, приточная установка, кондиционер с притоком. Плюсы и минусы.", "next": "После статьи — вентиляция · приточные установки в каталоге", "href": "https://tehnoholod369.kz/ventilyaciya-bez-remonta", "где": "статью"},
+    ];
+    /* СТАТЬИ-ХАБА-КОНЕЦ */
+
+    const tags = {
+      "Выбор": { tagFg: "#0A4EA7", tagBg: "#E6F2FD" },
+      "Эксплуатация": { tagFg: "#0E9F6E", tagBg: "#E7F7F0" },
+      "Монтаж": { tagFg: "#B25200", tagBg: "#FFF1E3" }
+    };
+
+    const rubricNames = ["Все", "Выбор", "Эксплуатация", "Монтаж"];
+    const rubric = this.state.rubric;
+
+    const edit = /(?:^|[?&])edit=1(?:&|$)/.test(location.search);
+
+    return {
+      editMode: edit,
+      rubrics: rubricNames.map(r => ({
+        label: r,
+        pick: () => this.setState({ rubric: r }),
+        border: rubric === r ? "#0872D3" : "#DCE5F0",
+        bg: rubric === r ? "#E6F2FD" : "#fff",
+        fg: rubric === r ? "#0A4EA7" : "#5A6675"
+      })),
+      articles: all
+        .filter(a => rubric === "Все" || a.rubric === rubric)
+        .map(a => Object.assign({}, a, tags[a.rubric], {
+          // где разобрано — говорим прямо: «Смотреть в разделе», а не «Читать»:
+          // это не статья, а живой раздел сайта, и подменять одно другим нельзя
+          cta: a.href ? "Смотреть: " + a["где"] + " →" : "Готовим разбор",
+          ctaFg: a.href ? "#0872D3" : "#8593A6",
+          href: a.href || "",
+          естьСсылка: !!a.href,
+          безСсылки: !a.href
+        }))
+    };
+  }
+}
+</script>

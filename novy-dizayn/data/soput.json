@@ -1,0 +1,63 @@
+{
+ "ballu-asp-80": [
+  "ballu-fb-h13-8"
+ ],
+ "ballu-asp-100": [
+  "ballu-co2-z19",
+  "ballu-ptc-1000",
+  "ballu-fb-h13-1"
+ ],
+ "ballu-asp-100w": [
+  "ballu-co2-z19",
+  "ballu-ptc-1000",
+  "ballu-fb-h13-1"
+ ],
+ "ballu-asp-200s": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ],
+ "ballu-asp-200sp": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ],
+ "ballu-asp-200sw": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ],
+ "ballu-asp-200spw": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ],
+ "ballu-asp-200smax": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ],
+ "ballu-asp-200spmax": [
+  "ballu-co2-z19",
+  "ballu-ptc-1100",
+  "ballu-ptc-1200",
+  "ballu-fb-m5-2",
+  "ballu-fb-carbon-2",
+  "ballu-fb-h13-2"
+ ]
+}

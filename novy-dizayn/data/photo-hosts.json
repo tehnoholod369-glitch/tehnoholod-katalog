@@ -1,0 +1,15 @@
+{
+ "totalFiles": 9331,
+ "external": 8750,
+ "local": 581,
+ "cdn": 0,
+ "gallery": 9331,
+ "hosts": {
+  "img.tehnoholod369.kz": 8749,
+  "static.tildacdn.com": 1
+ },
+ "multisplitNoPhoto": 4,
+ "multisplitSingle": 102,
+ "multisplitExternal": 229,
+ "ventExternalMain": 902
+}

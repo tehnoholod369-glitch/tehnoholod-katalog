@@ -1,0 +1,1027 @@
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/support.js?v=2e38395c"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/status-caps.js?v=05ddb2a9"></script>
+
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  .th-dirs { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:16px; margin-top:20px; align-items:stretch; }
+  @media (max-width:1099px) { .th-dirs { grid-template-columns:repeat(2, minmax(0, 1fr)); } .th-dirs > :nth-child(5) { grid-column:1 / -1; } }
+  @media (max-width:639px) { .th-dirs { grid-template-columns:minmax(0, 1fr); } }
+  .th-strip { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-top:16px; align-items:stretch; }
+  @media (max-width:759px) { .th-strip { grid-template-columns:minmax(0, 1fr); } }
+  body { margin: 0; background: #F1F5F9; font-family: "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A; }
+  h1, h2, h3 { font-family: "Inter", sans-serif; }
+  a { color: #0066FF; text-decoration: none; }
+  a:hover { color: #0066FF; }
+  /* Полоса разделов: пункты одного вида и одной высоты, равные интервалы,
+     крайний пункт по правому краю сетки. До 760 px строку ведёт th-mobile.js. */
+  [data-th-navstrip] { scrollbar-width: none; }
+  [data-th-navstrip]::-webkit-scrollbar { display: none; }
+  @media (min-width: 761px) and (max-width: 1299px) {
+    [data-th-navstrip] { display: grid !important; grid-template-columns: repeat(5, max-content); justify-content: space-between; column-gap: 16px; row-gap: 0; overflow: visible !important; }
+    [data-th-navstrip] > a:nth-child(5n) { justify-self: end; }
+  }
+  /* ── HUMAN QA 1/6, раунд 2 (16.09.2026) ─────────────────────────────────────
+     Подписи «для телефона» и «для широкого экрана» — атрибутами, а не копией блоков.
+     Селекторы с body впереди: правила th-mobile.js идут с !important и той же
+     специфичностью, а порядок стилей в head не гарантирован. */
+  [data-th-mob], [data-th-cart-badge], [data-th-nav-more], [data-th-brands-more] { display: none !important; }
+  /* меню каталога: полоса «Закрыть» прилипает к верху, пока меню на экране */
+  [data-th-menu-bar] { position: sticky; top: 0; z-index: 2; }
+  /* Серверный раздел в браузере — продолжение страницы, а не второй экран: без белой
+     полосы сверху и с тем же полем, что у блоков выше. Абзац «Куда дальше» повторяет
+     подвал FOOTER 369 (каталог, база знаний, контакты, адрес, телефон) — в браузере его
+     не показываем; для робота без JS он остаётся в серверном HTML. */
+  [data-th-seo] { margin-top: 0 !important; padding-top: 6px !important; padding-bottom: 10px !important; }
+  [data-th-seo] > div > div:last-child { display: none !important; }
+  /* Бренды (раунд 3): группа A — рамкой; на desktop 6 колонок, и группа A (6 брендов)
+     занимает весь первый ряд, на планшете 3 колонки — два ряда. Фон плитки не красим:
+     у части логотипов (Firelight, SHUFT) белый непрозрачный фон. */
+  [data-th-brands] > a[data-prio="A"] { border-color: #8FBDEB !important; box-shadow: 0 1px 4px rgba(8, 114, 211, 0.12); }
+  @media (min-width: 641px) and (max-width: 899px) {
+    [data-th-brands] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+  @media (min-width: 900px) {
+    /* «Сервис и условия»: шесть коротких карточек — три колонки, два ряда */
+    [data-th-seo] ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    [data-th-brands] { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 760px) {
+    [data-th-navstrip] > a { min-height: 0 !important; }
+    /* на телефоне двенадцать логотипов — шесть рядов; остальные — кнопкой «Ещё» и на /brendy */
+    [data-th-brands][data-open="0"] > a:nth-child(n+13) { display: none !important; }
+    [data-th-brands-more] { display: block !important; }
+    /* хиты сезона на телефоне: кадр ниже */
+    [data-th-hits] { padding: 18px 16px !important; }
+    [data-th-hits] img { height: 150px !important; }
+  }
+  @media (max-width: 640px) {
+    body [data-th-desk] { display: none !important; }
+    body [data-th-mob] { display: block !important; }
+    /* Первый экран. Тёмная полоса над шапкой снята: телефон — в нижней панели «Позвонить»,
+       город — первой строкой героя, «работаем с НДС» — в блоке для юрлиц. */
+    body [data-thm-top] { display: none !important; }
+    /* шапка одной строкой: логотип · поиск · сравнение · корзина · каталог */
+    body [data-th-hdr] { flex-wrap: nowrap !important; padding-top: 7px !important; padding-bottom: 7px !important; gap: 6px !important; }
+    body [data-th-hdr] > img[data-th-hdr-logo] { height: 28px !important; width: auto !important; margin-right: auto !important; flex: none !important; }
+    body [data-th-hdr] > [data-th-hdr-search] { order: 2 !important; flex: none !important; min-width: 0 !important; width: 38px !important; height: 38px !important; padding: 0 !important; justify-content: center !important; font-size: 0 !important; gap: 0 !important; border-width: 1.5px !important; }
+    body [data-th-hdr] > [data-th-hdr-tools] { order: 3 !important; flex: none !important; gap: 0 !important; font-size: 0 !important; }
+    body [data-th-hdr] > [data-th-hdr-tools] > a { width: 38px; height: 38px; justify-content: center; gap: 0 !important; position: relative; }
+    body [data-th-hdr] > [data-th-hdr-cat] { order: 4 !important; flex: none !important; height: 38px !important; padding: 0 11px !important; gap: 6px !important; font-size: 14px !important; }
+    body [data-th-hdr] [data-th-cart-badge] { display: flex !important; position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #E81C1C; color: #fff; font-size: 10px !important; font-weight: 700; line-height: 1; align-items: center; justify-content: center; }
+    /* лента разделов: чипы в одну строку; правый край гаснет и есть стрелка — видно,
+       что ленту можно листать; у конца ленты подсказки пропадают (data-end) */
+    body [data-th-navwrap] > [data-th-navstrip] { gap: 0 8px !important; padding: 7px 40px 7px 14px !important; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent calc(100% - 8px)); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent calc(100% - 8px)); }
+    body [data-th-navwrap][data-end] > [data-th-navstrip] { -webkit-mask-image: none; mask-image: none; }
+    body [data-th-navwrap] > [data-th-navstrip] > a { padding: 6px 12px !important; border: 1px solid #DCE5F0; border-radius: 999px; background: #fff; font-size: 13px !important; line-height: 1.25 !important; }
+    body [data-th-navwrap] > [data-th-nav-more] { display: flex !important; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid #DCE5F0; background: #fff; color: #0066FF; box-shadow: 0 2px 8px rgba(7, 28, 59, 0.14); align-items: center; justify-content: center; cursor: pointer; }
+    body [data-th-navwrap][data-end] > [data-th-nav-more] { display: none !important; }
+    body div[data-th-main] { padding-top: 12px !important; }
+    /* герой: город, H1, одна фраза и кнопка сезона — сразу к делу */
+    body div[data-th-hero] { padding: 20px 18px !important; }
+    body [data-th-hero] > div:first-child { font-size: 12px !important; letter-spacing: 0.06em !important; }
+    body [data-th-hero] h1 { margin-top: 10px !important; }
+    body [data-th-hero-lead] { font-size: 17px !important; line-height: 1.4 !important; margin-top: 12px !important; }
+    body [data-th-top-cta] { margin-top: 16px !important; }
+    body [data-th-top-cta] > a[data-th-season-cta] { background: #E81C1C; border-color: #E81C1C !important; }
+    body [data-th-hero-stats] { gap: 6px 16px !important; margin-top: 16px !important; font-size: 12px !important; }
+    body [data-th-hero-stats] b { font-size: 17px !important; }
+    /* бренды: два логотипа в ряд, плитка ниже; все логотипы уменьшены одинаково —
+       равная оптическая площадь (00_ГДЕ_ПРАВДА §11) сохраняется */
+    body div[data-th-brands-box] { padding: 16px 14px !important; }
+    body [data-th-brands-box] > [data-th-brands] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 12px !important; }
+    body [data-th-brands] > a { height: 50px !important; padding: 3px 8px !important; }
+    body [data-th-brands] img { transform: scale(0.8); }
+    /* хиты: P0 — строками, P1 — плитками по две */
+    body div[data-th-hit-hero] { padding: 16px !important; gap: 16px !important; }
+    body [data-th-hero-cta] { gap: 8px !important; }
+    body [data-th-hero-cta] > a { font-size: 14px !important; padding: 11px 12px !important; }
+    body [data-th-hero-subs] > a { font-size: 12px !important; padding: 4px 8px !important; }
+    body [data-th-hit-p0] { grid-template-columns: 1fr !important; gap: 8px !important; }
+    body [data-th-hit-p0] > a { flex-direction: row !important; flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 10px !important; padding: 12px 14px !important; }
+    body [data-th-hit-p0] > a > span:nth-child(1) { flex: 1 1 auto; font-size: 15px !important; }
+    body [data-th-hit-p0] > a > span:nth-child(2) { order: 3; flex: 1 1 100%; }
+    body [data-th-hit-p0] > a > span:nth-child(3) { margin-top: 0 !important; }
+    body [data-th-hit-p1] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    body [data-th-hit-p1] > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    body [data-th-hit-p1] > a > span:nth-child(2) { display: none !important; }
+    /* база знаний: описание в две строки */
+    body [data-th-feed] > a > span:nth-child(3) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* «Сервис и условия» — компактно: шесть названий в две колонки, подробности — по ссылке */
+    body [data-th-seo] ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+    body [data-th-seo] li > a { display: flex !important; align-items: center; min-height: 44px; padding: 9px 12px !important; }
+    body [data-th-seo] li > a > span { display: none !important; }
+    body [data-th-seo] li > a > b { font-size: 14px !important; line-height: 1.3; }
+    body [data-th-seo] [data-th-was-h1], body [data-th-seo] h1 { font-size: 20px !important; }
+    body [data-th-seo] p { font-size: 14px !important; margin-top: 6px !important; }
+    body [data-th-seo] h2 { margin-top: 14px !important; font-size: 16px !important; }
+    /* нижняя панель — общий компонент (mobile-bar.js), канон FOOTER 369 / L-049:
+       «Позвонить · WhatsApp · Каталог» на всех страницах. Раунд 2 скрывал здесь «Каталог» —
+       локальная правка общего компонента, снята 16.09.2026 (независимый QA раунда 3, D3).
+       Остаётся только поле под системную полосу телефона. */
+    #th-mobile-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    /* место под панель у страницы с подвалом держит общий подвал (th-shapka.js) и mobile-bar.js: одно правило на все страницы (04.10.2026) */
+  }
+  @media (max-width: 480px) {
+    /* серверный раздел — то же поле 14 px, что у блоков страницы (th-mobile.js) */
+    body [data-th-seo] { padding-left: 14px !important; padding-right: 14px !important; }
+  }
+  @media (max-width: 359px) {
+    body [data-th-hdr] > [data-th-hdr-tools] > a:first-child { display: none !important; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/photo-base.js?v=873e3496"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-track.js?v=20261018" async></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/cart.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/search.js?v=b801d641"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/mobile-bar-369.js?v=20261018"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-mobile.js?v=af67d782"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/th-plashka.js?v=6ae050cd"></script>
+<script src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/podbor-menu.js?v=af03ffbe"></script>
+</helmet>
+
+<div style="min-height:100vh; background:#F1F5F9;">
+
+
+  <div class="th-t1"><div class="th-w"><b>Доставка по Казахстану</b><span><a href="tel:+77000369369">+77 000 369 369</a> · пн–пт 10:00–19:00 · <a href="https://wa.me/77000369369?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C.">Заказать звонок</a></span></div></div>
+<header class="th-hd"><div class="th-w"><button type="button" class="th-bg" data-th-burger aria-label="Меню">☰<span>Меню</span></button><a class="th-lg" href="/"><img src="https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/assets/logo-369-horizontal-compact.png" alt="ТЕХНОХОЛОД 369" /></a><button type="button" class="th-sr" data-th-search aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>Поиск по каталогу</span></button><nav class="th-ic"><a href="/izbrannoe"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg><span>Избранное</span><i class="th-bd" data-th-fav-count style="display:none"></i></a><a href="/sravnenie"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 20V10M12 20V4M18 20v-7" /></svg><span>Сравнение</span><i class="th-bd" data-th-cmp-count style="display:none"></i></a><a href="/korzina"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg><span>Корзина</span><i class="th-bd" data-th-cart-count></i></a></nav></div></header>
+<nav class="th-mn"><div class="th-w"><a class="th-home" href="/" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg><span>Главная</span></a><a class="th-cat" href="/katalog" data-th-cat aria-expanded="false" aria-controls="th-panel"><span class="th-ci">☰</span><span class="th-ct">Каталог товаров</span></a><div class="th-dd"><a href="/kondicionery-almaty">Кондиционирование</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Кондиционирование" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div></div><div class="th-dd"><a href="/otoplenie">Отопление</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Отопление" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div></div><div class="th-dd"><a href="/ventilyaciya">Вентиляция</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Вентиляция" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div></div><div class="th-dd"><a href="/vodonagrevateli">Водонагреватели</a><button type="button" class="th-dt" data-th-dd aria-label="Подразделы: Водонагреватели" aria-expanded="false">▾</button><div class="th-dm"><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div></div><a href="/katalog?g=avtonomnoe-pitanie">Автономное питание</a><a href="/brendy">Бренды</a><a href="/baza-znaniy">База знаний</a><a href="/kontakty">Контакты</a></div><div class="th-pn" id="th-panel"><div class="th-w th-pg"><div class="th-pc"><b>Кондиционирование</b><a href="/katalog?g=bytovye">Бытовые сплит-системы</a><a href="/poluprom">Полупромышленные</a><a href="/multisplit">Мультисплит-системы</a><a href="/katalog?g=mobilnye">Мобильные</a><a href="/katalog?g=prom-mobilnye">Промышленные мобильные</a><a href="/katalog?g=vozduhoohladiteli">Воздухоохладители</a></div><div class="th-pc"><b>Отопление</b><a href="/katalog?g=radiatory">Радиаторы Royal Thermo</a><a href="/katalog?g=teplovye-pushki">Тепловые пушки</a><a href="/katalog?g=teplovye-zavesy">Тепловые завесы</a><a href="/katalog?g=infrakrasnye-obogrevateli">Инфракрасные обогреватели</a><a href="/katalog?g=vodyanye-teploventilyatory">Водяные тепловентиляторы</a><a href="/katalog?g=kaminy">Камины и электроочаги</a><a href="/katalog?g=obogrevateli">Конвекторы и обогреватели</a><a href="/katalog?g=teplovye-nasosy">Тепловые насосы</a></div><div class="th-pc"><b>Вентиляция</b><a href="/katalog?g=ventilyaciya">Приточные и приточно-вытяжные установки</a><a href="/katalog?g=ventilyaciya&sub=%D0%91%D1%80%D0%B8%D0%B7%D0%B5%D1%80%D1%8B">Бризеры</a><a href="/katalog?g=ventilyatory-prom">Промышленные вентиляторы</a><a href="/katalog?g=osushiteli">Осушители воздуха</a><a href="/katalog?g=uvlazhniteli">Промышленные увлажнители</a><a href="/katalog?g=ventilyaciya&sub=%D0%A0%D0%B5%D0%BA%D1%83%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Рекуператоры</a></div><div class="th-pc"><b>Водонагреватели и водоочистка</b><a href="/katalog?g=vodonagrevateli">Водонагреватели и бойлеры</a><a href="/katalog?g=vodoochistka">Водоочистка и фильтры</a></div><div class="th-pc"><b>Автономное питание</b><a href="/katalog?g=avtonomnoe-pitanie">Зарядные станции и солнечные панели</a></div><div class="th-pc"><b>VRF, фанкойлы, чиллеры</b><a href="/katalog?g=mini-vrf">VRF и мини-VRF</a><a href="/katalog?g=fankoyly">Фанкойлы</a><a href="/katalog?g=chillery">Чиллеры</a><a href="/katalog?g=precizionnye">Прецизионные кондиционеры</a><a href="/proekt">Расчёт под объект</a></div></div><div class="th-w th-pf"><a href="/katalog">Весь каталог →</a></div></div></nav>
+
+  <div data-th-main style="max-width:1248px; box-sizing:border-box; margin:0 auto; padding:24px 24px 28px 24px;">
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:20px; align-items:start;">
+      
+      <div data-th-hero style="background:#E9F4FF; color:#1A1A1A; border-radius:16px; padding:36px;">
+        <div style="font:700 13px/18px Inter,sans-serif; letter-spacing:0.12em; color:#0066FF;">ТЕХНОЛОГИИ РАВНОВЕСИЯ КЛИМАТА</div>
+        <div style="margin:14px 0 0 0; font:800 clamp(28px,6vw,44px)/1.1 Inter,sans-serif; letter-spacing:-0.025em; color:#0033A0;">Комфорт сегодня. Здоровый климат завтра.</div>
+        <h1 data-th-hero-lead style="margin:18px 0 0 0; max-width:620px; font:600 22px/1.4 Inter,sans-serif; color:#1A1A1A;">Кондиционеры, вентиляция, отопление, камины и водонагреватели. Подбор и доставка по Казахстану. Монтаж и сервис в Алматы и области.</h1>
+        <div data-th-top-cta style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+          <a href="/podbor-kondicionera" data-th-podbor-open style="background:#E81C1C; color:#fff; border-radius:8px; height:52px; padding:0 26px; display:inline-flex; align-items:center; font:600 16px/1 Inter,sans-serif; text-decoration:none;">Подобрать решение →</a>
+          <a href="/katalog" style="background:#fff; border:1.5px solid #0066FF; color:#0066FF; border-radius:8px; height:52px; padding:0 26px; display:inline-flex; align-items:center; font:600 16px/1 Inter,sans-serif; text-decoration:none;">Каталог товаров</a>
+        </div>
+        <div data-th-desk style="font-size:13px; color:#606F85; line-height:1.5; margin-top:10px;">{{ proektNote }}</div>
+        <div data-th-mob style="font-size:12px; color:#606F85; line-height:1.5; margin-top:12px;">На монтажные работы нового оборудования через АРТЕЛЬ — гарантия 12 месяцев; оборудование идёт с гарантией производителя.</div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <div style="font-family:'Inter',sans-serif; font-size:20px; font-weight:700;">Подберём и посчитаем сегодня</div>
+          <div style="font-size:14px; color:#606F85; margin-top:6px; line-height:1.5;">Скажите площадь помещения — назовём модель, цену и срок. Нужен монтаж — посчитаем отдельно. Отвечаем в рабочее время, Пн–Пт 10:00–19:00.</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="tel:+77000369369" style="display:flex; align-items:center; gap:12px; background:#0033A0; color:#fff; border-radius:12px; padding:14px 18px;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex:none;"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" /></svg>
+            <span style="display:flex; flex-direction:column;">
+              <span style="font-family:'Inter',sans-serif; font-size:18px; font-weight:700;">+77 000 369 369</span>
+              <span style="font-size:12px; color:rgba(255,255,255,0.88);">Позвонить — ответим на вопросы по подбору</span>
+            </span>
+          </a>
+          <a href="https://wa.me/77000369369" style="display:flex; align-items:center; gap:12px; background:#E7F7EF; border:1px solid #BFE6D4; color:#178841; border-radius:12px; padding:14px 18px;">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="display:block; flex:none;"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.8-1.4A9.4 9.4 0 1 0 12 2.5z" fill="#25D366" /><path d="M8.6 7.4c.3-.1.7 0 .9.4l.8 1.5c.1.3.1.6-.1.8l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.4 2.3.2.1.5 0 .6-.1l.6-.5c.2-.2.5-.2.8-.1l1.5.8c.4.2.5.6.4.9-.3.9-1.3 1.5-2.3 1.4-3-.3-5.6-2.8-5.9-5.9-.1-1 .5-2 1.4-2.3z" fill="#fff" /></svg>
+            <span style="display:flex; flex-direction:column;">
+              <span style="font-family:'Inter',sans-serif; font-size:17px; font-weight:700;">Написать в WhatsApp</span>
+              <span style="font-size:12px; color:#178841;">Пришлите фото стены — скажем, что подойдёт</span>
+            </span>
+          </a>
+        </div>
+
+        <div style="border-top:1px solid #E9EFF7; padding-top:14px;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#606F85;">Быстрый запрос</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <input type="text" placeholder="Ваше имя" value="{{ leadName }}" onInput="{{ onLeadName }}" style="flex:1; min-width:120px; border:1px solid #DCE5F0; border-radius:8px; padding:11px 13px; font-family:inherit; font-size:14px; color:#1A1A1A; outline:none;" />
+            <input type="tel" placeholder="Телефон" value="{{ leadPhone }}" onInput="{{ onLeadPhone }}" style="flex:1; min-width:120px; border:1px solid #DCE5F0; border-radius:8px; padding:11px 13px; font-family:inherit; font-size:14px; color:#1A1A1A; outline:none;" />
+          </div>
+          <a href="{{ leadHref }}" onClick="{{ leadClick }}" style="display:block; background:{{ leadBg }}; color:#fff; border-radius:8px; padding:13px; text-align:center; font-size:15px; font-weight:700; margin-top:8px; cursor:{{ leadCursor }};">{{ leadLabel }}</a>
+          <div style="font-size:12px; color:#606F85; line-height:1.45; margin-top:8px;">{{ leadNote }}</div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://maps.google.com/?cid=6985295064906783345" target="_blank" rel="noreferrer" style="background:#E9F4FF; color:#0033A0; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:600;">★ Отзывы в Google</a>
+          <a href="/uslugi" style="background:#E9F4FF; color:#0033A0; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:600;">Гарантия производителя</a>
+          <a href="/uslugi" style="background:#E9F4FF; color:#0033A0; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:600;">Монтаж по согласованию</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="/akcii" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; background:#fff; border:1px solid #DCE5F0; border-left:6px solid #E81C1C; border-radius:16px; padding:22px 26px; margin-top:20px; color:#1A1A1A;">
+      <div style="flex:1; min-width:260px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#E81C1C;">АКЦИИ</div>
+        <h2 style="margin:6px 0 0 0; font-family:'Inter',sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.015em; color:#0033A0;">Специальные условия на модели в наличии</h2>
+        <div style="font-size:14px; color:#606F85; line-height:1.6; margin-top:6px;">Отдельные кондиционеры идут по особой цене. Срок действия указан на карточке; в каталоге такие модели собраны фильтром «Акция».</div>
+      </div>
+      <div style="font-size:15px; font-weight:700; color:#fff; background:#0066FF; border-radius:10px; padding:13px 22px; white-space:nowrap;">Смотреть подборку →</div>
+    </a>
+
+    <div class="th-dirs">
+      <sc-for list="{{ directionsList }}" as="d" hint-placeholder-count="4">
+        <div style="background:#fff; border:1px solid #DCE5F0; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:9px; color:#1A1A1A;">
+          <div ref="{{ d.previewRef }}" style="position:relative; background:#F9FBFE; border-radius:12px; height:124px; display:flex; align-items:center; justify-content:center; padding:8px; overflow:hidden;">
+            <sc-if value="{{ d.season }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute; top:10px; left:10px; z-index:1; font-size:12px; font-weight:700; letter-spacing:0.06em; color:#fff; background:{{ d.seasonBg }}; border-radius:5px; padding:4px 9px;">{{ d.season }}</div>
+            </sc-if>
+            <img data-url="{{ d.heroImg }}" alt="{{ d.heroName }}" style="max-width:100%; max-height:100%; object-fit:contain; display:block; opacity:{{ d.heroOpacity }}; transition:opacity 320ms ease;" />
+          </div>
+          <a href="{{ d.href }}" style="font-family:'Inter',sans-serif; font-size:18px; font-weight:700; color:#1A1A1A;">{{ d.title }}</a>
+          <div style="display:flex; flex-direction:column; margin-top:2px;">
+            <sc-for list="{{ d.subs }}" as="t" hint-placeholder-count="4">
+              <a href="{{ t.href }}" style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:6px 0; border-bottom:1px solid #EEF2F7; font:600 14px/20px Inter,sans-serif; color:#0066FF;"><span>{{ t.label }}</span><span style="font:400 13px/18px Inter,sans-serif; color:#606F85; font-variant-numeric:tabular-nums;">{{ t.n }}</span></a>
+            </sc-for>
+          </div>
+          <a href="{{ d.href }}" style="font-size:13px; font-weight:700; color:{{ d.linkColor }}; margin-top:auto;">{{ d.link }}</a>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h2 style="margin:0; font:700 22px/28px Inter,sans-serif; color:#0033A0;">Почему мы</h2>
+      <div style="margin-top:12px; background:#fff; border:1px solid #DCE5F0; border-radius:12px; overflow:hidden;">
+      <div style="display:flex; gap:12px; padding:14px 16px;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><div><div style="font:700 15px/22px Inter,sans-serif; color:#0033A0;">Официальный дилер</div></div></div>
+      <div style="display:flex; gap:12px; padding:14px 16px; border-top:1px solid #DCE5F0;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><div><div style="font:700 15px/22px Inter,sans-serif; color:#0033A0;">Доставка по Алматы бесплатно</div><div style="font:400 14px/20px Inter,sans-serif; color:#606F85;">при заказе от 100 000 ₸</div></div></div>
+      <div style="display:flex; gap:12px; padding:14px 16px; border-top:1px solid #DCE5F0;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><div><div style="font:700 15px/22px Inter,sans-serif; color:#0033A0;">Рассрочка до 24 месяцев</div><div style="font:400 14px/20px Inter,sans-serif; color:#606F85;">Оформляет банк</div></div></div>
+      <div style="display:flex; gap:12px; padding:14px 16px; border-top:1px solid #DCE5F0;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#178841" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><div><div style="font:700 15px/22px Inter,sans-serif; color:#0033A0;">Официальная гарантия</div><div style="font:400 14px/20px Inter,sans-serif; color:#606F85;">Авторизованные сервисные центры</div></div></div>
+      </div>
+    </div>
+
+    
+    <div data-th-brands-box style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px 24px; margin-top:20px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-family:'Inter',sans-serif; font-size:17px; font-weight:700;">Бренды в каталоге</h2>
+        <a href="/brendy" style="font-size:13px; font-weight:700; color:#0066FF;">Все бренды →</a>
+      </div>
+      <div ref="{{ brandsRef }}" data-th-brands data-open="{{ brandsOpen }}" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr)); gap:8px; margin-top:14px;">
+        <sc-for list="{{ brands }}" as="b" hint-placeholder-count="12">
+          <a href="{{ b.href }}" title="{{ b.name }}" aria-label="{{ b.name }}" data-prio="{{ b.prio }}" style="height:72px; border:1px solid #DCE5F0; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; padding:8px 10px; box-sizing:border-box;">
+            <img data-url="{{ b.logo }}" alt="{{ b.name }}" style="width:{{ b.w }}px; height:{{ b.h }}px; max-width:100%; object-fit:contain; display:block;" />
+          </a>
+        </sc-for>
+      </div>
+      <sc-if value="{{ brandsMore }}" hint-placeholder-val="{{ false }}">
+        <button type="button" data-th-brands-more onClick="{{ toggleBrands }}" style="width:100%; box-sizing:border-box; margin-top:8px; background:#F1F5F9; border:1px solid #DCE5F0; border-radius:8px; padding:10px; font-family:inherit; font-size:14px; font-weight:700; color:#0066FF; cursor:pointer;">{{ brandsMoreLabel }}</button>
+      </sc-if>
+    </div>
+
+    
+    <sc-if value="{{ showHits }}" hint-placeholder-val="{{ true }}">
+      <div data-th-hits id="hity" style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px 24px; margin-top:20px; scroll-margin-top:12px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#D73D3D;">ХИТЫ СЕЗОНА</div>
+            <h2 style="margin:6px 0 0 0; font-family:'Inter',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em;">{{ hitsTitle }}</h2>
+          </div>
+          <a href="/katalog" style="font-size:13px; font-weight:700; color:#0066FF;">Весь каталог →</a>
+        </div>
+        <div data-th-hit-hero style="background:#FDECEA; border:1px solid #F8CBBE; border-radius:14px; padding:22px 24px; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:22px; align-items:center;">
+          <div>
+            <div style="display:inline-block; background:#E81C1C; color:#fff; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:700; letter-spacing:0.06em;">{{ heroBadge }}</div>
+            <h3 style="margin:10px 0 0 0; font-family:'Inter',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; line-height:1.2;">{{ heroTitle }}</h3>
+            <div data-th-hero-subs style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+              <sc-for list="{{ heroSubs }}" as="t" hint-placeholder-count="3">
+                <a href="{{ t.href }}" style="border:1px solid #F3B7AE; background:#fff; border-radius:6px; padding:5px 10px; font-size:13px; font-weight:600; color:#1A1A1A;">{{ t.label }}</a>
+              </sc-for>
+            </div>
+            <div data-th-hero-cta style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+              <a href="{{ heroHref }}" style="background:#E81C1C; color:#fff; border-radius:8px; padding:13px 20px; font-size:15px; font-weight:700;"><span data-th-desk>Смотреть в каталоге →</span><span data-th-mob>В каталог →</span></a>
+              <sc-if value="{{ heroHasArticle }}" hint-placeholder-val="{{ true }}">
+                <a href="{{ heroArticleHref }}" style="border:2px solid #E81C1C; color:#D73D3D; border-radius:8px; padding:11px 20px; font-size:15px; font-weight:700;">Как выбрать →</a>
+              </sc-if>
+            </div>
+          </div>
+          <div ref="{{ hitsRef }}" style="display:{{ heroImgDisplay }}; justify-content:center;">
+            <div style="background:#fff; border-radius:12px; padding:12px; max-width:320px; width:100%; box-sizing:border-box;">
+              <img data-url="{{ heroImg }}" alt="{{ heroTitle }}" style="width:100%; height:200px; object-fit:contain; display:block;" />
+            </div>
+          </div>
+        </div>
+        
+        <div data-th-hit-p0 style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:10px; margin-top:12px;">
+          <sc-for list="{{ hitP0 }}" as="h" hint-placeholder-count="3">
+            <a href="{{ h.href }}" style="background:#fff; border:1px solid #F3B7AE; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; color:#1A1A1A;">
+              <span style="font-family:'Inter',sans-serif; font-size:16px; font-weight:700; line-height:1.3;">{{ h.title }}</span>
+              <span style="font-size:12px; color:#606F85; line-height:1.45;">{{ h.subs }}</span>
+              <span style="font-size:13px; font-weight:700; color:#D73D3D; margin-top:auto;">{{ h.link }}</span>
+            </a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasP1 }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div data-th-hit-p1-label style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#606F85; margin-top:18px;">ТАКЖЕ В СЕЗОН</div>
+            <div data-th-hit-p1 style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:8px; margin-top:8px;">
+              <sc-for list="{{ hitP1 }}" as="h" hint-placeholder-count="4">
+                <a href="{{ h.href }}" style="background:#F9FBFE; border:1px solid #DCE5F0; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; color:#1A1A1A;">
+                  <span style="font-size:14px; font-weight:700; line-height:1.3;">{{ h.title }}</span>
+                  <span style="font-size:12px; color:#606F85; line-height:1.4;">{{ h.subs }}</span>
+                  <span style="font-size:12px; font-weight:700; color:#0066FF; margin-top:auto;">{{ h.link }}</span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <a href="/proekt" style="display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; background:#0033A0; border-radius:16px; padding:22px 24px; margin-top:20px; color:#fff;">
+      <div style="flex:1; min-width:260px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:rgba(255,255,255,0.88);">РАСЧЁТ ПОД ОБЪЕКТ</div>
+        <h2 style="margin:6px 0 0 0; font-family:'Inter',sans-serif; font-size:20px; font-weight:800;">Оборудование под объект: VRF, чиллеры, фанкойлы, ПВУ</h2>
+        <div style="font-size:14px; color:rgba(255,255,255,0.88); line-height:1.6; margin-top:6px;">Состав и цена считаются по теплопритокам и схеме объекта, а не складываются из штучных цен. Отдельные модули этих серий есть и в каталоге — там их можно купить штукой по цене.</div>
+      </div>
+      <div style="font-size:14px; font-weight:700; color:#fff; background:#0066FF; border-radius:8px; padding:12px 18px; white-space:nowrap;">{{ proektLink }}</div>
+    </a>
+    <div class="th-strip">
+<a href="/ucenka" style="display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px 24px; color:#1A1A1A; box-sizing:border-box;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#606F85;">УЦЕНЁННЫЙ ТОВАР</div>
+        <h2 style="margin:0; font-family:'Inter',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.015em; color:#0033A0; line-height:1.25;">Новая техника с повреждённой упаковкой или царапиной — дешевле</h2>
+        <div style="font-size:14px; color:#606F85; line-height:1.6;">Раздел наполняется: у каждой позиции описан дефект и снято фото именно того аппарата, который вы купите. Ищете конкретную модель — напишите, скажем, есть ли уценённый экземпляр.</div>
+        <div style="margin-top:auto; padding-top:10px; font-size:14px; font-weight:700; color:#0066FF;">Что это →</div>
+      </a>
+      <a href="/obyavleniya-bu" style="display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:22px 24px; color:#1A1A1A; box-sizing:border-box;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#606F85;">Б/У ОБОРУДОВАНИЕ</div>
+        <h2 style="margin:0; font-family:'Inter',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.015em; color:#0033A0; line-height:1.25;">Объявления от владельцев и монтажных бригад</h2>
+        <div style="font-size:14px; color:#606F85; line-height:1.6;">Раздел готовится: технику здесь продают её владельцы, а не мы — состояние не проверяем и в сделке не участвуем. Размещение объявления бесплатное.</div>
+        <div style="margin-top:auto; padding-top:10px; font-size:14px; font-weight:700; color:#0066FF;">Подробнее →</div>
+      </a>
+    </div>
+
+    <div style="background:#fff; border:1px solid #DCE5F0; border-radius:16px; padding:26px; margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:26px;">
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#606F85;">ЮРЛИЦАМ И ЗАКУПКАМ</div>
+        
+        <h2 style="margin:8px 0 0 0; font-family:'Inter',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em;">Работаем с НДС, готовим КП, участвуем в закупках</h2>
+        <div style="font-size:15px; color:#606F85; line-height:1.6; margin-top:10px;">Подбор оборудования под задачу и бюджет, КП, счёт, договор, поставка на объект, монтаж и индивидуальные условия по объёму.</div>
+        <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+          <a href="{{ kpHref }}" target="_blank" rel="noreferrer" style="background:#0066FF; color:#fff; border-radius:8px; padding:12px 20px; font-size:15px; font-weight:700;">Получить КП</a>
+          <a href="/b2b" style="border:1px solid #DCE5F0; border-radius:8px; padding:11px 20px; font-size:15px; font-weight:600; color:#1A1A1A;">Реквизиты компании</a>
+        </div>
+      </div>
+      <div style="background:#F1F5F9; border-radius:12px; padding:20px;">
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid #E9EFF7; padding-bottom:8px;"><span style="color:#606F85;">Налогообложение</span><b>работаем с НДС</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid #E9EFF7; padding-bottom:8px;"><span style="color:#606F85;">Документы</span><b>счёт, договор, счёт-фактура</b></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; overflow-wrap:anywhere; gap:14px; border-bottom:1px solid #E9EFF7; padding-bottom:8px;"><span style="color:#606F85;">ИИН/БИН</span><b style="font-variant-numeric:tabular-nums;">770313000379</b></div>
+          <div style="display:flex; justify-content:space-between; gap:14px;"><span style="color:#606F85;">Форма оплаты</span><b>счёт, Kaspi, рассрочка</b></div>
+        </div>
+      </div>
+    </div>
+
+    
+    
+    <div style="margin-top:34px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px;">
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#606F85;">БАЗА ЗНАНИЙ</div>
+          <h2 style="margin:6px 0 0 0; font-size:26px; font-weight:800; letter-spacing:-0.015em;">Разбираемся до покупки</h2>
+        </div>
+        <a href="/baza-znaniy" style="font-size:14px; font-weight:700; color:#0066FF;">Все статьи →</a>
+      </div>
+      <div data-th-feed style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:14px; margin-top:16px;">
+        <sc-for list="{{ articles }}" as="a" hint-placeholder-count="5">
+          <a href="{{ a.href }}" style="background:#fff; border:1px solid #DCE5F0; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; color:#1A1A1A;">
+            <span style="align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:{{ a.tagColor }}; background:{{ a.tagBg }}; border-radius:5px; padding:3px 8px;">{{ a.tag }}</span>
+            <span style="font-family:'Inter',sans-serif; font-size:16px; font-weight:600; line-height:1.35;">{{ a.title }}</span>
+            <span style="font-size:13px; color:#606F85; line-height:1.5;">{{ a.sub }}</span>
+            <span style="font-size:13px; font-weight:700; color:#0066FF; margin-top:auto;">Читать →</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    
+    
+
+    
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showPromo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Главная&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false, area: 25, idx: null, preview: null, articles: null, hitImg: "", brandsOpen: false };
+  hitsRef = React.createRef();
+  brandsRef = React.createRef();
+  navRef = React.createRef();
+
+  СЕЗОН = {
+    heat: {
+      badge: "СЕЗОН ТЕПЛА", title: "Готовимся к холодам",
+      groups: ["kaminy", "teplovye-zavesy", "vodonagrevateli", "osushiteli"],
+      p1: [
+        { group: "teplovye-pushki" },
+        { title: "Отопление кондиционером", article: "obogrev-kondicionerom-zimoy", subs: "Модель — по рабочей температуре обогрева" },
+        { group: "radiatory" }
+      ]
+    },
+    climate: {
+      badge: "СЕЗОН ОХЛАЖДЕНИЯ", title: "Готовимся к жаре",
+      groups: ["bytovye", "multisplit", "mobilnye", "poluprom"],
+      p1: []
+    }
+  };
+
+  // сезон впереди: с марта по июль охлаждение, с августа по февраль тепло
+  orderDirs(list) {
+    const hot = this.seasonKey();
+    return list.map(d => Object.assign({}, d, this.dirData(d.key), {
+      previewRef: this.previewRefs[d.key],
+      season: d.key === hot ? "СЕЗОН" : "",
+      seasonFg: d.key === hot ? "#fff" : "transparent",
+      seasonBg: d.key === hot ? (d.key === "heat" ? "#E81C1C" : "#0066FF") : "transparent"
+    })).sort((a, b) => (b.key === hot ? 1 : 0) - (a.key === hot ? 1 : 0));
+  }
+
+  previewRefs = { climate: React.createRef(), heat: React.createRef(), vent: React.createRef(), water: React.createRef(), power: React.createRef() };
+
+  seasonKey() {
+    const m = new Date().getMonth() + 1;
+    return (m >= 3 && m <= 7) ? "climate" : "heat";
+  }
+
+  // Группы текущего сезона в порядке контракта — только те, что есть в каталоге сейчас
+  // (data/index.json). Пока индекс не загружен, список пуст: блок не рисуется вслепую.
+  сезонныеГруппы() {
+    const сезон = this.СЕЗОН[this.seasonKey()] || { groups: [] };
+    const idx = (this.state && this.state.idx) || [];
+    return сезон.groups.filter(slug => idx.some(g => g.slug === slug && (g.count || 0) > 0));
+  }
+
+  // Подкатегория, которая по смыслу — другая группа каталога. В «Инфракрасных
+  // обогревателях» (данные 08.09.2026) одна позиция подписана «Конвекторы электрические»:
+  // это конвектор DITREEX NDM-20J, а конвекторы — своя группа obogrevateli. Под ИК такую
+  // подкатегорию не показываем ни в хитах, ни в меню; позиция в каталоге остаётся,
+  // классификацию правят в данных каталога (GAP в EVIDENCE T-006, раунд 2).
+  ЧУЖИЕ_ПОДКАТЕГОРИИ = { "infrakrasnye-obogrevateli": /конвектор/i };
+
+  своя(slug, s) {
+    const чужая = this.ЧУЖИЕ_ПОДКАТЕГОРИИ[slug];
+    return !чужая || !чужая.test((s && s.name) || "");
+  }
+
+  подкатегории(slug, n) {
+    const g = ((this.state && this.state.idx) || []).find(x => x.slug === slug);
+    return ((g && g.subs) || []).filter(s => s && s.name && !/аксессуар|комплектующ/i.test(s.name) && this.своя(slug, s)).slice(0, n || 3);
+  }
+
+  статья(s) {
+    return (((this.state && this.state.articles) || {}).items || []).find(a => a && a.s === s) || null;
+  }
+
+  названиеГруппы(slug) {
+    const g = ((this.state && this.state.idx) || []).find(x => x.slug === slug);
+    return g ? g.title : "";
+  }
+
+  // «Хиты сезона»: HERO — первая группа P0, ниже остальные P0 карточками и P1 плитками.
+  // Только то, что есть в данных каталога: название, подкатегории, ссылка в выдачу, статья
+  // «как выбрать» из data/articles.json. Цен, остатков и меток «хит продаж» нет (см. контракт СЕЗОН).
+  блокХитов() {
+    const сезон = this.СЕЗОН[this.seasonKey()];
+    const группы = this.сезонныеГруппы();
+    if (!сезон || !группы.length) return { show: false };
+    const hero = группы[0];
+    const индекс = (this.state && this.state.idx) || [];
+    const есть = slug => индекс.some(g => g.slug === slug && (g.count || 0) > 0);
+    const группа = slug => ({
+      title: this.названиеГруппы(slug),
+      href: "/katalog?g=" + slug,
+      subs: this.подкатегории(slug, 3).map(s => s.name).join(" · "),
+      link: "В каталог →"
+    });
+    const статья = (((this.state.articles || {}).items) || [])
+      .filter(a => a && a.s && a.g === hero)
+      .sort((a, b) => String(b.pub || "").localeCompare(String(a.pub || "")) || a.s.localeCompare(b.s))[0];
+    return {
+      show: true,
+      title: сезон.title,
+      badge: сезон.badge,
+      heroSlug: hero,
+      heroTitle: this.названиеГруппы(hero),
+      heroHref: "/katalog?g=" + hero,
+      heroSubs: this.подкатегории(hero, 4).map(s => ({
+        label: s.name,
+        href: "/katalog?g=" + hero + "&sub=" + encodeURIComponent(s.name)
+      })),
+      heroHasArticle: !!статья,
+      heroArticleHref: статья ? "/" + статья.s : "",
+      p0: группы.slice(1).map(группа),
+      p1: (сезон.p1 || []).map(x => {
+        if (x.group) return есть(x.group) ? группа(x.group) : null;
+        const а = x.article ? this.статья(x.article) : null;
+        return а ? { title: x.title, href: "/" + а.s, subs: x.subs || "", link: "Как выбрать →" } : null;
+      }).filter(Boolean)
+    };
+  }
+
+  // Кадр HERO — иллюстрация раздела из его же данных: первая позиция с фото, не аксессуар,
+  // от 100 000 ₸ (сезонная витрина — дорогой сегмент). Имени и цены рядом не пишем:
+  // это кадр раздела, а не обещание конкретной модели. Группу меняет только сезон —
+  // запрос идёт один раз на группу.
+  фотоHERO(slug) {
+    if (!slug || this.__heroSlug === slug) return;
+    this.__heroSlug = slug;
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/" + slug + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(list => {
+      if (this.__heroSlug !== slug || !Array.isArray(list)) return;
+      const годные = list.filter(x => x && x.i && !x.acc);
+      const x = годные.find(y => (y.p || 0) >= 100000) || годные[0];
+      this.setState({ hitImg: x ? this.ph(x.i) : "" });
+    }).catch(() => {});
+  }
+
+  лентаЗнаний() {
+    const все = (((this.state && this.state.articles) || {}).items || []).filter(a => a && a.s && a.t);
+    if (!все.length) return [];
+    const сезон = this.seasonKey();
+    const порядок = this.сезонныеГруппы();
+    const сезонная = a => a.season ? a.season === сезон : порядок.indexOf(a.g) >= 0;
+    const всесезонная = a => a.season ? a.season === "all"
+      : (!сезонная(a) && a.r === "Монтаж" && (a.c === "byt-kond" || a.c === "vozduh"));
+    const свежее = (a, b) => String(b.pub || "").localeCompare(String(a.pub || "")) || a.s.localeCompare(b.s);
+    const поГруппам = {};
+    все.filter(сезонная).sort(свежее).forEach(a => { (поГруппам[a.g] = поГруппам[a.g] || []).push(a); });
+    const ключи = порядок.concat(Object.keys(поГруппам).filter(g => порядок.indexOf(g) < 0));
+    const сез = [];
+    for (let круг = 0; сез.length < 4 && круг < 12; круг++) {
+      ключи.forEach(g => { const a = (поГруппам[g] || [])[круг]; if (a && сез.length < 4) сез.push(a); });
+    }
+    const вс = все.filter(всесезонная).sort((a, b) => a.s.localeCompare(b.s));
+    const неделя = Math.floor(Date.now() / 6048e5);
+    const один = вс.length ? [вс[неделя % вс.length]] : [];
+    const коротко = s => {
+      s = String(s || "");
+      return s.length > 120 ? s.slice(0, 117).replace(/\s+\S*$/, "") + "…" : s;
+    };
+    return сез.map(a => ({
+      title: a.t, sub: коротко(a.d), href: "/" + a.s,
+      tag: this.названиеГруппы(a.g) || "Сезон", tagColor: "#D73D3D", tagBg: "#FDECEA"
+    })).concat(один.map(a => ({
+      title: a.t, sub: коротко(a.d), href: "/" + a.s,
+      tag: "Всегда актуально", tagColor: "#0066FF", tagBg: "#E9F4FF"
+    })));
+  }
+
+  // одно крупное фото + кликабельные подкатегории + наличие цифрой
+  dirData(key) {
+    const d = (this.state.preview || {})[key] || {};
+    // кадры сменяются раз в 4 секунды: показывает глубину направления, не мельтешит
+    const shots = (d.shots && d.shots.length ? d.shots : [d.hero]).filter(Boolean);
+    const hero = shots.length ? shots[(this.state.shot || 0) % shots.length] : {};
+    return {
+      heroImg: hero.img ? this.ph(hero.img) : "",
+      heroName: hero.name || "",
+      heroOpacity: this.state.fading ? 0.15 : 1,
+      subs: (d.subs || []).map(s => ({
+        label: s.label, n: s.n,
+        // мультисплит ведёт в конструктор, а не в выдачу: у него свой сценарий выбора
+        href: s.href || ("/katalog?g=" + s.slug + (s.sub ? "&sub=" + encodeURIComponent(s.sub) : ""))
+      })),
+      // итог направления здесь не считаем: он приходит из directionsList (dirLink по index.json),
+      // а ключ link из этого объекта перетирал бы его пустой строкой
+      heroReady: true
+    };
+  }
+
+  ph(u) { return window.photoUrl ? window.photoUrl(u) : u; }
+
+  groupTitle(slug) {
+    const g = ((this.state && this.state.idx) || []).find(x => x.slug === slug);
+    return g ? g.title.toLowerCase() : "";
+  }
+
+  плиткиБрендов(LOGOS, RATIO) {
+    const ЛИНЕЙКА_ZILON = /\sby\s+ZILON$/i;
+    const ПЛОЩАДЬ = 2400;
+    const ТОЛЬКО_ЧИСТЫЙ = ["Royal Thermo"];
+    const чистые = (this.state && this.state.logosClean) || {};
+    const L = Object.assign({}, LOGOS, чистые.logos || {});
+    const R = Object.assign({}, RATIO, чистые.ratio || {});
+    const позиций = {};
+    ((this.state && this.state.brands) || []).forEach(b => {
+      const имя = ЛИНЕЙКА_ZILON.test(b.b || "") ? "ZILON" : (b.b || "").trim();
+      if (!имя || /^без\s+марки$/i.test(имя)) return;
+      позиций[имя] = (позиций[имя] || 0) + (b.n || 0);
+    });
+    const группы = (((this.state && this.state.brandOrder) || {}).groups || []).filter(g => g && Array.isArray(g.brands));
+    const группаБренда = имя => {
+      const i = группы.findIndex(g => g.brands.indexOf(имя) >= 0);
+      return i < 0 ? { ранг: группы.length, ключ: "" } : { ранг: i, ключ: String(группы[i].key || "") };
+    };
+    return Object.keys(позиций)
+      .filter(имя => позиций[имя] > 0 && L[имя] && R[имя] > 0)
+      .filter(имя => ТОЛЬКО_ЧИСТЫЙ.indexOf(имя) < 0 || !!(чистые.logos || {})[имя])
+      .sort((a, b) => (группаБренда(a).ранг - группаБренда(b).ранг) || a.localeCompare(b, "en", { sensitivity: "base" }))
+      .map(имя => {
+        const r = R[имя], h = Math.sqrt(ПЛОЩАДЬ / r);
+        return {
+          prio: группаБренда(имя).ключ,
+          name: имя,
+          href: "/brendy?b=" + encodeURIComponent(имя),
+          logo: L[имя],
+          w: Math.round(h * r),
+          h: Math.round(h)
+        };
+      });
+  }
+
+  icon(paths, color, size) {
+    return React.createElement("svg", {
+      viewBox: "0 0 24 24", width: size || 28, height: size || 28, fill: "none",
+      stroke: color, strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round",
+      style: { display: "block" },
+      dangerouslySetInnerHTML: { __html: paths }
+    });
+  }
+
+  componentDidUpdate() {
+    this.подключитьЛенту();
+    const сезонные = this.сезонныеГруппы();
+    if (сезонные.length) this.фотоHERO(сезонные[0]);
+    if (!window.PHOTO_LOCAL_SET) {
+      if (!this.__waitPhoto) {
+        this.__waitPhoto = true;
+        (window.PHOTO_READY || Promise.resolve()).then(() => this.forceUpdate());
+      }
+      return;
+    }
+    [this.brandsRef.current, this.hitsRef.current].forEach(bb => {
+      if (bb) bb.querySelectorAll("img[data-url]").forEach(el => {
+        const u = el.getAttribute("data-url");
+        if (!u || u.indexOf("{{") >= 0 || el.getAttribute("src") === u) return;
+        el.onerror = () => { el.style.display = "none"; };
+        el.style.display = "";
+        el.setAttribute("src", u);
+      });
+    });
+    Object.keys(this.previewRefs).forEach(k => {
+      const box = this.previewRefs[k].current;
+      if (!box) return;
+      box.querySelectorAll("img[data-url]").forEach(el => {
+        const u = el.getAttribute("data-url");
+        if (!u || u.indexOf("{{") >= 0 || el.getAttribute("src") === u) return;
+        el.onerror = () => { el.style.display = "none"; };
+        el.setAttribute("src", u);
+      });
+    });
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.__shotTimer);
+    window.removeEventListener("th-cart", this.__onCart);
+    window.removeEventListener("keydown", this.__onKey);
+    window.removeEventListener("resize", this.__navEnd);
+    if (this.__navEl) this.__navEl.removeEventListener("scroll", this.__navEnd);
+  }
+
+  // Лента разделов на телефоне: у конца ленты гаснут подсказки «листай дальше»
+  // (атрибут data-end на обёртке ленты, стили — в helmet).
+  подключитьЛенту() {
+    const лента = this.navRef.current;
+    if (!лента || this.__navEl === лента) return;
+    if (this.__navEl) this.__navEl.removeEventListener("scroll", this.__navEnd);
+    this.__navEl = лента;
+    лента.addEventListener("scroll", this.__navEnd, { passive: true });
+    this.__navEnd();
+  }
+
+  // Меню на телефоне длиной в пару экранов: после «Свернуть» возвращаем к шапке.
+  закрытьМеню() {
+    this.setState({ menuOpen: false });
+    const шапка = document.querySelector("[data-th-hdr]");
+    if (шапка && шапка.getBoundingClientRect().top < 0) шапка.scrollIntoView({ block: "start" });
+  }
+
+  // Один H1 на странице. H1 первого экрана рисует этот блок, а «Климатическая техника
+  // в Алматы» приходит серверным SEO-разделом Tilda — для робота без JS он и остаётся
+  // единственным H1. В браузере серверный заголовок понижаем до div: текст и вид те же,
+  // второго заголовка первого уровня нет. Тот же приём, что у /katalog (головаПодГруппу).
+  // Только когда раздел лежит ВНЕ блока редизайна: в локальном просмотре он внутри
+  // разметки шаблонизатора, и подменять там узел нельзя.
+  одинH1() {
+    try {
+      const общий = document.querySelector("[data-th-seo] h1");
+      if (!общий || !document.querySelector("[data-th-page]") || общий.closest("[data-th-page]")) return;
+      const низший = document.createElement("div");
+      низший.setAttribute("style", общий.getAttribute("style") || "");
+      низший.setAttribute("data-th-was-h1", "1");
+      низший.innerHTML = общий.innerHTML;
+      общий.parentNode.replaceChild(низший, общий);
+    } catch (e) { /* заголовок не имеет права ронять страницу */ }
+  }
+
+  componentDidMount() {
+    this.одинH1();
+    this.__navEnd = () => {
+      const лента = this.__navEl;
+      if (!лента || !лента.parentElement) return;
+      if (лента.scrollLeft + лента.clientWidth >= лента.scrollWidth - 4) лента.parentElement.setAttribute("data-end", "1");
+      else лента.parentElement.removeAttribute("data-end");
+    };
+    window.addEventListener("resize", this.__navEnd);
+    this.подключитьЛенту();
+    this.__onKey = e => { if (e.key === "Escape" && this.state.menuOpen) this.закрытьМеню(); };
+    window.addEventListener("keydown", this.__onKey);
+    // системная настройка «меньше движения» и скрытая вкладка отменяют смену кадров
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) {
+      this.__shotTimer = setInterval(() => {
+        if (document.hidden) return;
+        this.setState({ fading: true });
+        setTimeout(() => this.setState({ shot: (this.state.shot || 0) + 1, fading: false }), 320);
+      }, 4000);
+    }
+    this.__onCart = () => this.setState({ cartN: window.CART ? window.CART.count() : 0 });
+    window.addEventListener("th-cart", this.__onCart);
+    this.__onCart();
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => this.setState({ idx: d && (d.groups || d) })).catch(() => {});
+    // data/bytovye.json (≈550 КБ) больше не грузим: он был нужен только цене промо FreshIN,
+    // которого на главной нет с 15.09.2026. Статьи — для ленты базы знаний и «Как выбрать».
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/articles.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(articles => this.setState({ articles })).catch(() => {});
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/dir-preview.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(preview => this.setState({ preview })).catch(() => {});
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/brands-top.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(brands => this.setState({ brands })).catch(() => {});
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/brand-logos.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(logos => this.setState({ logos })).catch(() => {});
+    // чистые варианты официальных логотипов (раунд 2): плитки брендов ждут и этот файл,
+    // чтобы порядок не перестраивался на глазах
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/brand-logos-clean.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(c => this.setState({ logosClean: c || {}, logosCleanReady: true })).catch(() => this.setState({ logosClean: {}, logosCleanReady: true }));
+    // порядок групп брендов (раунд 3); сбой — алфавит, но плитки не ждут вечно
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/brand-order-home.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(o => this.setState({ brandOrder: o || {}, brandOrderReady: true })).catch(() => this.setState({ brandOrder: {}, brandOrderReady: true }));
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/proektnye.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(proekt => this.setState({ proekt })).catch(() => {});
+    fetch("https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/brand-logo-ratio.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(logoRatio => this.setState({ logoRatio })).catch(() => {});
+  }
+
+
+  g(slug) {
+    return ((this.state && this.state.idx) || []).find(x => x.slug === slug) || null;
+  }
+
+  cnt(slug) {
+    const g = this.g(slug);
+    return g ? this.fmt(g.count) : "—";
+  }
+
+  plural(n, one, few, many) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return n + " " + one;
+    if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return n + " " + few;
+    return n + " " + many;
+  }
+
+  // Разряды в числах. На Главной они стояли только у цен (одна строка), а счётчики
+  // печатались голыми: в герое было «3347 позиций в каталоге». На остальных страницах
+  // редизайна разрядка есть везде — приводим к общему виду. Тонкий пробел, как в каталоге.
+  fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+  heroStats() {
+    const idx = (this.state && this.state.idx) || [];
+    const total = idx.reduce((n, g) => n + g.count, 0);
+    const stock = idx.reduce((n, g) => n + g.inStock, 0);
+    const brands = new Set();
+    idx.forEach(g => (g.brandList || []).forEach(b => brands.add(b)));
+    const tail = (n, one, few, many) => this.plural(n, one, few, many).replace(String(n) + " ", "");
+    return total
+      ? [
+          { v: this.fmt(total), k: tail(total, "позиция", "позиции", "позиций") + " в каталоге" },
+          { v: this.fmt(idx.length), k: tail(idx.length, "группа", "группы", "групп") + " техники" },
+          { v: this.fmt(brands.size), k: tail(brands.size, "бренд", "бренда", "брендов") }
+        ]
+      : [{ v: "—", k: "загружаем каталог" }, { v: "—", k: "" }, { v: "—", k: "" }];
+  }
+
+  // пункт мегаменю с подкатегориями из данных
+  mi(label, slug) {
+    const g = this.g(slug);
+    return {
+      label,
+      count: g ? this.fmt(g.count) : "",
+      href: "/katalog?g=" + slug,
+      subs: g && (g.subs || []).length > 1
+        ? g.subs.filter(s => s.name.toLowerCase() !== label.toLowerCase() && this.своя(slug, s)).slice(0, 5).map(s => ({
+            label: s.name,
+            n: s.n,
+            href: "/katalog?g=" + slug + "&sub=" + encodeURIComponent(s.name)
+          }))
+        : []
+    };
+  }
+
+  ventLink() { return this.dirLink(["ventilyaciya", "osushiteli", "ventilyatory-prom", "rekuperatory"]); }
+  heatLink() { return this.dirLink(["radiatory", "teplovye-pushki", "teplovye-zavesy", "infrakrasnye-obogrevateli", "vodyanye-teploventilyatory", "kaminy", "obogrevateli", "teplovye-nasosy"]); }
+
+  dirLink(slugs) {
+    return "В каталог →";
+  }
+
+  renderVals() {
+    // логотипы из справочника: одна точка правки вместо словарей в каждой странице
+    const LOGOS = (this.state && this.state.logos) || {};
+    const RATIO = (this.state && this.state.logoRatio) || {};
+    const leadOk = String(this.state.leadName || "").trim().length > 1
+      && String(this.state.leadPhone || "").replace(/[^\d]/g, "").length >= 10;
+    const P = {
+      snow: '<path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5"/><path d="M12 6.6l2.4-2.4M12 6.6L9.6 4.2M12 17.4l2.4 2.4M12 17.4l-2.4 2.4M6.6 9.3L3.4 8.4M6.6 14.7l-3.2.9M17.4 9.3l3.2-.9M17.4 14.7l3.2.9"/>',
+      wind: '<circle cx="12" cy="12" r="2.1"/><path d="M12 9.9V5.4a2.6 2.6 0 1 1 2.6 2.6H12M14.1 12h4.5a2.6 2.6 0 1 1-2.6 2.6V12M12 14.1v4.5a2.6 2.6 0 1 1-2.6-2.6H12M9.9 12H5.4a2.6 2.6 0 1 1 2.6-2.6V12"/>',
+      flame: '<path d="M12 2.6c3.4 4.2 5.2 6.7 5.2 9.6a5.2 5.2 0 0 1-10.4 0c0-2.1 1-3.5 2.4-5"/><path d="M12 20a2.6 2.6 0 0 0 2.6-2.6c0-1.4-.9-2.2-2.6-4.2-1.7 2-2.6 2.8-2.6 4.2A2.6 2.6 0 0 0 12 20z"/>',
+      drop: '<path d="M12 3.2c2.9 3.7 5.2 6.8 5.2 9.7a5.2 5.2 0 0 1-10.4 0c0-2.9 2.3-6 5.2-9.7z"/><path d="M9.6 13.4a2.4 2.4 0 0 0 2.4 2.4"/>',
+      // 30.08.2026: направление «Автономное питание». Молния, а не батарея:
+      // в направлении не только накопители, но и панели с зарядными устройствами.
+      bolt: '<path d="M13 2.6 4.8 13.4h6L11 21.4l8.2-10.8h-6z"/>'
+    };
+
+
+    // свойство редактора showPromo теперь включает блок «Хиты сезона»: имя оставлено,
+    // чтобы не ломать сохранённые настройки страницы
+    const showPromo = this.props.showPromo ?? true;
+    const хиты = this.блокХитов();
+    const плитки = (this.state.logos && this.state.logosCleanReady && this.state.brandOrderReady) ? this.плиткиБрендов(LOGOS, RATIO) : [];
+
+    return {
+      menuOpen: this.state.menuOpen,
+      menuClosed: !this.state.menuOpen,
+      menuLabel: this.state.menuOpen ? "Закрыть" : "Каталог",
+      menuAria: this.state.menuOpen ? "true" : "false",
+      cartLabel: (this.state.cartN || 0) ? "Корзина · " + this.state.cartN : "Корзина",
+      cartN: this.state.cartN || 0,
+      cartHas: (this.state.cartN || 0) > 0,
+      menuBg: this.state.menuOpen ? "#0066FF" : "#0066FF",
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.закрытьМеню(),
+      navRef: this.navRef,
+      navMore: () => {
+        const лента = this.navRef.current;
+        if (лента) лента.scrollBy({ left: Math.round(лента.clientWidth * 0.7), behavior: "smooth" });
+      },
+      // кнопка сезона в герое ведёт к «Хитам сезона» на этой же странице
+      heroSeasonCta: "Хиты сезона ↓",
+      toHits: e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const блок = document.getElementById("hity");
+        // данных каталога ещё нет или блок хитов не показан — ведём в каталог, а не в пустоту
+        if (!блок) { window.location.href = "/katalog"; return; }
+        блок.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+      showHits: !!(showPromo && хиты.show),
+      hitsTitle: хиты.title || "",
+      heroBadge: хиты.badge || "",
+      heroTitle: хиты.heroTitle || "",
+      heroHref: хиты.heroHref || "/katalog",
+      heroSubs: хиты.heroSubs || [],
+      heroHasArticle: !!хиты.heroHasArticle,
+      heroArticleHref: хиты.heroArticleHref || "",
+      heroImg: this.state.hitImg || "",
+      heroImgDisplay: this.state.hitImg ? "flex" : "none",
+      hitP0: хиты.p0 || [],
+      hitP1: хиты.p1 || [],
+      hasP1: !!(хиты.p1 && хиты.p1.length),
+      hitsRef: this.hitsRef,
+
+      menu: [
+        {
+          title: "Кондиционирование", color: "#0066FF", icon: this.icon(P.snow, "#0066FF", 22),
+          items: [
+            this.mi("Бытовые сплит-системы", "bytovye"),
+            this.mi("Полупромышленные", "poluprom"),
+            { label: "Мультисплит-системы", count: "конструктор", href: "/multisplit", subs: [] },
+            this.mi("Мобильные", "mobilnye"),
+            this.mi("Промышленные мобильные", "prom-mobilnye"),
+            this.mi("Воздухоохладители", "vozduhoohladiteli")
+          ]
+        },
+        {
+          title: "Отопление", color: "#F75B06", icon: this.icon(P.flame, "#F75B06", 22),
+          items: [
+            this.mi("Радиаторы Royal Thermo", "radiatory"),
+            this.mi("Тепловые пушки", "teplovye-pushki"),
+            this.mi("Тепловые завесы", "teplovye-zavesy"),
+            this.mi("Инфракрасные обогреватели", "infrakrasnye-obogrevateli"),
+            this.mi("Водяные тепловентиляторы", "vodyanye-teploventilyatory"),
+            this.mi("Камины и электроочаги", "kaminy"),
+            this.mi("Конвекторы и обогреватели", "obogrevateli"),
+            this.mi("Тепловые насосы", "teplovye-nasosy")
+          ]
+        },
+        {
+          title: "Вентиляция", color: "#0F96E6", icon: this.icon(P.wind, "#0F96E6", 22),
+          items: [
+            this.mi("Приточные и приточно-вытяжные установки", "ventilyaciya"),
+            this.mi("Промышленные вентиляторы", "ventilyatory-prom"),
+            this.mi("Осушители воздуха", "osushiteli"),
+            // 96 позиций увлажнителей не было ни в меню, ни в карточке направления:
+            // группа есть в index.json, а ссылки на неё не вело ниоткуда.
+            // У обоих лидеров влажность — свой раздел: «Системы регулирования
+            // влажности» у БРИЗа, «Увлажнители, очистители и рециркуляторы» у Русклимата.
+            this.mi("Промышленные увлажнители", "uvlazhniteli"),
+            // рекуператоры — подкатегория вентиляции, отдельной группы нет:
+            // прежний адрес ?g=rekuperatory открывал пустую выдачу
+            { label: "Рекуператоры", count: "5", href: "/katalog?g=ventilyaciya&sub=" + encodeURIComponent("Рекуператоры"), subs: [] }
+          ]
+        },
+        {
+          // очистка воды — не нагрев воды: покупатель фильтра не станет искать его
+          // под словом «Водонагрев». У Русклимата «Фильтры для очистки воды», у БРИЗа
+          // «Системы водоочистки» вынесены отдельными разделами; у нас их 46 позиций
+          // против 242 — на отдельное направление мало, поэтому названы оба слова.
+          // 15.09.2026: «Водонагрев» → «Водонагреватели» — одно слово с полосой разделов.
+          title: "Водонагреватели и водоочистка", color: "#0066FF", icon: this.icon(P.drop, "#0066FF", 22),
+          items: [
+            this.mi("Водонагреватели и бойлеры", "vodonagrevateli"),
+            this.mi("Водоочистка и фильтры", "vodoochistka")
+          ]
+        },
+        {
+          // 30.08.2026: шестое направление. Не климатическое — поэтому отдельным
+          // пунктом, а не подразделом: покупатель зарядной станции не пойдёт
+          // искать её под «Отоплением». Группа одна, подкатегории подтянутся
+          // из данных сами (mi() берёт subs из index.json).
+          title: "Автономное питание", color: "#1F9D55", icon: this.icon(P.bolt, "#1F9D55", 22),
+          items: [
+            this.mi("Зарядные станции и солнечные панели", "avtonomnoe-pitanie")
+          ]
+        },
+        {
+          // проектные группы каталога: без них 78 позиций не открывались ни из меню, ни с главной
+          // каталожные проектные группы — покупка штукой по цене; расчёт под объект живёт отдельной страницей
+          title: "VRF, фанкойлы, чиллеры", color: "#5A3E9C", icon: this.icon(P.snow, "#5A3E9C", 22),
+          items: [
+            this.mi("VRF и мини-VRF", "mini-vrf"),
+            this.mi("Фанкойлы", "fankoyly"),
+            this.mi("Чиллеры", "chillery"),
+            this.mi("Прецизионные кондиционеры", "precizionnye"),
+            { label: "Расчёт под объект", count: "спецификация", href: "/proekt", subs: [] }
+          ]
+        }
+      ],
+
+
+      heroStats: this.heroStats(),
+      // проектные позиции считаются под объект и в счётчик каталога не входят
+      proektNote: (() => {
+        // считаем только те позиции под объект, которых нет в каталожной выдаче:
+        // 17 моделей AUX есть и там и там, дважды их складывать нельзя
+        const p = this.state.proekt || {};
+        return (p.uniq || 0) ? "Также под объект — VRF, чиллеры, фанкойлы и ПВУ: состав и цена по проекту" : "";
+      })(),
+      // навполоса и карточки берут направления из одного источника — иначе расходятся
+      // кнопка и строка героя берут одно и то же поле uniq: 143 включают 17 моделей из каталога
+      proektLink: "Смотреть →",
+      navStrip: [
+        { label: "Кондиционирование", href: "/katalog?g=bytovye" },
+        { label: "Отопление", href: "/katalog?g=radiatory" },
+        { label: "Вентиляция", href: "/katalog?g=ventilyaciya" },
+        { label: "Водонагреватели", href: "/katalog?g=vodonagrevateli" },
+        // проектные системы стоят после четырёх бытовых направлений, а не вторыми:
+        // их выбирает проектировщик, а не частный покупатель. Так же у Русклимата —
+        // «Системы промышленного кондиционирования» 22-я из 26 категорий каталога.
+        { label: "Проектные системы", href: "/proekt" },
+        { label: "Доставка и оплата", href: "/kontakty#dostavka" },
+        { label: "Монтаж и сервис", href: "/uslugi" },
+        { label: "Отзывы", href: "/otzyvy" },
+        { label: "Контакты", href: "/kontakty#kontakty" },
+        { label: "B2B и госзакупки", href: "/b2b" }
+      ].map(n => Object.assign({ color: /^B2B/.test(n.label) ? "#0066FF" : "#1A1A1A" }, n)),
+      brandsRef: this.brandsRef,
+      // быстрый запрос уходит в WhatsApp с заполненным текстом: бэкенда у сайта нет
+      leadName: this.state.leadName || "",
+      leadPhone: this.state.leadPhone || "",
+      onLeadName: e => this.setState({ leadName: e.target.value }),
+      onLeadPhone: e => this.setState({ leadPhone: e.target.value }),
+      leadHref: leadOk
+        ? "https://wa.me/77000369369?text=" + encodeURIComponent(
+            "Здравствуйте! " + (this.state.leadName || "").trim() + ", телефон " + (this.state.leadPhone || "").trim()
+            + ". Прошу подобрать климатическую технику.")
+        : "",
+      // КП для организаций — тем же каналом, что быстрый запрос: бэкенда у сайта нет
+      kpHref: "https://wa.me/77000369369?text=" + encodeURIComponent(
+        "Здравствуйте! Нужно коммерческое предложение (КП) для организации. Задача и объект: "),
+      // без имени и телефона переход не даём: подпись обещает валидацию
+      leadClick: e => { if (!leadOk) e.preventDefault(); },
+      leadCursor: leadOk ? "pointer" : "not-allowed",
+      leadBg: leadOk ? "#0066FF" : "#8FB6E4",
+      leadLabel: leadOk ? "Отправить запрос" : "Заполните имя и телефон",
+      leadNote: leadOk
+        ? "Запрос откроется в WhatsApp с вашими данными — останется нажать «Отправить»."
+        : "Перезвоним в рабочее время. Можно просто позвонить — номер выше.",
+      // полоса брендов вместо бегущей строки: статично, кликабельно, из данных
+      brands: плитки,
+      brandsOpen: this.state.brandsOpen ? "1" : "0",
+      brandsMore: плитки.length > 12,
+      brandsMoreLabel: this.state.brandsOpen ? "Свернуть" : "Ещё " + this.plural(плитки.length - 12, "бренд", "бренда", "брендов"),
+      toggleBrands: () => this.setState({ brandsOpen: !this.state.brandsOpen }),
+      directionsList: this.orderDirs([
+        { key: "climate", title: "Кондиционирование", tint: "#E9F4FF", sub: "Бытовые, полупром, мультисплит, мобильные", link: this.dirLink(["bytovye", "poluprom", "multisplit", "mobilnye", "prom-mobilnye", "vozduhoohladiteli"]), href: "/katalog?g=bytovye", color: "#0066FF", linkColor: "#0066FF", icon: this.icon(P.snow, "#0066FF", 22) },
+        { key: "heat", title: "Отопление", tint: "#FDECEA", sub: "Радиаторы, пушки, завесы, ИК-обогреватели, камины", link: this.heatLink(), href: "/katalog?g=radiatory", color: "#F75B06", linkColor: "#0066FF", icon: this.icon(P.flame, "#F75B06", 22) },
+        { key: "vent", title: "Вентиляция", tint: "#EAF6FE", sub: "Приточные установки, рекуператоры, вентиляторы, осушители", link: this.ventLink(), href: "/katalog?g=ventilyaciya", color: "#0F96E6", linkColor: "#0066FF", icon: this.icon(P.wind, "#0F96E6", 22) },
+        { key: "water", title: "Водонагреватели и водоочистка", tint: "#E8EEFA", sub: "Накопительные, проточные, газовые колонки, фильтры и осмос", link: this.dirLink(["vodonagrevateli", "vodoochistka"]), href: "/katalog?g=vodonagrevateli", color: "#0066FF", linkColor: "#0066FF", icon: this.icon(P.drop, "#0066FF", 22) },
+        // 30.08.2026: шестое направление EcoFlow. Не климатическое — своя карточка,
+        // а не строка внутри чужой: покупатель зарядной станции не ищет её в отоплении.
+        { key: "power", title: "Автономное питание", tint: "#E8F6EE", sub: "Зарядные станции, солнечные панели, батареи, повербанки", link: this.dirLink(["avtonomnoe-pitanie"]), href: "/katalog?g=avtonomnoe-pitanie", color: "#1F9D55", linkColor: "#0066FF", icon: this.icon(P.bolt, "#1F9D55", 22) }
+      ]),
+
+      // href у каждой карточки — адрес самой статьи (до 28.08.2026 все вели на оглавление).
+      // С 15.09.2026 четыре зашитые статьи про приток заменены лентой из данных: лентаЗнаний().
+      articles: this.лентаЗнаний()
+    };
+  }
+}
+</script>
