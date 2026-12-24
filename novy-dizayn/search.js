@@ -179,11 +179,15 @@
     return s;
   }
 
+  /* Название раздела, которого нет ни в названии, ни в артикуле товара: без этих
+     слов «mini-VRF» не находил ни одной из позиций группы (24.12.2026). */
+  var GROUP_WORDS = { "mini-vrf": "mini vrf мини врф minivrf минивrf" };
+
   function prepare(d) {
     var f = {};
     d.fields.forEach(function (name, i) { f[name] = i; });
     var keys = d.rows.map(function (r) {
-      return keysOf(r[f.s], r[f.n], (r[f.b] || "") + " " + (r[f.sub] || ""));
+      return keysOf(r[f.s], r[f.n], (r[f.b] || "") + " " + (r[f.sub] || "") + " " + (GROUP_WORDS[r[f.g]] || ""));
     });
     IDX = { f: f, rows: d.rows, keys: keys, updated: d.updated };
     return IDX;
