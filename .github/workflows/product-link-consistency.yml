@@ -5,12 +5,20 @@ on:
     paths:
       - 'novy-dizayn/data/**'
       - 'novy-dizayn/check-product-maps.py'
+      - 'novy-dizayn/cart.js'
+      - 'novy-dizayn/blocks/korzina.txt'
+      - 'novy-dizayn/check-cart-services.js'
+      - 'novy-dizayn/th-tproduct-links.js'
       - '.github/workflows/product-link-consistency.yml'
   push:
     branches: [main]
     paths:
       - 'novy-dizayn/data/**'
       - 'novy-dizayn/check-product-maps.py'
+      - 'novy-dizayn/cart.js'
+      - 'novy-dizayn/blocks/korzina.txt'
+      - 'novy-dizayn/check-cart-services.js'
+      - 'novy-dizayn/th-tproduct-links.js'
       - '.github/workflows/product-link-consistency.yml'
   workflow_dispatch:
 
@@ -38,3 +46,6 @@ jobs:
           else
             python3 novy-dizayn/check-product-maps.py
           fi
+
+      - name: Test cart services and order payload
+        run: node novy-dizayn/check-cart-services.js
