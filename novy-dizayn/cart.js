@@ -129,7 +129,50 @@
     return pricedList().reduce(function (n, x) { return n + (x.p || 0) * (x.q || 1); }, 0);
   }
 
+  // Services follow the equipment, not the checkout page. Unknown equipment is opt-in via comment.
+  function servicePlan(list) {
+    var standard = [], mount = [], kit = [];
+    (list || []).forEach(function (x) {
+      var g = x.g || "", n = String(x.n || "").toLowerCase(), t = String(x.t || "").toLowerCase();
+      var label = t + " " + n;
+      if (x.acc === true || x.acc === 1 || x.acc === "1" ||
+          /^(аксессуар|комплектующ|пульт|декоративная панель|блок управления|разветвитель)/i.test(t) ||
+          /^(hepa|пульт|декоративная панель|блок управления|разветвитель|кронштейн|соединительный комплект)/i.test(n)) return;
+      var completeSplit = (g === "bytovye" || g === "poluprom") &&
+          /^(кондиционер|сплит-система)/i.test(n) && !/внутренний блок|наружный блок|мобильный/.test(label);
+      var wall = completeSplit && g === "bytovye" && (/настенн/.test(label));
+      if (wall) standard.push(x);
+      if (completeSplit && !/комплектуется медными трубами|трубы в комплекте|с медными трубами/.test(n)) kit.push(x);
+      if (completeSplit ||
+          (g === "poluprom" && /канальный|кассетный|консольный|напольно-потолочный|колонный/.test(t)) ||
+          (g === "mini-vrf" || g === "multisplit") && /блок|наружный модуль/.test(label) ||
+          ["chillery","fankoyly","precizionnye","radiatory","teplovye-nasosy","teplovye-zavesy","vodonagrevateli","vodyanye-teploventilyatory"].indexOf(g) >= 0 ||
+          g === "ventilyaciya" && /вентилятор|бризер|установка|рекуператор/.test(n) ||
+          g === "vodoochistka" && /обратного осмоса|ультрафильтрации|пурифайер|фильтр магистральный/.test(n) ||
+          g === "obogrevateli" && /конвектор/.test(label) ||
+          g === "infrakrasnye-obogrevateli" && /электрическ/.test(label) && !/газов/.test(label) ||
+          g === "osushiteli" && /для бассейна|промышленный/.test(label) && !/бытовой|полупромышленный/.test(label) ||
+          g === "teplovye-pushki" && /подвесной/.test(label)) mount.push(x);
+    });
+    return { mountItems: mount, kitItems: kit, onlyStandard: !!list.length && standard.length === list.length };
+  }
+
+  function serviceScope(items) {
+    return items.map(function (x) { return (x.s || x.n) + " × " + (x.q || 1); }).join(", ");
+  }
+
+  function serviceLines(form, list) {
+    var plan = servicePlan(list);
+    return {
+      mount: form.mount && plan.mountItems.length
+        ? (form.mountLine || (plan.onlyStandard ? "Нужен монтаж под ключ (считается после замера)." : "Уточнить монтаж / подключение.")) + " Позиции: " + serviceScope(plan.mountItems) : "",
+      kit: form.kit && plan.kitItems.length
+        ? "Нужен соединительный комплект и трасса. Позиции: " + serviceScope(plan.kitItems) : ""
+    };
+  }
+
   var CART = {
+    servicePlan: servicePlan,
     list: function () { return pricedList(); },
     count: count,
     total: total,
@@ -148,7 +191,8 @@
         list.push({
           sl: item.sl || "", s: item.s || "", n: item.n || "", b: item.b || "",
           g: item.g || item.group || "", p: item.p || 0, pt: item.pt || "",
-          i: item.i || "", st: item.st || "", q: qty || 1
+          i: item.i || "", st: item.st || "", q: qty || 1,
+          t: item.t || "", sub: item.sub || "", acc: item.acc || 0
         });
       }
       write(list);
@@ -202,7 +246,7 @@
         var sales = (loadedData[1] && loadedData[1].items) || {};
         var byGroup = {}, loaded = {};
         packs.forEach(function (p) { byGroup[p.g] = p.items; loaded[p.g] = p.ok; });
-        var changed = [];
+        var changed = [], metaChanged = false;
         var next = list.map(function (x) {
           // группа не загрузилась — молчим. Сказать «позиции больше нет в каталоге»
           // из-за оборванной сети значит соврать клиенту про его же заказ.
@@ -226,9 +270,11 @@
             y.st = cur.st;
           }
           y.i = cur.i || y.i;
+          y.t = cur.t || ""; y.sub = cur.sub || ""; y.acc = cur.acc || 0;
+          if (y.t !== x.t || y.sub !== x.sub || y.acc !== x.acc) metaChanged = true;
           return y;
         });
-        if (changed.length) write(next);
+        if (changed.length || metaChanged) write(next);
         return { list: next, changed: changed };
       });
     },
@@ -257,10 +303,9 @@
       if (list.length) lines.push("Оборудование итого: " + fmt(total()) + " ₸ с НДС.");
       // Монтаж пишем по-разному: там, где своей бригады нет, обещать «после замера»
       // нельзя — замерять некому. Менеджер должен увидеть это в первой же строке.
-      if (form.mount) {
-        lines.push(form.mountLine || "Нужен монтаж под ключ (считается после замера).");
-      }
-      if (form.kit) lines.push("Нужен соединительный комплект и трасса.");
+      var services = serviceLines(form, list);
+      if (services.mount) lines.push(services.mount);
+      if (services.kit) lines.push(services.kit);
       if (form.delivery) lines.push("Доставка: " + form.delivery + ".");
       // Рассрочка дороже розницы на коэффициент каталога (×1,175). В заказ уходят обе
       // суммы: со сплошной розницей менеджер выставит счёт, где комиссия банка съест маржу.
@@ -304,7 +349,8 @@
      *  заказ должен уйти в WhatsApp в любом случае. */
     submitOrder: function (form) {
       form = form || {};
-      var items = pricedList().map(function (x) {
+      var list = pricedList(), services = serviceLines(form, list);
+      var items = list.map(function (x) {
         return {
           art: x.s || "", name: x.n || "", brand: x.b || "",
           group: x.g || "", sub: x.sub || "",
@@ -321,8 +367,7 @@
                   form.delivery ? "Доставка: " + form.delivery : "",
                   form.payment ? "Оплата: " + form.payment : "",
                   form.instTotal ? "В рассрочку: " + form.instTotal : "",
-                  form.mount ? (form.mountAsk ? "Нужен монтаж — исполнителя в городе подтвердить" : "Нужен монтаж") : "",
-                  form.kit ? "Нужен комплект" : ""]
+                  services.mount, services.kit]
                  .filter(Boolean).join("; "),
         items: items,
         src: (typeof location !== "undefined" ? location.pathname : ""),
