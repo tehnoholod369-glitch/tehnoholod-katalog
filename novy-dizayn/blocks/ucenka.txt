@@ -316,8 +316,7 @@ class Component extends DCLogic {
           // и не нашла бы в них модель — поэтому оба параметра обязательны.
           hasCard: !!(it.sl && it.grp),
           card: (it.sl && it.grp)
-            ? ("/tovar?g=" + encodeURIComponent(it.grp)
-               + "&sl=" + encodeURIComponent(it.sl))
+            ? (window.THProductRoutes ? window.THProductRoutes.href(it.grp, it.sl) : ("/tovar?g=" + encodeURIComponent(it.grp || "") + "&sl=" + encodeURIComponent(it.sl || "")))
             : "",
           wa: this.wa(it)
         });

@@ -278,8 +278,31 @@
     if (!итог) fail("страница не отрисовалась за " + (ПРЕДЕЛ_МС / 1000) + " с");
   }, ПРЕДЕЛ_МС);
 
-  взятьБлок(1)
-    .then(function (html) {
+  // Route registry is a build artifact derived from the same catalog and URL mappings.
+  // Global Tilda head may preload it; page loader waits before rendering links.
+  function loadProductRoutes() {
+    if (window.THProductRoutes) return Promise.resolve();
+    if (window.THProductRoutesReady) return window.THProductRoutesReady;
+    window.THProductRoutesReady = new Promise(function (done) {
+      var script = document.querySelector('script[src*="product-routes.generated.js"]');
+      var create = !script;
+      if (create) {
+        script = document.createElement("script");
+        script.src = window.TH_PRODUCT_ROUTES_SRC || "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/product-routes.generated.js";
+        script.async = false;
+      }
+      var timer = setTimeout(done, 8000);
+      function finish() { clearTimeout(timer); done(); }
+      script.addEventListener("load", finish, { once: true });
+      script.addEventListener("error", finish, { once: true });
+      if (create) document.head.appendChild(script);
+    });
+    return window.THProductRoutesReady;
+  }
+
+  Promise.all([взятьБлок(1), loadProductRoutes()])
+    .then(function (results) {
+      var html = results[0];
       // Блоки бывают двух видов:
       //  · страницы редизайна — внутри <x-dc>, их собирает support.js;
       //  · обычный HTML со своими скриптами — например калькулятор вентиляции,

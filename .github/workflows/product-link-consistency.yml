@@ -8,7 +8,8 @@ on:
       - 'novy-dizayn/cart.js'
       - 'novy-dizayn/blocks/korzina.txt'
       - 'novy-dizayn/check-cart-services.js'
-      - 'novy-dizayn/th-tproduct-links.js'
+      - 'novy-dizayn/*.js'
+      - 'novy-dizayn/blocks/**'
       - '.github/workflows/product-link-consistency.yml'
   push:
     branches: [main]
@@ -18,7 +19,8 @@ on:
       - 'novy-dizayn/cart.js'
       - 'novy-dizayn/blocks/korzina.txt'
       - 'novy-dizayn/check-cart-services.js'
-      - 'novy-dizayn/th-tproduct-links.js'
+      - 'novy-dizayn/*.js'
+      - 'novy-dizayn/blocks/**'
       - '.github/workflows/product-link-consistency.yml'
   workflow_dispatch:
 
@@ -49,3 +51,8 @@ jobs:
 
       - name: Test cart services and order payload
         run: node novy-dizayn/check-cart-services.js
+
+      - name: Validate shared product URL registry
+        run: |
+          node novy-dizayn/build-product-routes.js --check
+          node novy-dizayn/check-product-routes.js

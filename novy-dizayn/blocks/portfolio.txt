@@ -211,7 +211,7 @@ class Component extends DCLogic {
     const inSt = /налич/i.test(m.st || "");
     return {
       has: true,
-      href: "/tovar?g=" + m.g + (m.sl ? "&sl=" + m.sl : "") + "&i=" + (m.gi != null ? m.gi : 0),
+      href: m.sl ? (window.THProductRoutes ? window.THProductRoutes.href(m.g, m.sl) : ("/tovar?g=" + encodeURIComponent(m.g || "") + "&sl=" + encodeURIComponent(m.sl || ""))) : ("/katalog?g=" + encodeURIComponent(m.g || "")),
       img: (window.photoUrl ? window.photoUrl(m.i) : m.i || ""),
       brand: m.b,
       name: m.n.length > 54 ? m.n.slice(0, 54) + "…" : m.n,

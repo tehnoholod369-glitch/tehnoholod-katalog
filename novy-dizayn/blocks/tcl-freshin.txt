@@ -325,7 +325,7 @@ class Component extends DCLogic {
   cardHref(sku) {
     const list = this.state.bytovye || [];
     const i = list.findIndex(x => x.s === sku);
-    return i >= 0 ? "/tovar?g=bytovye&i=" + i : "/katalog?g=bytovye";
+    return i >= 0 && list[i].sl ? (window.THProductRoutes ? window.THProductRoutes.href("bytovye", list[i].sl) : ("/tovar?g=" + encodeURIComponent("bytovye" || "") + "&sl=" + encodeURIComponent(list[i].sl || ""))) : "/katalog?g=bytovye";
   }
 
   syncPhotos() {
@@ -364,7 +364,7 @@ class Component extends DCLogic {
     this.__ld = true;
     const ph = u => !u ? "" : /^https?:/.test(u) ? u : "https://img.tehnoholod369.kz/" + u.replace(/^\//, "");
     const data = { "@context": "https://schema.org", "@type": "ItemList", "name": "TCL FreshIN 3.0", "itemListElement": m.map((x, i) => {
-      const o = { "@type": "Product", "name": "Кондиционер TCL FreshIN 3.0 " + x.s, "sku": x.s, "brand": { "@type": "Brand", "name": "TCL" }, "image": ph(x.i), "url": "https://tehnoholod369.kz/tovar?g=bytovye&sl=" + x.sl };
+      const o = { "@type": "Product", "name": "Кондиционер TCL FreshIN 3.0 " + x.s, "sku": x.s, "brand": { "@type": "Brand", "name": "TCL" }, "image": ph(x.i), "url": "https://tehnoholod369.kz" + (window.THProductRoutes ? window.THProductRoutes.href("bytovye", x.sl) : ("/tovar?g=" + encodeURIComponent("bytovye" || "") + "&sl=" + encodeURIComponent(x.sl || ""))) };
       if (x.p) o.offers = { "@type": "Offer", "priceCurrency": "KZT", "price": String(x.p), "availability": /налич/i.test(x.st || "") ? "https://schema.org/InStock" : "https://schema.org/PreOrder", "url": o.url };
       return { "@type": "ListItem", "position": i + 1, "item": o };
     }) };

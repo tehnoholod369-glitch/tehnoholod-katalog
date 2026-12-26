@@ -277,8 +277,7 @@
 
   function href(row, f) {
     var g = row[f.g];
-    if (g === "multisplit") return "/multisplit";
-    return "/tovar?g=" + encodeURIComponent(g) + "&sl=" + encodeURIComponent(row[f.sl]);
+    return (window.THProductRoutes ? window.THProductRoutes.href(g, row[f.sl]) : ("/tovar?g=" + encodeURIComponent(g || "") + "&sl=" + encodeURIComponent(row[f.sl] || "")));
   }
 
   function money(n) {

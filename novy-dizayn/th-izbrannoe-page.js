@@ -47,7 +47,7 @@
     return "https://img.tehnoholod369.kz/" + s.replace(/^\/+/, "");
   }
   var ПРИ_ОШИБКЕ = ' onerror="this.onerror=null;var a=window.photoAlt&&window.photoAlt(this.src);if(a)this.src=a;"';
-  function адресМодели(x) { return "/tovar?g=" + encodeURIComponent(x.g) + "&sl=" + encodeURIComponent(x.sl); }
+  function адресМодели(x) { return (window.THProductRoutes ? window.THProductRoutes.href(x.g, x.sl) : ("/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || ""))); }
   function вКорзину(it, g) {
     if (window.CART && window.CART.add) window.CART.add(Object.assign({}, it, { g: g }), 1);
     try { window.dispatchEvent(new CustomEvent("th-cart")); } catch (e) {}
