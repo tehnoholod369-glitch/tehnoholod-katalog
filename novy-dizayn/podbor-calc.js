@@ -299,7 +299,7 @@
     return '<div class="' + cls + '">' + txt + "</div>";
   }
   function card(o) {
-    var x = o.x, m = x.m, href = "/tovar?g=" + (m.g || "bytovye") + "&sl=" + encodeURIComponent(m.sl);
+    var x = o.x, m = x.m, href = (window.THProductRoutes ? window.THProductRoutes.href((m.g || "bytovye"), m.sl) : ("/tovar?g=" + encodeURIComponent((m.g || "bytovye") || "") + "&sl=" + encodeURIComponent(m.sl || "")));
     var name = (m.b ? m.b + " " : "") + (m.nb || m.n);
     return '<article class="pkc-m' + (o.best ? " pkc-m--best" : "") + '"><a class="pkc-ph" href="' + href + '"><img src="' + esc(photo(m.i)) + '" alt="' + esc(name) + '" loading="lazy" onerror="this.style.display=\'none\'"></a>' +
       '<div class="pkc-tag' + (o.best ? " pkc-tag--best" : "") + '">' + esc(o.tag) + '</div><h3><a href="' + href + '">' + esc(name) + "</a></h3>" +
