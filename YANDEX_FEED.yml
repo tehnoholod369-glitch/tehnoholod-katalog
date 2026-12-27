@@ -16316,7 +16316,7 @@
         <name>EHR 800x500 - 30</name>
         <description>Канальный нагреватель SHUFT: модель EHR 800x500–30. Нагреватель электрический для прямоугольных каналов SHUFT EHR 800x500–30.</description>
       </offer>
-      <offer id="EHR 800x500 - 45" available="false">
+      <offer id="EHR 800x500 - 45" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-ehr-800x500-45</url>
         <price>631015</price>
         <currencyId>KZT</currencyId>
@@ -18549,7 +18549,7 @@
         <name>WHR 1000x500-2</name>
         <description>Канальный нагреватель SHUFT: модель WHR 1000x500–2. Нагреватель водяной для прямоугольных каналов SHUFT WHR 1000x500–2.</description>
       </offer>
-      <offer id="WHR 1000x500-3" available="false">
+      <offer id="WHR 1000x500-3" available="true">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-whr-1000x500-3</url>
         <price>491260</price>
         <currencyId>KZT</currencyId>
@@ -21565,7 +21565,7 @@
         <name>BWH/S 100 Cetrion Inox Inverter</name>
         <description>Накопительный водонагреватель Ballu, серия Cetrion Inox Inverter: объём 100 л, мощность 2 кВт, сухой ТЭН ×1, бак — нержавеющая сталь, нагрев до 75 °C, инверторное + Wi-Fi управление, Wi-Fi встроенный, монтаж — вертикальное/горизонтальное, настенная, класс защиты IPX4, корпус нержавеющая сталь, габариты В×Ш×Г 1075×555×350 мм, вес 22,6 кг, модель BWH/S 100 Cetrion Inox Inverter. Внутренний бак изготовлен из высококачественной нержавеющей стали с высоким содержанием антикоррозионных легирующих элементов, таких как хром и никель. Сталь с такими характеристиками более устойчива к коррозии и технологична при обработке, что обеспечивает долговечность и высокую надежность работы водонагревателей. Технология digital INVERTER Уникальная технология впервые реализованная в водонагревателях, направлена на снижение нагрузки на электрическую сеть и ТЭНы благодаря</description>
       </offer>
-      <offer id="BWH/S 30 Artendo DH" available="false">
+      <offer id="BWH/S 30 Artendo DH" available="true">
         <url>https://tehnoholod369.kz/tovar?g=vodonagrevateli&amp;sl=ballu-bwh-s-30-artendo-dh</url>
         <price>93590</price>
         <currencyId>KZT</currencyId>
@@ -24270,7 +24270,7 @@
         <name>Ballu BIH-APL-2.0-M</name>
         <description>Обогреватель инфракрасный электрический Ballu: тепловая мощность 2 кВт, на площадь до 40 м², нагревательный элемент панельный монолитный нагревательный элемент, длинные волны, ступени мощности 2,00 кВт, высота установки 4,5 м, механическое управление, термостат доп.опция, класс защиты IP20, питание 220–240 В, установка потолочная, габариты В×Ш×Г 4,5 × 120 × 26 мм, производство — Россия, модель Ballu BIH-APL-2,0-M. Обогреватель инфракрасный электрический Ballu BIH-APL-2,0-M. Основные показатели: тепловая мощность 2 кВт, обогрев помещений до 40 м², высота установки до 4,5 м. Нагрев: нагревательный элемент — панельный монолитный нагревательный элемент, тип волны — длинные волны. Управление: управление механическое, термостат — доп.опция. Безопасность: класс защиты IP20. Питание и монтаж: питание 220–240 В, установка — потолочная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BIH-APL-3.0-M" available="false">
+      <offer id="BIH-APL-3.0-M" available="true">
         <url>https://tehnoholod369.kz/tovar?g=infrakrasnye-obogrevateli&amp;sl=ballu-bih-apl-3-0-m</url>
         <price>60990</price>
         <currencyId>KZT</currencyId>
@@ -28373,7 +28373,7 @@
         <name>Радиатор BILINER B 350 Белый — 12 секц.</name>
         <description>Секционный радиатор BILINER B 350 Белый, 12 секц., теплоотдача ~1620 Вт.</description>
       </offer>
-      <offer id="RTBB335004" available="false">
+      <offer id="RTBB335004" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtbb335004</url>
         <price>32997</price>
         <currencyId>KZT</currencyId>
@@ -28384,7 +28384,7 @@
         <name>Радиатор BILINER B 350 Чёрный — 4 секц.</name>
         <description>Секционный радиатор BILINER B 350 Чёрный, 4 секц., теплоотдача ~540 Вт.</description>
       </offer>
-      <offer id="RTBB335006" available="false">
+      <offer id="RTBB335006" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtbb335006</url>
         <price>49496</price>
         <currencyId>KZT</currencyId>
@@ -28395,7 +28395,7 @@
         <name>Радиатор BILINER B 350 Чёрный — 6 секц.</name>
         <description>Секционный радиатор BILINER B 350 Чёрный, 6 секц., теплоотдача ~810 Вт.</description>
       </offer>
-      <offer id="RTBB335008" available="false">
+      <offer id="RTBB335008" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtbb335008</url>
         <price>65994</price>
         <currencyId>KZT</currencyId>
@@ -28406,7 +28406,7 @@
         <name>Радиатор BILINER B 350 Чёрный — 8 секц.</name>
         <description>Секционный радиатор BILINER B 350 Чёрный, 8 секц., теплоотдача ~1080 Вт.</description>
       </offer>
-      <offer id="RTBB335010" available="false">
+      <offer id="RTBB335010" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtbb335010</url>
         <price>82493</price>
         <currencyId>KZT</currencyId>
@@ -28417,7 +28417,7 @@
         <name>Радиатор BILINER B 350 Чёрный — 10 секц.</name>
         <description>Секционный радиатор BILINER B 350 Чёрный, 10 секц., теплоотдача ~1350 Вт.</description>
       </offer>
-      <offer id="RTBB335012" available="false">
+      <offer id="RTBB335012" available="true">
         <url>https://tehnoholod369.kz/tovar?g=radiatory&amp;sl=royal-thermo-rtbb335012</url>
         <price>98991</price>
         <currencyId>KZT</currencyId>
@@ -33877,7 +33877,7 @@
         <name>Ballu BHG-60</name>
         <description>Пушка тепловая газовая Ballu BHG-60. Основные показатели: тепловая мощность 53 кВт, производительность по воздуху 1000 м³/ч. Нагрев: топливо — пропан-бутан. Управление: управление механическое, термостат — отсутствует. Безопасность: защита от перегрева, контроль наличия пламени, класс защиты IP10. Питание и монтаж: питание 220–240 В, уровень шума 40 дБ, установка — напольная. Гарантия: гарантия производителя 2 года, страна производства — Россия.</description>
       </offer>
-      <offer id="BHG-85" available="false">
+      <offer id="BHG-85" available="true">
         <url>https://tehnoholod369.kz/tovar?g=teplovye-pushki&amp;sl=ballu-bhg-85</url>
         <price>191990</price>
         <currencyId>KZT</currencyId>
