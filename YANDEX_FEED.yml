@@ -13424,7 +13424,7 @@
         <name>RFD-B 1000×500-4S VIM</name>
         <description>Канальный прямоугольный вентилятор SHUFT, серия RFD-B VIM: производительность 17200 м³/ч, максимальный напор 1020 Па, потребляемая мощность 4100 Вт, частота вращения 1380 об/мин, уровень шума 93 дБ, электропитание 400/3/50 (В/ф/Гц), двигатель AC, класс защиты IPX4, рабочая температура −20 °C … 40 °C, размеры 870×1090×1185 мм, производство — Россия, модель RFD-B 1000×500–4S VIM. Прямоугольный канальный вентилятор SHUFT серии RFD-B VIM: асинхронный двигатель, трёхфазное питание 380–400 В.</description>
       </offer>
-      <offer id="RFD-B 500×300-2S VIM" available="false">
+      <offer id="RFD-B 500×300-2S VIM" available="true">
         <url>https://tehnoholod369.kz/tproduct/220447192904-rfd-b-500300-2s-vim</url>
         <price>798600</price>
         <currencyId>KZT</currencyId>
@@ -16021,7 +16021,7 @@
         <name>EHR 400x200 - 9</name>
         <description>EHR 400x200 - 9: мощность нагревателя 9 кВт, потребляемая мощность 9 кВт, сечение прямоугольное, типоразмер 400*200 мм, корпус — оцинкованная сталь, питание 380 - 400 В, вес 10,7 кг, размеры В 375 × Ш 645 × Г 344 мм.</description>
       </offer>
-      <offer id="EHR 500x250 - 12" available="false">
+      <offer id="EHR 500x250 - 12" available="true">
         <url>https://tehnoholod369.kz/tproduct/286277109814-ehr-500x250-12</url>
         <price>194568</price>
         <currencyId>KZT</currencyId>
@@ -16031,7 +16031,7 @@
         <name>EHR 500x250 - 12</name>
         <description>EHR 500x250 - 12: мощность нагревателя 12 кВт, потребляемая мощность 12 кВт, сечение прямоугольное, типоразмер 500*250 мм, корпус — оцинкованная сталь, питание 380 - 400 В, вес 12,8 кг, размеры В 295 × Ш 375 × Г 645 мм.</description>
       </offer>
-      <offer id="EHR 500x250 - 15" available="false">
+      <offer id="EHR 500x250 - 15" available="true">
         <url>https://tehnoholod369.kz/tproduct/591515043894-ehr-500x250-15</url>
         <price>213020</price>
         <currencyId>KZT</currencyId>
@@ -17504,7 +17504,7 @@
         <name>FKr 600*300</name>
         <description>Гибкая вставка SHUFT: модель FKr 600*300. Вставка гибкая SHUFT FKr 600x300.</description>
       </offer>
-      <offer id="FKr 600*350" available="true">
+      <offer id="FKr 600*350" available="false">
         <url>https://tehnoholod369.kz/tproduct/115025841114-fkr-600350</url>
         <price>25773</price>
         <currencyId>KZT</currencyId>
@@ -17889,7 +17889,7 @@
         <name>RSK 125</name>
         <description>Клапан обратный SHUFT: модель RSK 125. Клапан обратный SHUFT RSK-125.</description>
       </offer>
-      <offer id="RSK 160" available="false">
+      <offer id="RSK 160" available="true">
         <url>https://tehnoholod369.kz/tproduct/774439889494-rsk-160</url>
         <price>5784</price>
         <currencyId>KZT</currencyId>
