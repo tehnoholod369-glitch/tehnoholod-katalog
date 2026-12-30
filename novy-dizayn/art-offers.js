@@ -193,7 +193,7 @@
               var it = свойХит || лучший(годные, skus);
               if (!it) return;
               if (a.tagName === "A") {
-                a.setAttribute("href", "/tovar?g=" + slug + "&sl=" + encodeURIComponent(it.sl || ""));
+                a.setAttribute("href", (window.THProductRoutes ? window.THProductRoutes.href(slug, it.sl) : ("/tovar?g=" + encodeURIComponent(slug || "") + "&sl=" + encodeURIComponent(it.sl || ""))));
               }
               var уст = function (сел, знач, атр) {
                 var el = a.querySelector(сел);

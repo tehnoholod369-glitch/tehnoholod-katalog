@@ -311,7 +311,7 @@ $("kpВзять").addEventListener("click", function(){
     var x = из || { s:c.s||"", n:c.n||"", p:c.p||0, st:c.st||"", g:c.g||"", sl:c.sl||"" };
     ПОЗ.push({ арт:x.s, имя:x.n, база:x.p||0, кол:(+c.q>0?+c.q:1), ед:"шт",
       режим: x.p ? "база" : "сумма", знач:0, срок:x.st||"",
-      ссылка: (x.g && x.sl) ? (ОРГ.сайт+"/tovar?g="+x.g+"&sl="+x.sl) : "", вручную:false });
+      ссылка: (x.g && x.sl) ? (ОРГ.сайт+(window.THProductRoutes ? window.THProductRoutes.href(x.g, x.sl) : ("/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || "")))) : "", вручную:false });
   });
   рисовать();
   if(ПОЗ.length === было) alert(пропущено ? "Всё из корзины уже в этом КП." : "Корзина пуста.");
@@ -321,7 +321,7 @@ window.addEventListener("th-cart", обновитьКнопкуКорзины);
 function добавить(x, вручную){
   ПОЗ.push({ арт:x.s||"", имя:x.n||"", база:x.p||0, кол:1, ед:"шт",
     режим: x.p ? "база" : "сумма", знач:0, срок:x.st||"",
-    ссылка: (x.g&&x.sl) ? (ОРГ.сайт+"/tovar?g="+x.g+"&sl="+x.sl) : "", вручную:!!вручную });
+    ссылка: (x.g&&x.sl) ? (ОРГ.сайт+(window.THProductRoutes ? window.THProductRoutes.href(x.g, x.sl) : ("/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || "")))) : "", вручную:!!вручную });
   рисовать();
 }
 

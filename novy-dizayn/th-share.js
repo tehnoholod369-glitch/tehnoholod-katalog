@@ -11,8 +11,8 @@
 
   function адрес(к) {
     var d = к.dataset || {};
+    if (d.g && d.sl) return location.origin + (window.THProductRoutes ? window.THProductRoutes.href(d.g, d.sl) : ("/tovar?g=" + encodeURIComponent(d.g || "") + "&sl=" + encodeURIComponent(d.sl || "")));
     if (d.url) return d.url;
-    if (d.g && d.sl) return location.origin + "/tovar?g=" + encodeURIComponent(d.g) + "&sl=" + encodeURIComponent(d.sl);
     return location.href;
   }
 

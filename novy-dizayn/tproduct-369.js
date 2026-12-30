@@ -130,48 +130,35 @@
   // как отдала Tilda (их читает поиск и Merchant Center); поверх них рисуется карточка из data/<группа>.json.
   var RAW = "https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/";
   var CDN = "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/";
-  // Страховка (T-006, 07.10.2026): блок карточки правят из других чатов, и флаги TH_CARD_* уже дважды пропадали.
-  // Тогда блок читает адрес страницы и берёт первый товар каталога, а заодно меняет title и canonical.
-  // Поэтому: (1) на время загрузки подставляем в адрес параметры карточки, (2) после отрисовки возвращаем адрес,
-  // (3) всё, что блок меняет в title/canonical/meta, откатываем к тому, что отдала Tilda.
-  function guardSeo(qs) {
-    var orig = location.pathname + location.search + location.hash;
-    var can = $('link[rel="canonical"]');
-    var snap = { title: document.title, can: can ? can.getAttribute("href") : null, metas: [] };
-    var ms = document.querySelectorAll('meta[name="description"],meta[property^="og:"]');
-    for (var i = 0; i < ms.length; i++) snap.metas.push([ms[i], ms[i].getAttribute("content")]);
-    try { history.replaceState(null, "", location.pathname + qs); } catch (e) {}
-    var busy = false;
-    function restore() {
-      if (busy) return;
-      busy = true;
-      try {
-        if (document.title !== snap.title) document.title = snap.title;
-        var c = $('link[rel="canonical"]');
-        if (c && snap.can !== null && c.getAttribute("href") !== snap.can) c.setAttribute("href", snap.can);
-        for (var k = 0; k < snap.metas.length; k++) {
-          if (snap.metas[k][0].getAttribute("content") !== snap.metas[k][1]) snap.metas[k][0].setAttribute("content", snap.metas[k][1]);
-        }
-      } catch (e) {}
-      busy = false;
-    }
-    new MutationObserver(restore).observe(document.head, { subtree: true, childList: true, attributes: true, characterData: true });
-    var n = 0, t = setInterval(function () {
-      var h = document.documentElement.getAttribute("data-th-state") === "ready" && document.querySelector("[data-th-page] h1");
-      if (h || ++n > 60) {
-        clearInterval(t);
-        try { history.replaceState(null, "", orig); } catch (e) {}
-        restore();
+  // The shared renderer reads TH_CARD_QS explicitly; never change the browser URL.
+  // Route registry is a build artifact derived from the same catalog and URL mappings.
+  // Global Tilda head may preload it; page loader waits before rendering links.
+  function loadProductRoutes() {
+    if (window.THProductRoutes) return Promise.resolve();
+    if (window.THProductRoutesReady) return window.THProductRoutesReady;
+    window.THProductRoutesReady = new Promise(function (done) {
+      var script = document.querySelector('script[src*="product-routes.generated.js"]');
+      var create = !script;
+      if (create) {
+        script = document.createElement("script");
+        script.src = window.TH_PRODUCT_ROUTES_SRC || "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/product-routes.generated.js";
+        script.async = false;
       }
-    }, 250);
+      var timer = setTimeout(done, 8000);
+      function finish() { clearTimeout(timer); done(); }
+      script.addEventListener("load", finish, { once: true });
+      script.addEventListener("error", finish, { once: true });
+      if (create) document.head.appendChild(script);
+    });
+    return window.THProductRoutesReady;
   }
+
   function embed(g, sl) {
     var snip = $(".t-store__prod-snippet__container");
     if (!snip) { restyle(); return; }
     // место под карточку держим пустым, но не оставляем белую страницу: заглушка первого экрана — из th-page.js
     window.TH_CARD_EMBED = 1;
     window.TH_CARD_QS = "?g=" + encodeURIComponent(g) + "&sl=" + encodeURIComponent(sl);
-    guardSeo(window.TH_CARD_QS);
     var st = document.createElement("style");
     st.setAttribute("data-th-prod", "embed");
     // у встроенной карточки есть собственная шапка (для /tovar); на /tproduct шапку уже даёт th-shapka-369.js — вторую прячем (на ширине от ~1100 px шапка двоилась)
@@ -201,13 +188,10 @@
   function start() {
     var m = location.pathname.match(/\/tproduct\/(\d+)-/);
     if (!m) { restyle(); return; }
-    fetch(RAW + "data/tproduct-map.json?x=" + Math.floor(Date.now() / 600000), { cache: "default" })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (map) {
-        var e = map[m[1]];
-        if (e && e[0] && e[1]) embed(e[0], e[1]); else restyle();
-      })
-      .catch(function () { restyle(); });
+    loadProductRoutes().then(function () {
+      var e = window.THProductRoutes && window.THProductRoutes.resolveId(m[1]);
+      if (e && e[0] && e[1]) embed(e[0], e[1]); else restyle();
+    }).catch(function () { restyle(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

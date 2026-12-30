@@ -947,11 +947,8 @@ class Component extends DCLogic {
     const items = this.state.items || [];
     if (!items.length) return;
     const next = (idx + items.length) % items.length;
-    this.setState({ idx: next, photo: 0, tab: 0, videoPlay: false });
-    this.loadPostSaleProduct(items[next] && items[next].s);
-    if (window.TH_LEAD && items[next]) window.TH_LEAD.event({ channel:"карточка товара", ev:"view_item", val:items[next].n || "", brand:items[next].b, type:this.state.group, model:items[next].s });
-    const url = location.pathname + "?g=" + this.state.group + "&i=" + next;
-    if (!window.TH_CARD_EMBED) history.replaceState(null, "", url);
+    if (!items[next] || !items[next].sl) return;
+    location.assign((window.THProductRoutes ? window.THProductRoutes.href(this.state.group, items[next].sl) : ("/tovar?g=" + encodeURIComponent(this.state.group || "") + "&sl=" + encodeURIComponent(items[next].sl || ""))));
   }
 
   // не подставляем src, пока не известно, где лежит файл — иначе лишний 404 на CDN
@@ -1145,8 +1142,7 @@ class Component extends DCLogic {
       const s = this.state;
       const it = (s.items || [])[s.idx];
       if (!it || !it.n) return;
-      const адрес = location.origin + "/tovar?g=" + encodeURIComponent(s.group || "")
-                  + "&sl=" + encodeURIComponent(it.sl || "");
+      const адрес = location.origin + (window.THProductRoutes ? window.THProductRoutes.href(s.group, it.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(it.sl || "")));
       const имя = it.n;
       const цена = this.priceOf(it);
       const вНаличии = /налич/i.test(it.st || "");
@@ -1657,7 +1653,7 @@ class Component extends DCLogic {
           diffFg: diff < 0 ? "#0E9F6E" : diff > 0 ? "#606F85" : "#606F85",
           // Ссылкой, а не обработчиком: карточку аналога поисковик должен
           // видеть как переход, а покупатель — открывать в новой вкладке.
-          href: "/tovar?g=" + s.group + "&sl=" + encodeURIComponent(o.x.sl || "")
+          href: (window.THProductRoutes ? window.THProductRoutes.href(s.group, o.x.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(o.x.sl || "")))
         };
       });
 
@@ -1670,7 +1666,7 @@ class Component extends DCLogic {
         name: o.x.n.length > 52 ? o.x.n.slice(0, 52) + "…" : o.x.n,
         img: this.ph(o.x.i),
         price: o.x.pt || "Цена по запросу",
-        href: "/tovar?g=" + s.group + "&sl=" + encodeURIComponent(o.x.sl || "")
+        href: (window.THProductRoutes ? window.THProductRoutes.href(s.group, o.x.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(o.x.sl || "")))
       }));
 
     // ── Кто смонтирует: бригады под этот товар и выбранный город ──────────────
@@ -1784,7 +1780,7 @@ class Component extends DCLogic {
         price: x.pt || "Цена по запросу",
         stock: /налич/i.test(x.st || "") ? "в наличии" : "под заказ",
         stockFg: /налич/i.test(x.st || "") ? "#0E9F6E" : "#B25200",
-        href: "/tovar?g=" + s.group + "&sl=" + encodeURIComponent(x.sl || ""),
+        href: (window.THProductRoutes ? window.THProductRoutes.href(s.group, x.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(x.sl || ""))),
         btnLabel: !x.p ? "Уточнить цену" : (window.CART && window.CART.has(x.sl) ? "В корзине ✓" : "В корзину"),
         btnBg: !x.p ? "#fff" : (window.CART && window.CART.has(x.sl) ? "#E7F7F0" : "#E9F4FF"),
         btnFg: !x.p ? "#B25200" : (window.CART && window.CART.has(x.sl) ? "#0B6B45" : "#0066FF"),
@@ -2101,8 +2097,7 @@ class Component extends DCLogic {
               + (разница ? (дешевле ? " Дешевле на " : " Дороже на ") + деньги(разница) + "." : ""),
             stock: twin ? (twin.st || "") : "",
             hasStock: !!(twin && twin.st),
-            href: "/tovar?g=" + (rec.group || s.group)
-              + "&sl=" + encodeURIComponent(rec.sl || ""),
+            href: (window.THProductRoutes ? window.THProductRoutes.href((rec.group || s.group), rec.sl) : ("/tovar?g=" + encodeURIComponent((rec.group || s.group) || "") + "&sl=" + encodeURIComponent(rec.sl || ""))),
             label: цвет ? "Смотреть " + вЦвете + " →"
                         : "Смотреть выпуск " + rec.twinLabel + " года →",
             // Дешевле — подсвечиваем: это выгода покупателя, а не наша реклама.
@@ -2221,10 +2216,10 @@ class Component extends DCLogic {
           cmpPlain: false,
           cmpLead1: briz ? "Дешевле всего собрать то же самое так: " : "Сравнили с ",
           cmpName1: cheapestOnoff ? (cheapestOnoff.b + (cheapestOnoff.s ? " " + cheapestOnoff.s : "")) : "",
-          cmpHref1: cheapestOnoff ? ("/tovar?g=" + s.group + "&sl=" + (cheapestOnoff.sl || "")) : "",
+          cmpHref1: cheapestOnoff ? (window.THProductRoutes ? window.THProductRoutes.href(s.group, cheapestOnoff.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(cheapestOnoff.sl || ""))) : "",
           cmpMid1: " (ON/OFF) плюс бризер ",
           brizName: briz ? briz.model : "",
-          brizHref: briz ? ("/tovar?g=" + (briz.g || "ventilyaciya") + "&sl=" + (briz.sl || "")) : "",
+          brizHref: briz ? (window.THProductRoutes ? window.THProductRoutes.href((briz.g || "ventilyaciya"), briz.sl) : ("/tovar?g=" + encodeURIComponent((briz.g || "ventilyaciya") || "") + "&sl=" + encodeURIComponent(briz.sl || ""))) : "",
           cmpTail1: briz
             ? " на " + (briz ? briz.flow : 0) + " м³/ч — вместе " + this.fmt(baseCost) + " ₸, "
               + (priceGap > 0 ? "эта модель дороже на " + this.fmt(priceGap) + " ₸"
@@ -2238,7 +2233,7 @@ class Component extends DCLogic {
               : ""),
           cmpLead2: "При равной эффективности: ",
           cmpName2: (briz && sameClassInv) ? (sameClassInv.b + (sameClassInv.s ? " " + sameClassInv.s : "")) : "",
-          cmpHref2: (briz && sameClassInv) ? ("/tovar?g=" + s.group + "&sl=" + (sameClassInv.sl || "")) : "",
+          cmpHref2: (briz && sameClassInv) ? (window.THProductRoutes ? window.THProductRoutes.href(s.group, sameClassInv.sl) : ("/tovar?g=" + encodeURIComponent(s.group || "") + "&sl=" + encodeURIComponent(sameClassInv.sl || ""))) : "",
           cmpTail2: (briz && sameClassInv)
             ? " (инвертор, класс " + myCls + ") плюс тот же бризер — вместе " + this.fmt(baseCost2) + " ₸, "
               + (priceGap2 > 0 ? "эта модель дороже на " + this.fmt(priceGap2) + " ₸."

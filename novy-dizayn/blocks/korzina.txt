@@ -359,7 +359,7 @@ class Component extends DCLogic {
         stockFg: inStock ? "#178841" : "#64748B",
         stockBg: inStock ? "#E7F7F0" : "#F1F5F9",
         img: this.ph(x.i), boxRef: this.boxRefs[x.sl], qty,
-        href: "/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || ""),
+        href: (window.THProductRoutes ? window.THProductRoutes.href(x.g, x.sl) : ("/tovar?g=" + encodeURIComponent(x.g || "") + "&sl=" + encodeURIComponent(x.sl || ""))),
         sum: x.p ? this.fmt(x.p * qty) + " ₸" : "цена по запросу",
         each: x.newYearDiscount ? "Новогодняя скидка −" + this.fmt(x.newYearDiscount * qty) + " ₸" : !x.p ? "посчитаем при подтверждении" : qty > 1 ? "по " + this.fmt(x.p) + " ₸" : "с НДС",
         inc: () => cart && cart.setQty(x.sl, qty + 1),

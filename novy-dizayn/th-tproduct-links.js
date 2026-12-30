@@ -1,62 +1,49 @@
-/* ТехноХолод: ссылки на карточку товара ведут на /tproduct/<id>-<slug>.
- * Каталог, поиск, избранное, сравнение и корзина строят ссылки вида /tovar?g=<раздел>&sl=<слаг>.
- * Скрипт подменяет такую ссылку на адрес страницы магазина, если для позиции есть проверенная пара
- * (data/tproduct-forward.json: «раздел|слаг» -> «id-слаг»; пара = высокая уверенность, одна страница магазина,
- * цена каталога = цене магазина). Нет пары — ссылка остаётся как есть. Ничего не пишет на сервер. */
+/* Compatibility only for old inbound /tovar URLs. Internal links are emitted directly
+ * by the shared registry. Remove this fallback when server/edge 301 rules are verified. */
 (function () {
   if (window.__thTpLinks) return;
   window.__thTpLinks = 1;
-  var MAP_URL = (window.TH_TP_MAP_URL) || "https://raw.githubusercontent.com/tehnoholod369-glitch/tehnoholod-katalog/main/novy-dizayn/data/tproduct-forward.json?x=" + Math.floor(Date.now() / 600000);
-  var map = null;
+  if (location.pathname.replace(/\/$/, "") !== "/tovar") return;
+  var q = new URLSearchParams(location.search);
+  var g = q.get("g"), sl = q.get("sl");
+  if (!g || !sl || q.get("nr") === "1") return;
 
-  function conv(a) {
-    var h = a.getAttribute("href");
-    if (!h || h.indexOf("/tovar?") < 0) return;
-    var g = h.match(/[?&]g=([^&#]+)/), s = h.match(/[?&]sl=([^&#]+)/);
-    if (!g || !s) return;
-    var v;
-    try { v = map[decodeURIComponent(g[1]) + "|" + decodeURIComponent(s[1])]; } catch (e) { return; }
-    if (v) {
-      a.setAttribute("href", "/tproduct/" + v);
-      a.setAttribute("data-th-tp", "1");
-    }
+  // Route registry is a build artifact derived from the same catalog and URL mappings.
+  // Global Tilda head may preload it; page loader waits before rendering links.
+  function loadProductRoutes() {
+    if (window.THProductRoutes) return Promise.resolve();
+    if (window.THProductRoutesReady) return window.THProductRoutesReady;
+    window.THProductRoutesReady = new Promise(function (done) {
+      var script = document.querySelector('script[src*="product-routes.generated.js"]');
+      var create = !script;
+      if (create) {
+        script = document.createElement("script");
+        script.src = window.TH_PRODUCT_ROUTES_SRC || "https://cdn.jsdelivr.net/gh/tehnoholod369-glitch/tehnoholod-katalog@main/novy-dizayn/product-routes.generated.js";
+        script.async = false;
+      }
+      var timer = setTimeout(done, 8000);
+      function finish() { clearTimeout(timer); done(); }
+      script.addEventListener("load", finish, { once: true });
+      script.addEventListener("error", finish, { once: true });
+      if (create) document.head.appendChild(script);
+    });
+    return window.THProductRoutesReady;
   }
 
-  function scan() {
-    var list = document.querySelectorAll('a[href*="/tovar?"]');
-    for (var i = 0; i < list.length; i++) conv(list[i]);
-  }
-
-  /* Страница /tovar?g=&sl=: если у позиции есть страница магазина, canonical ведёт на неё.
-   * Свой canonical страница ставит после отрисовки, поэтому следим за <head> и возвращаем адрес магазина. */
-  function canon() {
-    if (location.pathname.replace(/\/$/, "") !== "/tovar") return;
-    var q = new URLSearchParams(location.search), g = q.get("g"), s = q.get("sl");
-    if (!g || !s || !map[g + "|" + s]) return;
-    var target = location.origin + "/tproduct/" + map[g + "|" + s];
-    var apply = function () {
-      var l = document.querySelector('link[rel="canonical"]');
-      if (!l) { l = document.createElement("link"); l.setAttribute("rel", "canonical"); document.head.appendChild(l); }
-      if (l.getAttribute("href") !== target) l.setAttribute("href", target);
-    };
-    apply();
-    new MutationObserver(apply).observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
-    /* Единый адрес товара: есть страница магазина — уводим на неё (только если она реально открывается; ?nr=1 отключает). */
-    if (q.get("nr") !== "1") {
-      fetch(target, { method: "HEAD", cache: "no-store" }).then(function (r) {
-        if (r.ok) location.replace(target + location.hash);
-      }).catch(function () { /* страница магазина недоступна — остаёмся на карточке */ });
-    }
-  }
-
-  fetch(MAP_URL).then(function (r) { return r.json(); }).then(function (j) {
-    map = j;
-    canon();
-    scan();
-    var t;
-    new MutationObserver(function () {
-      clearTimeout(t);
-      t = setTimeout(scan, 150);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }).catch(function () { /* без карты ссылки остаются прежними */ });
+  loadProductRoutes().then(function () {
+    if (!window.THProductRoutes || !window.THProductRoutes.known(g, sl)) return;
+    var path = window.THProductRoutes.href(g, sl);
+    if (path.indexOf("/tproduct/") !== 0) return;
+    var target = location.origin + path;
+    // Preserve incoming campaign attribution; discard obsolete product selection params.
+    var tracking = new URLSearchParams();
+    q.forEach(function (value, key) {
+      if (/^(utm_[a-z0-9_]+|gclid|gbraid|wbraid|yclid|msclkid|fbclid)$/i.test(key)) tracking.append(key,value);
+    });
+    var query = tracking.toString();
+    // Legacy browser fallback, not a 301. Never redirect unless the destination responds.
+    return fetch(target, {method:"HEAD",cache:"no-store"}).then(function (r) {
+      if (r.ok) location.replace(target+(query?"?"+query:"")+location.hash);
+    });
+  }).catch(function () { /* legacy renderer remains available */ });
 })();

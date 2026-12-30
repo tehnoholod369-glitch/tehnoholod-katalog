@@ -538,7 +538,7 @@ function fallback(txt, done){
 
 function card(m, role, why, req){
   const cls = role === 'Минимальная цена' ? 'budget' : role === 'С запасом' ? 'reserve' : role === 'Ближайший по расходу' ? 'best' : '';
-  const href = m.sl ? '/tovar?g=ventilyaciya&sl=' + encodeURIComponent(m.sl) : '';
+  const href = m.sl ? (window.THProductRoutes ? window.THProductRoutes.href("ventilyaciya", m.sl) : ("/tovar?g=" + encodeURIComponent("ventilyaciya" || "") + "&sl=" + encodeURIComponent(m.sl || ""))) : '';
   let h = '<div class="model ' + cls + '">';
   h += '<div class="role">' + esc(role) + '</div>';
   h += '<div class="mtop"><div><div class="mbrand">' + nd(m.b) + '</div><div class="mname">' + (href ? '<a class="mlink" href="' + href + '" target="_blank" rel="noopener">' + nd(m.m) + '</a>' : nd(m.m)) + '</div>';
