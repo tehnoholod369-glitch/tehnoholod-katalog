@@ -1318,14 +1318,21 @@ class Component extends DCLogic {
       } catch (e) { /* крошки не нашлись — разметки просто не будет, врать нечем */ }
 
       let ld = document.getElementById("th-ld-product");
-      if (!ld) {
-        ld = document.createElement("script");
-        ld.type = "application/ld+json";
-        ld.id = "th-ld-product";
-        document.head.appendChild(ld);
+      // Пилот Search Console: для ESVMU-SF-56 с ценой по запросу не выводим Product.
+      const пилотБезЦены = s.group === "mini-vrf" && it.sl === "electrolux-esvmu-sf-56"
+        && it.s === "ESVMU-SF-56" && !(Number.isFinite(цена) && цена > 0);
+      if (пилотБезЦены) {
+        if (ld) ld.remove();
+      } else {
+        if (!ld) {
+          ld = document.createElement("script");
+          ld.type = "application/ld+json";
+          ld.id = "th-ld-product";
+          document.head.appendChild(ld);
+        }
+        const текст = JSON.stringify(данные);
+        if (ld.textContent !== текст) ld.textContent = текст;
       }
-      const текст = JSON.stringify(данные);
-      if (ld.textContent !== текст) ld.textContent = текст;
 
       // FAQPage — из ТЕХ ЖЕ вопросов, что показаны на странице (faqFor): разметка
       // не может описывать то, чего человек не видит. Нет вопросов — блок убираем.
