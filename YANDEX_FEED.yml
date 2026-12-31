@@ -12951,7 +12951,7 @@
         <name>TUBE 250XL</name>
         <description>Канальный круглый вентилятор SHUFT, серия TUBE XL: производительность 1100 м³/ч, максимальный напор 560 Па, потребляемая мощность 155 Вт, частота вращения 2370 об/мин, уровень шума 70 дБ, электропитание 230/1/50 (В/ф/Гц), двигатель AC, класс защиты IPX4, рабочая температура −30 °C … 60 °C, размеры 255×370×370 мм, производство — Россия, модель TUBE 250XL. Канальный вентилятор SHUFT серии Tube XL для круглых каналов приточной и вытяжной вентиляции. Мотор-колесо MES: ресурс до 50 000 часов, японские подшипники NSK, лазерная балансировка, низкий уровень шума.</description>
       </offer>
-      <offer id="TUBE 315XL" available="false">
+      <offer id="TUBE 315XL" available="true">
         <url>https://tehnoholod369.kz/tproduct/600755742374-tube-315xl</url>
         <price>92928</price>
         <currencyId>KZT</currencyId>
@@ -17889,7 +17889,7 @@
         <name>RSK 125</name>
         <description>Клапан обратный SHUFT: модель RSK 125. Клапан обратный SHUFT RSK-125.</description>
       </offer>
-      <offer id="RSK 160" available="true">
+      <offer id="RSK 160" available="false">
         <url>https://tehnoholod369.kz/tproduct/774439889494-rsk-160</url>
         <price>5784</price>
         <currencyId>KZT</currencyId>
