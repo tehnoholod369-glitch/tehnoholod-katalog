@@ -12291,7 +12291,7 @@
         <name>CFW 315</name>
         <description>Канальный круглый вентилятор SHUFT, серия CFW: производительность 1650 м³/ч, максимальный напор 660 Па, потребляемая мощность 200 Вт, частота вращения 2500 об/мин, уровень шума 60 дБ, электропитание 230/1/50 (В/ф/Гц), двигатель AC, класс защиты IPX4, рабочая температура −30 °C … 50 °C, размеры 500×220×500 мм, производство — Россия, модель CFW 315. Канальный вытяжной вентилятор SHUFT серии CFW для жилых, общественных и производственных помещений. Корпус из оцинкованной стали с порошковой окраской, мотор-колесо Ziehl-Abegg, крыльчатка с загнутыми назад лопатками.</description>
       </offer>
-      <offer id="CFk 100 MAX" available="true">
+      <offer id="CFk 100 MAX" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-cfk-100-max</url>
         <price>89473</price>
         <currencyId>KZT</currencyId>
@@ -12357,7 +12357,7 @@
         <name>CFk 160 VIM</name>
         <description>Канальный круглый вентилятор SHUFT, серия CFk VIM: производительность 610 м³/ч, максимальный напор 610 Па, потребляемая мощность 85 Вт, частота вращения 2580 об/мин, уровень шума 69 дБ, электропитание 230/1/50 (В/ф/Гц), двигатель AC, класс защиты IPX4, рабочая температура −40 °C … 80 °C, размеры 235×370×370 мм, производство — Россия, модель CFk 160 VIM. Канальный центробежный вентилятор SHUFT серии CFk VIM: разъёмный корпус из композиционного материала со звукопоглощающими и противоударными свойствами, крыльчатка с загнутыми назад лопатками, асинхронный двигатель с внешним ротором IP44, клеммная коробка IP55.</description>
       </offer>
-      <offer id="CFk 200 MAX" available="true">
+      <offer id="CFk 200 MAX" available="false">
         <url>https://tehnoholod369.kz/tovar?g=ventilyaciya&amp;sl=shuft-cfk-200-max</url>
         <price>128720</price>
         <currencyId>KZT</currencyId>
@@ -17713,7 +17713,7 @@
         <name>RCV 450-500</name>
         <description>Монтажный короб SHUFT: модель RCV 450–500. Короб крышный RCV 450–500 для вентилятора RMV.</description>
       </offer>
-      <offer id="RCV 560-630" available="true">
+      <offer id="RCV 560-630" available="false">
         <url>https://tehnoholod369.kz/tproduct/779318582924-rcv-560-630</url>
         <price>279534</price>
         <currencyId>KZT</currencyId>
